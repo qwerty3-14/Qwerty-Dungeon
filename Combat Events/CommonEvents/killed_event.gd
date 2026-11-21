@@ -7,9 +7,6 @@ func _init(victim : CombatObject) -> void:
 	one_shot = true
 	dependent_combat_objects.append(victim)
 	timeout.connect(_on_timeout)
-	var watcher : TimerWatcher = TimerWatcher.new()
-	watcher.threshold_reached.connect(_on_start)
-	add_child(watcher)
 
 func _process(_delta: float) -> void:
 	if dependent_combat_objects[0] and not dependent_combat_objects[0].is_queued_for_deletion():
@@ -21,7 +18,7 @@ func _on_timeout() -> void:
 	Globals.combat_main.remove_combat_object(dependent_combat_objects[0])
 	Globals.a_star_manager.astar_update_tiles()
 
-func _on_start():
-	CombatEventManager.remove_dependent_events(dependent_combat_objects[0])
+func _started():
+	#CombatEventManager.debug_print_queue()
 	if dependent_combat_objects[0].flyer:
 		dependent_combat_objects[0].rotation = 0

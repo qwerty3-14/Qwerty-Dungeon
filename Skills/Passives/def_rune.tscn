@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5rfjnatpc3ay"]
+
+[ext_resource type="Script" uid="uid://dn2ume8f7ue25" path="res://Skills/Passives/def_rune.gd" id="1_jaww0"]
+[ext_resource type="Resource" uid="uid://cxom0rn4si3fe" path="res://SkillResources/SkillInfo/Passives/def_rune_info.tres" id="2_2dnyw"]
+
+[node name="DefRune" type="Node" unique_id=402932261]
+script = ExtResource("1_jaww0")
+skill_info = ExtResource("2_2dnyw")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

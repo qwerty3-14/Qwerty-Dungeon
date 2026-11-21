@@ -21,7 +21,6 @@ func add_base(amt : int):
 	base_value += amt
 	value += amt
 	value_changed.emit(value)
-	#calculate_value()
 
 func add_bonus(bonus : AttrBonus):
 	bonuses.append(bonus)

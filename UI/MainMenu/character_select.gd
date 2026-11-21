@@ -49,4 +49,7 @@ func _on_begin_pressed() -> void:
 	var story_writer : Control = STORY_WRITER.instantiate()
 	add_sibling(story_writer)
 	story_writer.visible = true
+	SaveManager.cur_campaign = %SaveNameLine.text
+	SaveManager.cur_stage = GameSave.Stage.CASTLE_1_START
+	SaveManager.save_game()
 	#MetaCombat.load_first_stage()

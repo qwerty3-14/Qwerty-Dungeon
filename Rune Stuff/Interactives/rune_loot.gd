@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 
 func activate():
 	reparent(get_parent().get_parent())
-	RuneLibrary.generate_rune(rune_key)
+	RuneLibrary.generate_and_add_rune(rune_key)
 	%Timer.start()
 	%MiniRuneDrawer.visible = true
 

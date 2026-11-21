@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://qqbygbasjj04"]
+
+[ext_resource type="Script" uid="uid://d204ps4xk7un6" path="res://Skills/Passives/ward_rune.gd" id="1_g742a"]
+[ext_resource type="Resource" uid="uid://dotpgbqvd3r1g" path="res://SkillResources/SkillInfo/Passives/ward_rune_info.tres" id="2_wjmhm"]
+
+[node name="WardRune" type="Node" unique_id=151366481]
+script = ExtResource("1_g742a")
+skill_info = ExtResource("2_wjmhm")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

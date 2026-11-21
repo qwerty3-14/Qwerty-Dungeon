@@ -19,7 +19,10 @@ tile_set = ExtResource("2_f7rmj")
 
 [node name="Narine" parent="CombatObjects" unique_id=1063439351 instance=ExtResource("3_3f3su")]
 unique_name_in_owner = true
-position = Vector2(122, 120)
+position = Vector2(105, 121)
 
 [node name="ReanimatedNobleM" parent="CombatObjects" unique_id=1326996293 instance=ExtResource("4_xlk6s")]
-position = Vector2(168, 120)
+unique_name_in_owner = true
+position = Vector2(152, 120)
+
+[connection signal="ready" from="." to="." method="_on_ready"]

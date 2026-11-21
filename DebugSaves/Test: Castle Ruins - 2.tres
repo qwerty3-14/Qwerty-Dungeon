@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="GameSave" format=3 uid="uid://d3x7umyooys7l"]
+
+[ext_resource type="Script" uid="uid://u218fad3wosx" path="res://Rune Stuff/Interactives/placed_rune_save.gd" id="1_fwtv7"]
+[ext_resource type="Script" uid="uid://bikvf6t5m3ogo" path="res://Misc Scripts/game_save.gd" id="2_10a4e"]
+
+[sub_resource type="Resource" id="Resource_bbgjq"]
+script = ExtResource("1_fwtv7")
+rune_type = 26
+rotate_count = 1
+board_pos = Vector2i(2, 2)
+
+[sub_resource type="Resource" id="Resource_8bvvv"]
+script = ExtResource("1_fwtv7")
+rune_type = 11
+board_pos = Vector2i(2, 4)
+
+[sub_resource type="Resource" id="Resource_o8pcb"]
+script = ExtResource("1_fwtv7")
+rune_type = 31
+board_pos = Vector2i(2, 3)
+
+[resource]
+script = ExtResource("2_10a4e")
+campaign_name = "Test"
+cur_stage = 2
+actor_1 = "Bronze"
+actor_1_health = 1
+actor_1_tree_unlocks = Array[String](["Throw", "Throw"])
+actor_1_hotbar = Dictionary[int, String]({
+0: "Unarmed Attack",
+3: "Suplex",
+4: "Throw",
+6: "Fireball"
+})
+actor_1_runes = Array[ExtResource("1_fwtv7")]([SubResource("Resource_bbgjq")])
+actor_2 = "Narine"
+actor_2_health = 51
+actor_2_tree_unlocks = Array[String](["Opportunist"])
+actor_2_hotbar = Dictionary[int, String]({
+0: "Polearm Attack",
+1: "Plate Armor",
+2: "Block",
+3: "Opportunist"
+})
+actor_2_runes = Array[ExtResource("1_fwtv7")]([SubResource("Resource_8bvvv")])
+actor_3 = "Scarlet"
+actor_3_health = 39
+actor_3_tree_unlocks = Array[String](["Miasma"])
+actor_3_hotbar = Dictionary[int, String]({
+0: "Unarmed Attack",
+1: "Fatigue Bolt",
+2: "Shadow Strike",
+3: "Miasma"
+})
+actor_3_runes = Array[ExtResource("1_fwtv7")]([SubResource("Resource_o8pcb")])
+actor_4 = "Sydney"
+actor_4_health = 36
+actor_4_tree_unlocks = Array[String](["Spellbane Potion"])
+actor_4_hotbar = Dictionary[int, String]({
+0: "Shortsword Attack",
+1: "Imbue",
+3: "Defense Potion",
+4: "Spellbane Potion",
+5: "Poison Potion",
+6: "Cloak"
+})

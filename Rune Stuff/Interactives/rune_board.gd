@@ -24,11 +24,37 @@ func _on_area_2d_area_exited(_area: Area2D) -> void:
 	if hovering_rune:
 		remove_hovering_rune()
 
+func get_placed_runes() -> Array[PlacedRuneSave]:
+	var out_array : Array[PlacedRuneSave] = []
+	for node in get_children():
+		if node is Rune:
+			var rune : Rune = node
+			var rune_placement : PlacedRuneSave = PlacedRuneSave.new()
+			rune_placement.rune_type = rune.rune_type
+			rune_placement.board_pos = rune.snap_coord
+			rune_placement.rotate_count = rune.rot_count
+			out_array.append(rune_placement)
+	return out_array
+
 func tile_availible(tile : Vector2i) -> bool:
 	if tile.x >= 0 and tile.x < tile_bounds.x and tile.y >= 0 and tile.y < tile_bounds.y:
 		var index : int = tile.x + tile.y * tile_bounds.x
 		return not occupied_tiles[index]
 	return false
+
+func load_rune(rune : Rune, rot_count : int, board_pos : Vector2i):
+	add_child(rune)
+	rune.snap_coord = board_pos
+	for i in range(rot_count):
+		rune.rearrange()
+	rune.global_position = Vector2(board_pos) * 8 + global_position + Vector2(6, 6)
+	for tile : Vector2i in rune.shape:
+		var loc : Vector2i = tile + board_pos
+		var index : int = loc.x + loc.y * tile_bounds.x
+		occupied_tiles[index] = true
+	rune.picked_up.connect(_on_rune_picked_up.bind(rune))
+	if actor:
+		rune.equip(actor)
 
 func _on_rune_placed(rune : Rune):
 	rune.reparent(self)

@@ -41,8 +41,7 @@ offset_bottom = 41.0
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 14.0
-offset_right = 74.68
-offset_bottom = 10.24
+offset_right = 75.0
 texture = ExtResource("3_en8f4")
 patch_margin_right = 1
 notch = ExtResource("3_mmrpm")
@@ -77,9 +76,9 @@ text = "HP"
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 14.0
-offset_top = 12.0
-offset_right = 74.68
-offset_bottom = 22.24
+offset_top = 11.0
+offset_right = 75.0
+offset_bottom = 23.0
 max_value = 4
 value = 4
 
@@ -102,9 +101,9 @@ text = "AP"
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 14.0
-offset_top = 24.0
-offset_right = 74.68
-offset_bottom = 34.24
+offset_top = 23.0
+offset_right = 75.0
+offset_bottom = 35.0
 notch = ExtResource("4_0m8xc")
 max_value = 1
 value = 0
@@ -181,26 +180,30 @@ offset_top = 61.0
 offset_right = 112.0
 offset_bottom = 254.0
 current_tab = 0
-tab_0/title = "Skls"
 tab_1/title = "Eft"
 
-[node name="Skills" type="HBoxContainer" parent="Contents/TabContainer" unique_id=1427923270]
+[node name="Skills" type="Control" parent="Contents/TabContainer" unique_id=1415739206]
 layout_mode = 2
 metadata/_tab_index = 0
-metadata/_tab_name = "Skls"
 
-[node name="Stats" type="VBoxContainer" parent="Contents/TabContainer/Skills" unique_id=92965523]
+[node name="ActorTab" type="HBoxContainer" parent="Contents/TabContainer/Skills" unique_id=1427923270]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Stats" type="VBoxContainer" parent="Contents/TabContainer/Skills/ActorTab" unique_id=92965523]
 layout_mode = 2
 
-[node name="DefAndWard" parent="Contents/TabContainer/Skills/Stats" unique_id=161761816 instance=ExtResource("8_oofb2")]
+[node name="DefAndWard" parent="Contents/TabContainer/Skills/ActorTab/Stats" unique_id=161761816 instance=ExtResource("8_oofb2")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AttributesList" parent="Contents/TabContainer/Skills/Stats" unique_id=825787806 instance=ExtResource("8_gqrw7")]
+[node name="AttributesList" parent="Contents/TabContainer/Skills/ActorTab/Stats" unique_id=825787806 instance=ExtResource("8_gqrw7")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SkillHotbarRegion" type="ColorRect" parent="Contents/TabContainer/Skills" unique_id=1418967742]
+[node name="SkillHotbarRegion" type="ColorRect" parent="Contents/TabContainer/Skills/ActorTab" unique_id=1418967742]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(66, 176)
 layout_mode = 2

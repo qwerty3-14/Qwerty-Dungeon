@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cvjs7xa6b27ip"]
+
+[ext_resource type="Texture2D" uid="uid://bnonhi1hsuux7" path="res://Skills/Passives/Arcanist/WeakeningMiasma.png" id="1_sdajo"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_8kpx2"]
+
+[resource]
+script = ExtResource("2_8kpx2")
+icon = ExtResource("1_sdajo")
+display_name = "Weakening Miasma"
+description = "Miasma now applies -2 mgt to its victims."
+skill_path = "uid://bdwx5fhmnxjg3"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

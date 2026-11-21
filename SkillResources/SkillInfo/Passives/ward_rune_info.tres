@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://dotpgbqvd3r1g"]
+
+[ext_resource type="Texture2D" uid="uid://bppilb0o4mksd" path="res://Skills/Passives/WardRune.png" id="1_k6dr6"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_t12fw"]
+
+[resource]
+script = ExtResource("2_t12fw")
+icon = ExtResource("1_k6dr6")
+display_name = "Warding Rune"
+description = "Grants +1 Warding"
+skill_path = "uid://qqbygbasjj04"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

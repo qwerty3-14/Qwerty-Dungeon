@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3x4bj8bjeuh1"]
 
-[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://combat_object.gd" id="1_wj83c"]
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_wj83c"]
 [ext_resource type="Texture2D" uid="uid://byicgvf6yg5tw" path="res://Combat Objects/Scavengers/Silverbeak.png" id="2_tqpxd"]
 [ext_resource type="PackedScene" uid="uid://c2ba4l83aa8j6" path="res://Combat Objects/Generic/actor.tscn" id="3_vk4yf"]
 [ext_resource type="Texture2D" uid="uid://dju3f0mhksng4" path="res://Combat Objects/Generic/PlaceholderPortrait.png" id="4_fcw8l"]

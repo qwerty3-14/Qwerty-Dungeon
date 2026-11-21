@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bdwx5fhmnxjg3"]
+
+[ext_resource type="Script" uid="uid://d178y4qbqru1h" path="res://Skills/Passives/Arcanist/weakening_miasma.gd" id="1_88sef"]
+[ext_resource type="Resource" uid="uid://cvjs7xa6b27ip" path="res://SkillResources/SkillInfo/Passives/weakening_miasma.tres" id="2_88sef"]
+
+[node name="WeakeningMiasma" type="Node" unique_id=1149241820]
+script = ExtResource("1_88sef")
+skill_info = ExtResource("2_88sef")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

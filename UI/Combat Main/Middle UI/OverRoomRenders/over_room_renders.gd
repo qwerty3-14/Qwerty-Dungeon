@@ -40,6 +40,11 @@ func damage_popup(tile_pos : Vector2i, damage : Damage):
 	%DamageNumbers.add_child(popup)
 	popup.position = Globals.tile_to_pix_pos(tile_pos)
 
+func heal_popup(tile_pos : Vector2i, amt : int):
+	var popup = HealNumberPopup.new(amt)
+	popup.position = Globals.tile_to_pix_pos(tile_pos)
+	%DamageNumbers.add_child(popup)
+
 func miss_popup(tile_pos : Vector2i):
 	text_popup(tile_pos, "Miss!")
 

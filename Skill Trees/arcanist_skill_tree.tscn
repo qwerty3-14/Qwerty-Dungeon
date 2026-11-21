@@ -40,6 +40,13 @@ offset_top = 132.0
 offset_right = 212.0
 offset_bottom = 166.0
 
+[node name="CurvedLinkArrow8" parent="." unique_id=1020541147 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 132.0
+offset_right = 100.0
+offset_bottom = 166.0
+
 [node name="CurvedLinkArrow5" parent="." unique_id=808492670 instance=ExtResource("2_sgqhw")]
 layout_mode = 0
 offset_left = 176.0
@@ -52,6 +59,14 @@ layout_mode = 0
 offset_left = 174.0
 offset_top = 132.0
 offset_right = 190.0
+offset_bottom = 166.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow7" parent="." unique_id=107588528 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 132.0
+offset_right = 78.0
 offset_bottom = 166.0
 scale = Vector2(-1, 1)
 
@@ -78,11 +93,32 @@ offset_top = 96.0
 offset_right = 192.0
 offset_bottom = 120.0
 
+[node name="LinkArrow2" parent="." unique_id=448242917 instance=ExtResource("3_6wsjw")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 96.0
+offset_right = 80.0
+offset_bottom = 120.0
+
 [node name="Chain" parent="." unique_id=1031715725 instance=ExtResource("4_yovu8")]
 layout_mode = 0
 offset_left = 174.0
 offset_top = 169.0
 offset_right = 196.0
+offset_bottom = 176.0
+
+[node name="Chain3" parent="." unique_id=91602381 instance=ExtResource("4_yovu8")]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 219.0
+offset_right = 182.0
+offset_bottom = 226.0
+
+[node name="Chain2" parent="." unique_id=808814326 instance=ExtResource("4_yovu8")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 169.0
+offset_right = 84.0
 offset_bottom = 176.0
 
 [node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1357803359]
@@ -108,6 +144,36 @@ offset_bottom = 203.0
 grow_horizontal = 2
 
 [node name="Label" type="Label" parent="PanelContainer3" unique_id=632195379]
+layout_mode = 2
+text = "OR"
+
+[node name="CurvedLinkArrow9" parent="." unique_id=658502621 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 178.0
+offset_right = 80.0
+offset_bottom = 212.0
+
+[node name="CurvedLinkArrow10" parent="." unique_id=1273067641 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 178.0
+offset_right = 98.0
+offset_bottom = 212.0
+scale = Vector2(-1, 1)
+
+[node name="PanelContainer4" type="PanelContainer" parent="." unique_id=1931362857]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.0
+offset_top = 187.0
+offset_right = -45.0
+offset_bottom = 203.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer4" unique_id=1168835563]
 layout_mode = 2
 text = "OR"
 
@@ -152,6 +218,45 @@ offset_bottom = -174.0
 library_key = "Miasma"
 availible = true
 
+[node name="PrimordiaSlot" parent="." unique_id=113166666 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 62.0
+offset_top = 120.0
+offset_right = -194.0
+offset_bottom = -128.0
+library_key = "Primordia"
+prerequisites = [NodePath("../MiasmaSlot")]
+
+[node name="PotentMiasmaSlot" parent="." unique_id=1083893469 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 82.0
+offset_top = 166.0
+offset_right = -174.0
+offset_bottom = -82.0
+library_key = "Potent Miasma"
+prerequisites = [NodePath("../PrimordiaSlot")]
+mutually_exlusives = [NodePath("../WeakeningMiasmaSlot2")]
+
+[node name="WeakeningMiasmaSlot2" parent="." unique_id=528769913 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 42.0
+offset_top = 166.0
+offset_right = -214.0
+offset_bottom = -82.0
+library_key = "Weakening Miasma"
+prerequisites = [NodePath("../PrimordiaSlot")]
+mutually_exlusives = [NodePath("../PotentMiasmaSlot")]
+
+[node name="ExpansionSlot" parent="." unique_id=952301016 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 62.0
+offset_top = 212.0
+offset_right = -194.0
+offset_bottom = -44.0
+library_key = "Expansion"
+prerequisites = [NodePath("../PrimordiaSlot")]
+mutually_exlusives = [NodePath("../SurgeSlot")]
+
 [node name="ShadowStabSlot" parent="." unique_id=1236873991 instance=ExtResource("2_q1p3d")]
 layout_mode = 1
 offset_left = 174.0
@@ -190,7 +295,7 @@ library_key = "Buildup"
 prerequisites = [NodePath("../ImpalementSlot")]
 mutually_exlusives = [NodePath("../KillingFlowSlot")]
 
-[node name="SurgeSlot" parent="." unique_id=1889891150 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_q1p3d")]
+[node name="SurgeSlot" parent="." unique_id=1889891150 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_q1p3d")]
 layout_mode = 1
 offset_left = 174.0
 offset_top = 212.0
@@ -198,4 +303,5 @@ offset_right = -82.0
 offset_bottom = -36.0
 library_key = "Surge"
 prerequisites = [NodePath("../BuildupSlot"), NodePath("../KillingFlowSlot")]
+mutually_exlusives = [NodePath("../PotentMiasmaSlot")]
 prerequisites_required = 1

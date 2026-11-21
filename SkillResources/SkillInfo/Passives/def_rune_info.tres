@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cxom0rn4si3fe"]
+
+[ext_resource type="Texture2D" uid="uid://bn3icpm1esksk" path="res://Skills/Passives/DefRune.png" id="1_fqfqx"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_o441a"]
+
+[resource]
+script = ExtResource("1_o441a")
+icon = ExtResource("1_fqfqx")
+display_name = "Defense Rune"
+description = "Grants 1 Defense"
+skill_path = "uid://b5rfjnatpc3ay"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

@@ -42,6 +42,7 @@ func _input(event: InputEvent) -> void:
 func load_actor(_actor : Actor):
 	%CharacterTitle.load_actor_info(_actor.actor_info)
 	_actor.learned_skill.connect(_on_actor_learned_skill)
+	_actor.skill_removed.connect(_on_actor_skill_removed)
 	for skill : Skill in _actor.get_children():
 		add_to_all_skills(skill)
 	for key : int in _actor.hotbar_skills.keys():
@@ -49,7 +50,14 @@ func load_actor(_actor : Actor):
 
 func _on_actor_learned_skill(_skill : Skill):
 	add_to_all_skills(_skill)
-	setup_slots[_skill.actor_parent.hotbar_skills.find_key(_skill)].load_skill(_skill)
+	if _skill.actor_parent.hotbar_skills.find_key(_skill):
+		setup_slots[_skill.actor_parent.hotbar_skills.find_key(_skill)].load_skill(_skill)
+		
+func _on_actor_skill_removed(_skill : Skill):
+	remove_from_all_skills(_skill)
+	if _skill.actor_parent.hotbar_skills.find_key(_skill):
+		setup_slots[_skill.actor_parent.hotbar_skills.find_key(_skill)].remove_skill()
+	
 
 func add_to_all_skills(_skill : Skill):
 	var new_slot : AvailibleSkillSlot = AVAIL_SLOT.instantiate()
@@ -58,6 +66,13 @@ func add_to_all_skills(_skill : Skill):
 	new_slot.mouse_entered.connect(_on_avail_slot_mouse_entered.bind(new_slot))
 	new_slot.mouse_exited.connect(_on_avail_slot_mouse_exited.bind(new_slot))
 	%SkillFlowContainer.add_child(new_slot)
+
+
+func remove_from_all_skills(_skill : Skill):
+	for slot : Node in %SkillFlowContainer.get_children():
+		if slot.skill == _skill:
+			slot.queue_free()
+			break
 
 func _on_slot_hovered(_skill : Skill):
 	%InfoPanel.visible = true

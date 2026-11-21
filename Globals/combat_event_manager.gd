@@ -9,9 +9,12 @@ var combat_event_queue : Array[CombatEvent] = []
 
 ##Combat Event Methods
 func remove_dependent_events(combat_object : CombatObject):
-	#print(combat_event_queue)
+	#debug_print_queue()
+	for event : CombatEvent in combat_event_queue:
+		if event.dependent_combat_objects.has(combat_object):
+			event.queue_free()
 	combat_event_queue = combat_event_queue.filter(func(event : CombatEvent): return not event.dependent_combat_objects.has(combat_object))
-	#print(combat_event_queue)
+
 
 func cancel_step_queue():
 	combat_event_queue.clear()
@@ -48,3 +51,14 @@ func add_and_start_combat_events(combat_events : Array[CombatEvent]):
 	#print(combat_event_queue)
 	if not curr_combat_event or curr_combat_event.is_queued_for_deletion():
 		start_next_combat_event()
+
+func debug_print_queue():
+	for event : CombatEvent in CombatEventManager.combat_event_queue:
+		var print_out : String = ""
+		if event is StepEvent:
+			print_out += "Step: "
+		if event is WeaponAttackEvent:
+			print_out += "Attack: "
+		for obj : CombatObject in event.dependent_combat_objects:
+			print_out += str(obj.name) + ", "
+		print(print_out)

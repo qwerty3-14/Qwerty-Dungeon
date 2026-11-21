@@ -32,7 +32,9 @@ func load_actor(new_actor : Actor):
 	%LCKSign.load_attribute(actor.luck)
 	
 func _on_sign_hovered(title : String, desc : String):
-	Globals.over_room_renders.set_desc_info_panel(title, desc)
+	if Globals.over_room_renders:
+		Globals.over_room_renders.set_desc_info_panel(title, desc)
 
 func _on_mouse_exited() -> void:
-	Globals.over_room_renders.hide_skill_info_panel()
+	if Globals.over_room_renders:
+		Globals.over_room_renders.hide_skill_info_panel()

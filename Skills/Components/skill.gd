@@ -10,6 +10,9 @@ signal hover_hints_given()
 signal hover_hints_removed()
 signal skill_clicked()
 signal checking_playable()
+##emitted once actor_parent and combat_object_grandparent become availible may be before CombatMain has loaded
+signal early_aquired_by_actor(_actor : Actor)
+##emitted once actor_parent and combat_object_grandparent become availible and once CombatMain has loaded
 signal aquired_by_actor(_actor : Actor)
 
 @export var skill_info : SkillInfo
@@ -46,6 +49,7 @@ func setup_actor():
 			var target_range : TargetRange = node
 			if target_range.effected_by_blindness:
 				target_range.blindable_actor = actor_parent
+	early_aquired_by_actor.emit(actor_parent)
 	if Globals.finished_singletons_setup:
 		#actor_parent.ready.connect(emit_aquired_by_actor)
 		#actor_parent.ready.connect(_on_aquired_by_actor)
@@ -64,6 +68,9 @@ func emit_aquired_by_actor():
 func _on_aquired_by_actor():
 	pass
 
+#intendet to be overridden
+func _removed():
+	pass
 
 
 func send_help_text(text : String):

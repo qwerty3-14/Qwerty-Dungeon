@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lqy2apjs2vkr"]
 
-[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://combat_object.gd" id="1_iqyve"]
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_iqyve"]
 [ext_resource type="Script" uid="uid://dj4w38c4vjxn" path="res://Combat Objects/Generic/actor.gd" id="2_ppwut"]
 [ext_resource type="Texture2D" uid="uid://btapfuisngu8e" path="res://Combat Objects/Scavengers/ReanimatedNobleF.png" id="3_pnk5n"]
 [ext_resource type="Texture2D" uid="uid://dju3f0mhksng4" path="res://Combat Objects/Generic/PlaceholderPortrait.png" id="4_6mu0a"]

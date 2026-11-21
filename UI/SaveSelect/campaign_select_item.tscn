@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cc0alforpr7v"]
+
+[ext_resource type="Script" uid="uid://bm2f3v7e47bn0" path="res://UI/SaveSelect/campaign_select_item.gd" id="1_wtkhg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_byqo1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c25v6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkids"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="Theme" id="Theme_5vbua"]
+Button/styles/hover = SubResource("StyleBoxEmpty_byqo1")
+Button/styles/normal = SubResource("StyleBoxEmpty_c25v6")
+Button/styles/pressed = SubResource("StyleBoxFlat_nkids")
+
+[node name="CampaignSelectItem" type="PanelContainer" unique_id=196041600]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -409.0
+offset_bottom = -248.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_wtkhg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1298416816]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1973330219]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActorIcon" type="TextureRect" parent="HBoxContainer" unique_id=1127942632]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="HBoxContainer" unique_id=1897272291]
+layout_mode = 2
+
+[node name="ActorIcon2" type="TextureRect" parent="HBoxContainer" unique_id=768495760]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Spacer2" type="Control" parent="HBoxContainer" unique_id=1372047418]
+layout_mode = 2
+
+[node name="ActorIcon3" type="TextureRect" parent="HBoxContainer" unique_id=1536395646]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Spacer3" type="Control" parent="HBoxContainer" unique_id=1800099765]
+layout_mode = 2
+
+[node name="ActorIcon4" type="TextureRect" parent="HBoxContainer" unique_id=910100613]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1096396008]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_5vbua")
+toggle_mode = true

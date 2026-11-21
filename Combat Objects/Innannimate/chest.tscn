@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://sokb5ifvfxyo"]
+
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_sas65"]
+[ext_resource type="Script" uid="uid://4g5nvqjqtdk0" path="res://Health/health.gd" id="2_2cqd2"]
+[ext_resource type="Script" uid="uid://dr7njlcov8uop" path="res://Combat Objects/Generic/innannimate_info.gd" id="3_2cqd2"]
+[ext_resource type="Texture2D" uid="uid://dojwbky0a3a54" path="res://Combat Objects/Innannimate/Chest.png" id="3_slpcx"]
+
+[sub_resource type="Resource" id="Resource_0yd1l"]
+script = ExtResource("2_2cqd2")
+maximum = 10
+metadata/_custom_type_script = "uid://4g5nvqjqtdk0"
+
+[sub_resource type="Resource" id="Resource_lyfkp"]
+script = ExtResource("3_2cqd2")
+name = "Chest"
+desc = "What's inside?"
+metadata/_custom_type_script = "uid://dr7njlcov8uop"
+
+[node name="Chest" type="Node2D" unique_id=1027356927]
+script = ExtResource("1_sas65")
+blocks_friendlies = true
+blocks_enemies = true
+health = SubResource("Resource_0yd1l")
+in_info = SubResource("Resource_lyfkp")
+metadata/_custom_type_script = "uid://brfrj8sg0u8kn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805121895]
+texture = ExtResource("3_slpcx")

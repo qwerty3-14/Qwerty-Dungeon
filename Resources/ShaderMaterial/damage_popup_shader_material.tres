@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://djt3vsmkyt8vp"]
+
+[ext_resource type="Shader" uid="uid://dkcidxo2usc0a" path="res://Resources/Shaders/damage_number_popup.gdshader" id="1_8s1tj"]
+
+[resource]
+shader = ExtResource("1_8s1tj")

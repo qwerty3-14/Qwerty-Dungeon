@@ -9,8 +9,10 @@ var tile_pos : Vector2i
 var radius : float
 var tiles : Array[Vector2i]
 var miasma_particles : Node2D
+var potent : bool = false
+var weakening : bool = false
 
-func _init(_tile_pos : Vector2i, _radius : float, _damage : Damage) -> void:
+func _init(_tile_pos : Vector2i, _radius : float, _damage : Damage, _potent : bool = false, _weakening : bool = false) -> void:
 	wait_time = 2
 	one_shot = true
 	tile_pos = _tile_pos
@@ -20,6 +22,8 @@ func _init(_tile_pos : Vector2i, _radius : float, _damage : Damage) -> void:
 	var watcher : TimerWatcher = TimerWatcher.new()
 	watcher.activation_threshold = 0.75
 	watcher.threshold_reached.connect(_on_timer_watcher_threshold_reached)
+	potent = _potent
+	weakening = _weakening
 	add_child(watcher)
 	timeout.connect(_on_timeout)
 
@@ -36,6 +40,10 @@ func _on_timer_watcher_threshold_reached() -> void:
 			var new_status = MIASMA_STATUS.instantiate()
 			new_status.damage = damage.clone()
 			co.apply_status_effect(new_status)
+			if potent:
+				co.receive_damage(damage.clone())
+			if weakening:
+				co.apply_status_effect_resistable(WeakeningMiasmaStatus.new(), damage.actor_source.potency.value)
 
 func _on_timeout():
 	if miasma_particles:

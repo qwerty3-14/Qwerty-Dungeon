@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://drjywpk6mfxqp"]
+
+[ext_resource type="Script" uid="uid://fhwj2qaseu62" path="res://UI/SaveSelect/save_select.gd" id="1_1voef"]
+[ext_resource type="PackedScene" uid="uid://b8xwvfw8jdhl5" path="res://UI/Common UI/wood_sign.tscn" id="2_efuqd"]
+
+[node name="SaveSelect" type="Control" unique_id=1733346558]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_1voef")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=326570543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopRegion" type="ColorRect" parent="VBoxContainer" unique_id=1011450653]
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopRegion" unique_id=993324515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/TopRegion/HBoxContainer" unique_id=102519308]
+layout_mode = 2
+
+[node name="ReturnButton" type="Button" parent="VBoxContainer/TopRegion/HBoxContainer/CenterContainer" unique_id=1337750474]
+layout_mode = 2
+text = "Return"
+
+[node name="Bottom" type="HBoxContainer" parent="VBoxContainer" unique_id=602196589]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="CampaignSelectRegion" type="ColorRect" parent="VBoxContainer/Bottom" unique_id=1750383453]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+color = Color(0.1615664, 0.14255941, 0.32082075, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Bottom/CampaignSelectRegion" unique_id=1038935063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WoodSign" parent="VBoxContainer/Bottom/CampaignSelectRegion/VBoxContainer" unique_id=1067532115 instance=ExtResource("2_efuqd")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Bottom/CampaignSelectRegion/VBoxContainer/WoodSign" unique_id=863821817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Saves"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Bottom/CampaignSelectRegion/VBoxContainer" unique_id=1638283716]
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 2
+
+[node name="Campaigns" type="VBoxContainer" parent="VBoxContainer/Bottom/CampaignSelectRegion/VBoxContainer/ScrollContainer" unique_id=1851066869]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StageSelectRegion" type="ColorRect" parent="VBoxContainer/Bottom" unique_id=1921188792]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+color = Color(0.09695659, 0.24261948, 0.35676372, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Bottom/StageSelectRegion" unique_id=1347449547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WoodSign" parent="VBoxContainer/Bottom/StageSelectRegion/VBoxContainer" unique_id=2077549865 instance=ExtResource("2_efuqd")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Bottom/StageSelectRegion/VBoxContainer/WoodSign" unique_id=173249420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Stage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageSelectRegion" type="Control" parent="VBoxContainer/Bottom/StageSelectRegion/VBoxContainer" unique_id=2107614634]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SaveInfoRegion" type="ColorRect" parent="VBoxContainer/Bottom" unique_id=944521242]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+color = Color(0.08680815, 0.1920588, 0.23517898, 1)
+
+[connection signal="pressed" from="VBoxContainer/TopRegion/HBoxContainer/CenterContainer/ReturnButton" to="." method="_on_return_button_pressed"]

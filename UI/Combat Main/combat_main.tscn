@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://boqeoal66gfli"]
 
 [ext_resource type="Script" uid="uid://c40n21ow306gm" path="res://UI/Combat Main/combat_main.gd" id="1_0ctc0"]
+[ext_resource type="PackedScene" uid="uid://cys4naxa1dqcp" path="res://Rooms/Tests/silverbeak_test.tscn" id="2_8sn8y"]
 [ext_resource type="PackedScene" uid="uid://dyfav450f8d4q" path="res://UI/Combat Main/cursor_manager.tscn" id="2_dq43s"]
 [ext_resource type="PackedScene" uid="uid://66f07qdj8ok" path="res://UI/Combat Main/a_star_manager.tscn" id="2_idx2w"]
 [ext_resource type="PackedScene" uid="uid://q883qb0pjeop" path="res://UI/Combat Main/Left Side/Actions Menu/actions_menu.tscn" id="2_s3uqg"]
@@ -8,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://up30g2kbqo2e" path="res://UI/Combat Main/Left Side/MenuButtonIcon.png" id="4_rxc08"]
 [ext_resource type="PackedScene" uid="uid://d1ikbewe3ea1q" path="res://UI/Combat Main/Middle UI/OverRoomRenders/over_room_renders.tscn" id="5_g35ro"]
 [ext_resource type="PackedScene" uid="uid://b8sbuh310wfs0" path="res://UI/Combat Main/Middle UI/path_drawer.tscn" id="5_vfgdb"]
-[ext_resource type="PackedScene" uid="uid://5olwy38tmsgw" path="res://Rooms/castle_bridge.tscn" id="7_8sn8y"]
 [ext_resource type="Texture2D" uid="uid://kmkkip4i8lh5" path="res://UI/Common UI/WoodSign.png" id="7_w2xab"]
 [ext_resource type="PackedScene" uid="uid://x7hgs5vlmik2" path="res://UI/Combat Main/Middle UI/tile_cursor.tscn" id="9_dq43s"]
 [ext_resource type="PackedScene" uid="uid://bd4aawi1qtrlq" path="res://UI/Combat Main/Middle UI/combat_end_popup.tscn" id="11_rgu56"]
@@ -24,7 +24,7 @@ texture_margin_bottom = 6.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="CombatMain" type="Control" unique_id=1630780378 node_paths=PackedStringArray("room")]
+[node name="CombatMain" type="Control" unique_id=1630780378]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 3
 anchors_preset = 15
@@ -33,7 +33,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0ctc0")
-room = NodePath("CombatUI/HBoxContainer/VBoxContainer/RoomRegion/SubViewportContainer/SubViewport/CastleBridge")
+emergency_load_room = ExtResource("2_8sn8y")
 
 [node name="CursorManager" parent="." unique_id=1416322440 node_paths=PackedStringArray("cursor_sprite") instance=ExtResource("2_dq43s")]
 unique_name_in_owner = true
@@ -140,8 +140,6 @@ unique_name_in_owner = true
 handle_input_locally = false
 size = Vector2i(256, 256)
 render_target_update_mode = 4
-
-[node name="CastleBridge" parent="CombatUI/HBoxContainer/VBoxContainer/RoomRegion/SubViewportContainer/SubViewport" unique_id=276378860 instance=ExtResource("7_8sn8y")]
 
 [node name="OverRoomRenders" parent="CombatUI/HBoxContainer/VBoxContainer/RoomRegion/SubViewportContainer" unique_id=1307470091 instance=ExtResource("5_g35ro")]
 unique_name_in_owner = true

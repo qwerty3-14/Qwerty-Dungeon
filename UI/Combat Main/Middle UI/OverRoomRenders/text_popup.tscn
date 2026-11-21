@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0ellj02yv8w3"]
 
-[ext_resource type="Script" uid="uid://d3ndslyril4u5" path="res://Resources/Custom/text_popup.gd" id="1_cp5dh"]
+[ext_resource type="Script" uid="uid://d3ndslyril4u5" path="res://Misc Scripts/text_popup.gd" id="1_cp5dh"]
 
 [node name="TextPopup" type="Node2D" unique_id=1571998333]
 script = ExtResource("1_cp5dh")

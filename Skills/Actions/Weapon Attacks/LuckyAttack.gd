@@ -7,7 +7,8 @@ func _on_aquired_by_actor():
 	Globals.combat_main.phase_starting.connect(_on_phase_start)
 
 func _on_phase_start():
-	combat_object_grandparent.apply_status_effect(LUCKY_CHARGE.instantiate())
+	if Globals.rng.randi_range(0, 99) < actor_parent.luck.value * 3:
+		combat_object_grandparent.apply_status_effect(LUCKY_CHARGE.instantiate())
 
 func _on_action_inputs_done() -> void:
 	var lucky_charge : StatusEffect = combat_object_grandparent.get_node("LuckyCharge")

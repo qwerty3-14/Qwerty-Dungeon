@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://wlc6ud2p3nv2"]
+
+[ext_resource type="Script" uid="uid://cftspmkm3qy77" path="res://Skills/Passives/Arcanist/potent_miasma.gd" id="1_wi2rd"]
+[ext_resource type="Resource" uid="uid://cbkt42kgfmaxo" path="res://SkillResources/SkillInfo/Passives/potent_miasma_info.tres" id="2_kfcag"]
+
+[node name="PotentMiasma" type="Node" unique_id=1750080394]
+script = ExtResource("1_wi2rd")
+skill_info = ExtResource("2_kfcag")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

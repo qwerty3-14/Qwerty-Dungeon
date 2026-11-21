@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhanntoxagmpu"]
 
-[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://combat_object.gd" id="1_qfy21"]
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_qfy21"]
 [ext_resource type="Texture2D" uid="uid://kyiqk5j4g10v" path="res://Combat Objects/Scavengers/ScavengerMeteorologist.png" id="2_s7s6r"]
 [ext_resource type="PackedScene" uid="uid://c2ba4l83aa8j6" path="res://Combat Objects/Generic/actor.tscn" id="3_scq4r"]
 [ext_resource type="Texture2D" uid="uid://dju3f0mhksng4" path="res://Combat Objects/Generic/PlaceholderPortrait.png" id="4_mvhou"]

@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://4372qo7txt16" path="res://Resources/TTF/dogicapixel.ttf" id="1_m7ogn"]
 [ext_resource type="StyleBox" uid="uid://cjon1mrqljd62" path="res://Resources/Themes/WoodButtonNormal.tres" id="2_g8g42"]
 [ext_resource type="Texture2D" uid="uid://b2ryhy2lh2uhm" path="res://UI/Common UI/BluePanel_Flat.png" id="3_dho1l"]
+[ext_resource type="StyleBox" uid="uid://cby1rlnwoyqdp" path="res://Resources/Themes/wood_border.tres" id="3_ikff6"]
 [ext_resource type="Texture2D" uid="uid://cu2826sq0ygp5" path="res://UI/Common UI/Roundbar_Empty.png" id="3_xl7mv"]
 [ext_resource type="Texture2D" uid="uid://ttotfcddmtka" path="res://UI/Common UI/Roundbar_Fill.png" id="4_yjyv5"]
 [ext_resource type="Texture2D" uid="uid://duf5q4jwoimwl" path="res://UI/Common UI/TabBox.png" id="5_5a28l"]
@@ -12,7 +13,7 @@
 [ext_resource type="StyleBox" uid="uid://jeuiuqpu7i7p" path="res://Resources/Themes/ScrollBar.tres" id="8_yjyv5"]
 [ext_resource type="StyleBox" uid="uid://cuq8qknhp670h" path="res://Resources/Themes/ScrollBarExpanded.tres" id="9_5a28l"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ikff6"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_njbbx"]
 texture = ExtResource("3_dho1l")
 texture_margin_left = 3.0
 texture_margin_top = 3.0
@@ -183,13 +184,15 @@ Button/styles/focus = ExtResource("2_g8g42")
 Button/styles/hover = ExtResource("2_g8g42")
 Button/styles/normal = ExtResource("2_g8g42")
 Button/styles/pressed = ExtResource("1_dm4ci")
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_ikff6")
+LineEdit/styles/normal = ExtResource("3_ikff6")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_njbbx")
 PopupPanel/styles/panel = SubResource("StyleBoxTexture_dho1l")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 0
 ProgressBar/styles/background = SubResource("StyleBoxTexture_pmcwn")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_dd3um")
+RichTextLabel/constants/line_separation = 1
 ScrollContainer/colors/scroll_hint_horizontal_color = Color(0, 0, 0, 1)
 ScrollContainer/colors/scroll_hint_vertical_color = Color(0, 0, 0, 1)
 ScrollContainer/icons/scroll_hint_horizontal = SubResource("DPITexture_ikff6")

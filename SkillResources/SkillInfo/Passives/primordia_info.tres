@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://21dwj6gimjke"]
+
+[ext_resource type="Texture2D" uid="uid://ds3ouobwj38kq" path="res://Skills/Passives/Arcanist/Primordia.png" id="1_q6qen"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_ks4gs"]
+
+[resource]
+script = ExtResource("2_ks4gs")
+icon = ExtResource("1_q6qen")
+display_name = "Primordia"
+description = "Grants +4 potency until the end of phase 1."
+skill_path = "uid://chmx0wxkx01oq"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

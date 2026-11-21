@@ -20,6 +20,7 @@ func _init(attacker : CombatObject, target : CombatObject, _damage : Damage, _re
 	dependent_combat_objects.append(target)
 	target_tile_pos = target.tile_position
 	damage = _damage
+	timeout.connect(_on_timeout)
 	if target.has_node("Actor"):
 			miss = not attacker.get_node("Actor").try_to_hit(target.get_node("Actor"))
 	for i : int in range(1 + repeats):
@@ -35,7 +36,7 @@ func _ready() -> void:
 	dependent_combat_objects[0].emit_queued_weapon_attack(self)
 
 func _process(_delta: float) -> void:
-	if not finished:
+	if (not finished) and (not is_stopped()):
 		_position_attacker()
 		if miss and not dependent_combat_objects[1].is_queued_for_deletion():
 			dependent_combat_objects[1].position = Globals.tile_to_pix_pos(dependent_combat_objects[1].tile_position) + lerp(Vector2.ZERO, Vector2.ZERO + Vector2.RIGHT * 8, sin(PI * time_left / wait_time))

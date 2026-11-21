@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bt1ur71cwvntb"]
 
 [ext_resource type="Script" uid="uid://bdu0mw08c5a2u" path="res://Combat Events/ActionEvents/vault_event.gd" id="1_au4bt"]
-[ext_resource type="Script" uid="uid://cnjvvlx7a78t0" path="res://Abstract Classes/timer_watcher.gd" id="2_brsuh"]
+[ext_resource type="Script" uid="uid://cnjvvlx7a78t0" path="res://Misc Scripts/timer_watcher.gd" id="2_brsuh"]
 
 [sub_resource type="Curve" id="Curve_w6ogh"]
 _data = [Vector2(0.099999994, 0), 0.0, 0.0, 0, 0, Vector2(0.505, 1), 0.0, 0.0, 0, 0, Vector2(0.905, 0), 0.0, 0.0, 0, 0]

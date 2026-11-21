@@ -58,11 +58,15 @@ func _on_button_pressed() -> void:
 	if tree_parent and tree_parent.points <= 0:
 		pass
 	elif availible:
-		aquired = true
-		availible = false
-		%InCycleHighlight.visible = false
-		update_button_status()
-		just_aquired.emit()
+		aquire()
+
+func aquire():
+	aquired = true
+	availible = false
+	%InCycleHighlight.visible = false
+	update_button_status()
+	just_aquired.emit()
+	
 
 func check_prerequisites():
 	if locked:
@@ -75,10 +79,6 @@ func check_prerequisites():
 	elif prerequisites.filter(func(slot : SkillTreeSlot): return slot.aquired).size() >= prerequisites_required:
 		availible = true
 		update_button_status()
-
-
-
-
 
 
 func _on_mouse_entered() -> void:

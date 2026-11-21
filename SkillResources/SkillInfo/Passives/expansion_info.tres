@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cha3s4dtugfh8"]
+
+[ext_resource type="Texture2D" uid="uid://dvgbxgceum313" path="res://Skills/Passives/Arcanist/Expansion.png" id="1_mtmep"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_tsjuy"]
+
+[resource]
+script = ExtResource("2_tsjuy")
+icon = ExtResource("1_mtmep")
+display_name = "Expansion"
+description = "Increases the radius of Miasma by 0.8"
+skill_path = "uid://dfqbjm81bd8q5"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

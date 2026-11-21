@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfqbjm81bd8q5"]
+
+[ext_resource type="Script" uid="uid://brki61v8iaffm" path="res://Skills/Passives/Arcanist/expansion.gd" id="1_hw62n"]
+[ext_resource type="Resource" uid="uid://cha3s4dtugfh8" path="res://SkillResources/SkillInfo/Passives/expansion_info.tres" id="2_1ncdy"]
+
+[node name="Expansion" type="Node" unique_id=428441653]
+script = ExtResource("1_hw62n")
+skill_info = ExtResource("2_1ncdy")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

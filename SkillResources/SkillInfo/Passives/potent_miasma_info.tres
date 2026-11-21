@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cbkt42kgfmaxo"]
+
+[ext_resource type="Texture2D" uid="uid://ncs6etd7r7cq" path="res://Skills/Passives/Arcanist/PotentMiasma.png" id="1_xrwyt"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_cj2ci"]
+
+[resource]
+script = ExtResource("2_cj2ci")
+icon = ExtResource("1_xrwyt")
+display_name = "Potent Miasma"
+description = "Miasma deals damage when casted in addition to applying its status."
+skill_path = "uid://wlc6ud2p3nv2"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://nsk74sqmvj58"]
 
-[ext_resource type="Texture2D" uid="uid://cbbb121j8alm0" path="res://Skills/Passives/PhysicalTank.png" id="1_7ytre"]
+[ext_resource type="Texture2D" uid="uid://cbbb121j8alm0" path="res://Skills/Passives/Infantry/PhysicalTank.png" id="1_7ytre"]
 [ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_ybq23"]
 
 [resource]

@@ -28,6 +28,8 @@ var has_grabber : bool = false
 var popup : PanelContainer
 var popup_label : Label
 var popup_text : String = "Hello"
+var rot_count : int = 0
+var rune_type : RuneLibrary.all_runes
 
 func _ready() -> void:
 	#RuneManager.register_rune(self)
@@ -64,16 +66,20 @@ func _process(_delta: float) -> void:
 
 func _on_rotation_finished():
 	rotation = 0
+	rearrange()
+
+func rearrange():
 	for i : int in range(shape.size()):
 		var old_x : int =  shape[i].x
 		shape[i].x =  shape[i].y * -1
 		shape[i].y = old_x
 		area.get_child(i).position = shape[i] * 8
+	rot_count += 1
+	rot_count = rot_count % 4
 	queue_redraw()
-	print("hello")
 
 func _draw() -> void:
-	if is_hovering_above:
+	if is_hovering_above and snap_position != Vector2.ZERO:
 		draw_rune(snap_position - global_position, 0.5)
 	draw_rune(Vector2.ZERO)
 	if hovering or RuneManager.dragged_rune == self:

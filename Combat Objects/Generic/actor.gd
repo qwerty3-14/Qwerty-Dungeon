@@ -1,7 +1,6 @@
 class_name Actor
 extends Node
 
-const HEALTH = preload("uid://dnq41o300iq4y")
 const BASE_HP = 30
 const HP_FROM_CON = 3
 const MAX_ATRRIBUTE = 30
@@ -13,6 +12,7 @@ signal preparing_forecast(forecast_lines : Array[ForecastLine])
 signal default_weapon_attack_updated(weapon_attack : WeaponAttack)
 signal finished_ready()
 signal learned_skill(_skill : Skill)
+signal skill_removed(_skill : Skill)
 
 @export var actor_info : ActorInfo
 
@@ -68,16 +68,16 @@ func _ready() -> void:
 	intelligence.value_changed.connect(_attri_value_changed.bind(intelligence))
 	speed.value_changed.connect(_attri_value_changed.bind(might))
 	luck.value_changed.connect(_attri_value_changed.bind(might))
-	health = HEALTH.instantiate()
+	health = Health.new()
 	if get_parent() is CombatObject:
 		co_parent = get_parent()
-		co_parent.add_child.call_deferred(health)
 		co_parent.health = health
-		health.killed.connect(co_parent.remove_me)
+		#health.killed.connect(co_parent.remove_me)
 		co_parent.moved.connect(_on_co_parent_moved)
 	else:
 		printerr("Actor needs CombatObject parent")
 	update_stats()
+	health.current = health.maximum
 	finished_ready.emit()
 
 func _attri_value_changed(_amt : int, _attr : Attribute):
@@ -92,7 +92,7 @@ func update_stats():
 	initiative = intelligence.value + (speed.value / 2)
 	
 	health.maximum = BASE_HP + HP_FROM_CON * constitution.value
-	health.current = health.maximum
+	#health.current = health.maximum
 	
 	luck_dodge_bonus.set_value(luck.value * 3)
 	luck_hit_bonus.set_value(luck.value * 3)
@@ -103,6 +103,11 @@ func update_stats():
 func learn_skill(_skill : Skill):
 	add_child(_skill)
 	learned_skill.emit(_skill)
+
+func remove_skill(_skill : Skill):
+	_skill._removed()
+	skill_removed.emit(_skill)
+	_skill.queue_free()
 
 func _on_co_parent_moved(_pos : Vector2i):
 	pass
@@ -221,6 +226,6 @@ func set_default_weapon_attack(weapon_attack : WeaponAttack):
 	default_weapon_attack_updated.emit(default_weapon_attack)
 
 func heal_and_reset_cooldowns():
-	health.heal(constitution.value * 3)
+	health.heal(resilience.value * 3)
 	for action : Action in actions:
 		action.reset_cooldown()

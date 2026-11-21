@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://gg2tkk5gqm1b"]
+
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_ulnjw"]
+[ext_resource type="Script" uid="uid://4g5nvqjqtdk0" path="res://Health/health.gd" id="2_pm13k"]
+[ext_resource type="Script" uid="uid://dr7njlcov8uop" path="res://Combat Objects/Generic/innannimate_info.gd" id="3_fnioi"]
+[ext_resource type="Texture2D" uid="uid://kaxalugrbvi5" path="res://Combat Objects/Innannimate/DeadTree.png" id="4_24ff3"]
+
+[sub_resource type="Resource" id="Resource_kps3k"]
+script = ExtResource("2_pm13k")
+maximum = 10
+metadata/_custom_type_script = "uid://4g5nvqjqtdk0"
+
+[sub_resource type="Resource" id="Resource_0yd1l"]
+script = ExtResource("3_fnioi")
+name = "Dead Tree"
+desc = "Forms a bridge when broken"
+metadata/_custom_type_script = "uid://dr7njlcov8uop"
+
+[node name="DeadTree" type="Node2D" unique_id=1277574623]
+script = ExtResource("1_ulnjw")
+blocks_friendlies = true
+blocks_enemies = true
+health = SubResource("Resource_kps3k")
+in_info = SubResource("Resource_0yd1l")
+metadata/_custom_type_script = "uid://brfrj8sg0u8kn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1690646158]
+texture = ExtResource("4_24ff3")

@@ -35,7 +35,10 @@ enum all_runes {
 	SMALL_LCK_RUNE,
 	MED_LCK_RUNE,
 	ALL_LCK_RUNE,
-	LARGE_LCK_RUNE
+	LARGE_LCK_RUNE,
+	DEF_RUNE,
+	WARD_RUNE,
+	GO_FOR_THE_EYES_RUNE,
 }
 
 var rune_info_dict : Dictionary[all_runes, RuneInfo] = {
@@ -74,6 +77,9 @@ var rune_info_dict : Dictionary[all_runes, RuneInfo] = {
 	all_runes.MED_LCK_RUNE : RuneInfo.new("Medium Luck Rune", Vector2i(2, 0), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(-1, -1), Vector2i(1, 2), Vector2i(-1, -2)]),
 	all_runes.ALL_LCK_RUNE : RuneInfo.new("All Luck Rune", Vector2i(3, 0), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, -1), Vector2i(1, 2), Vector2i(0, -2), Vector2i(0, 2), Vector2i(1, -2)]),
 	all_runes.LARGE_LCK_RUNE : RuneInfo.new("Large Luck Rune", Vector2i(4, 0), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(-1, -1), Vector2i(1, 2), Vector2i(-1, -2), Vector2i(0, 2), Vector2i(0, -2)]),
+	all_runes.DEF_RUNE : RuneInfo.new("Defense Rune", Vector2i(0, 4), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1)]),
+	all_runes.WARD_RUNE : RuneInfo.new("Warding Rune", Vector2i(0, 2), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1)]),
+	all_runes.GO_FOR_THE_EYES_RUNE : RuneInfo.new("Go for the Eyes Rune", Vector2i(1, 0), [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]),
 }
 var rune_attr_dict : Dictionary[all_runes, AttrRuneInfo] = {
 	all_runes.TINY_MGT_RUNE : AttrRuneInfo.new(1, AttrRune.attr_type.MIGHT),
@@ -109,10 +115,27 @@ var rune_all_attr_dict : Dictionary[all_runes, AttrRune.attr_type] = {
 	all_runes.ALL_MGT_RUNE : AttrRune.attr_type.MIGHT,
 	all_runes.ALL_POT_RUNE : AttrRune.attr_type.POTENCY,
 	all_runes.ALL_CON_RUNE : AttrRune.attr_type.CONSTITUTION,
+	all_runes.ALL_RES_RUNE : AttrRune.attr_type.RESILIENCE,
+	all_runes.ALL_INT_RUNE : AttrRune.attr_type.INTELLIGENCE,
+	all_runes.ALL_SPD_RUNE : AttrRune.attr_type.SPEED,
+	all_runes.ALL_LCK_RUNE : AttrRune.attr_type.LUCK,
+}
+var skill_rune_dict : Dictionary[all_runes, String] = {
+	all_runes.DEF_RUNE : "Defense Rune",
+	all_runes.WARD_RUNE : "Warding Rune",
+	all_runes.GO_FOR_THE_EYES_RUNE : "Go for the eyes",
 }
 
-func generate_rune(rune_key : all_runes):
+func generate_and_add_rune(rune_key : all_runes):
+	var new_rune : Rune = generate_rune(rune_key)
+	RuneManager.drag_container.add_child(new_rune)
+	new_rune.global_position = Vector2(240, 185)
+	RuneManager.grab_rune(new_rune)
+	
+
+func generate_rune(rune_key : all_runes) -> Rune:
 	var new_rune : Rune = Rune.new()
+	new_rune.rune_type = rune_key
 	new_rune.popup_text = rune_info_dict[rune_key].rune_name
 	new_rune.frame = rune_info_dict[rune_key].frame
 	new_rune.shape = rune_info_dict[rune_key].shape.duplicate_deep()
@@ -121,9 +144,11 @@ func generate_rune(rune_key : all_runes):
 		new_attr_rune.attribute_bonus = AttrBonus.new(rune_attr_dict[rune_key].value, new_rune.popup_text)
 		new_attr_rune.effects_attr = rune_attr_dict[rune_key].attr_to_effect
 		new_rune.add_child(new_attr_rune)
-	RuneManager.drag_container.add_child(new_rune)
-	RuneManager.grab_rune(new_rune)
+	if skill_rune_dict.has(rune_key):
+		var new_skill_rune : SkillRune = SkillRune.new(skill_rune_dict[rune_key])
+		new_rune.add_child(new_skill_rune)
+	return new_rune
 
 func debug_generate_one_of_each():
 	for rune_key : all_runes in rune_info_dict:
-		generate_rune(rune_key)
+		generate_and_add_rune(rune_key)

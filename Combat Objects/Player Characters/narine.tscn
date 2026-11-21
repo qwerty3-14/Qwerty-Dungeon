@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cgkejmsf55teu" path="res://Combat Objects/Player Characters/narine_info.tres" id="4_b0wui"]
 [ext_resource type="PackedScene" uid="uid://d0whbnrbqx3q3" path="res://Skills/Actions/Weapon Attacks/polearm_attack.tscn" id="5_27at4"]
 [ext_resource type="PackedScene" uid="uid://cnfyqirr1itf6" path="res://Skills/Passives/plate_armor.tscn" id="6_oahbx"]
-[ext_resource type="PackedScene" uid="uid://dsc2xgayxx7x3" path="res://Skills/Passives/block.tscn" id="7_evn7j"]
+[ext_resource type="PackedScene" uid="uid://dsc2xgayxx7x3" path="res://Skills/Passives/Infantry/block.tscn" id="7_evn7j"]
 
 [node name="Narine" type="Node2D" unique_id=1063439351]
 script = ExtResource("1_2c5ho")

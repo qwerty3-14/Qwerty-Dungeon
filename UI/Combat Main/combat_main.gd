@@ -12,8 +12,9 @@ signal phase_zero_starting(phase_zero_actor_cos : Array[CombatObject])
 const CHARACTER_MENUS := preload("uid://bgpbbxceqfsfg")
 const END_TURN_EVENT := preload("uid://b35vd3fu6d2q")
 
-@export var room : Room
+@export var emergency_load_room : PackedScene
 
+var room : Room
 
 #current turn
 var current_actor_combat_object : CombatObject
@@ -49,10 +50,15 @@ func _ready() -> void:
 	Globals.over_room_renders = %OverRoomRenders
 	Globals.actions_menu = %ActionsMenu
 	
+	if not room:
+		room = emergency_load_room.instantiate()
+	%SubViewport.add_child(room)
+	
 	Globals.send_singletons_ready_signal()
 	MetaCombat.send_first_stage_loaded_signal(self)
 	start_combat()
 	
+	#should only be used when loading combat main directly
 	if not char_menu:
 		char_menu = CHARACTER_MENUS.instantiate()
 		char_menu.combat_main = self
@@ -86,9 +92,12 @@ func _on_cursor_manager_cursor_tile_position_changed(_position: Vector2i, _in_bo
 	elif _in_bounds:
 		if tile_occupied(_position):
 			var combat_object : CombatObject = combat_object_at_tile(_position)
-			if combat_object != current_actor_combat_object and combat_object.has_node("Actor"):
-				%ActionsMenu.load_actor(combat_object.get_node("Actor"))
-				%OverRoomRenders.highlight_movement_range(combat_object.get_node("Actor"))
+			if combat_object != current_actor_combat_object: 
+				if combat_object.has_node("Actor"):
+					%ActionsMenu.load_actor(combat_object.get_node("Actor"))
+					%OverRoomRenders.highlight_movement_range(combat_object.get_node("Actor"))
+				else:
+					%ActionsMenu.load_innannimate(combat_object)
 			temp_preview = true
 		elif temp_preview:
 			if current_actor:
@@ -325,13 +334,13 @@ func set_actor_acted(state : bool):
 		%EndTurnButton.text = "Delay Turn"
 
 ##Other Methods
-func next_stage():
+func next_stage(uid : String):
 	#PlayerStorage.retreive_players()
 	while combat_objects.size() > 0:
 		remove_combat_object(combat_objects[0])
 	%CombatEndPopup.reset()
 	room.queue_free()
-	room = load(room.next_room_path).instantiate()
+	room = load(uid).instantiate()
 	%SubViewport.add_child(room)
 	battle_finished = false
 	start_combat()
@@ -344,7 +353,8 @@ func open_char_menu(between_battle : bool):
 		add_sibling(char_menu)
 	char_menu.visible = true
 	if between_battle:
-		char_menu.set_between_battle_mode()
+		SaveManager.go_to_next_save_stage()
+		char_menu.set_between_battle_mode(room.next_room_path)
 	else:
 		char_menu.set_middle_of_battle_mode()
 	visible = false

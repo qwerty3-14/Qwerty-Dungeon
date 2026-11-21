@@ -26,6 +26,7 @@ MetaCombat="*uid://c1r2utjvcjlty"
 PlayerStorage="*uid://4wxpapxodir4"
 CombatEventManager="*uid://dm70uwsgmwehd"
 RuneLibrary="*uid://cbux8cdbyfp04"
+SaveManager="*uid://bedno16d084ks"
 
 [display]
 

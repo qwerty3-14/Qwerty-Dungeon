@@ -1,12 +1,15 @@
 @icon("uid://rdoh57xw2iae")
-extends Node
+extends Resource
 class_name Health
 ## Add health to a node, the node will be killed when it runs out
 
 
 signal health_changed(health: int)
 signal damage_recieved(amount: int)
-signal heal_recieved(amount: int)
+##emmmited when receiving a heal, amount is the amount attempted to heal
+signal heal_received(amount: int)
+##emitted after a heal, amount is the amount of health actually gained, so it can be less than heal_received if max helath is reached
+signal healed(amount : int)
 signal killed()
 signal topped_off()
 signal no_longer_max()
@@ -17,10 +20,13 @@ signal about_to_take_damage(amount: int)
 
 var current : int = 0
 
-func _ready():
+func _init() -> void:
 	current = maximum
 	health_changed.emit(current)
 
+func set_health(amount : int):
+	current = amount
+	health_changed.emit(current)
 
 func take_damage(amount : int):
 	#don't take damage if you're already dead
@@ -42,7 +48,8 @@ func take_damage(amount : int):
 
 
 func heal(amount : int):
-	heal_recieved.emit(amount)
+	var before : int = current
+	heal_received.emit(amount)
 	if(maximum == -1):
 		return
 	current += amount
@@ -50,3 +57,4 @@ func heal(amount : int):
 		current = maximum
 		topped_off.emit()
 	health_changed.emit(current)
+	healed.emit(current - before)

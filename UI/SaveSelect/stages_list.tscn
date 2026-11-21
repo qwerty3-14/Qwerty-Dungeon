@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://mpahn40ievy6"]
+
+[ext_resource type="Script" uid="uid://dpl6se8o4u8st" path="res://UI/SaveSelect/stages_list.gd" id="1_srbss"]
+
+[node name="StagesList" type="ScrollContainer" unique_id=1481526611]
+custom_minimum_size = Vector2(205, 160)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_srbss")
+
+[node name="Stages" type="VBoxContainer" parent="." unique_id=365340922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(205, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

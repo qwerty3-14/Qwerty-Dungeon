@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="GameSave" format=3 uid="uid://si6lh3pw3hkr"]
+
+[ext_resource type="Script" uid="uid://u218fad3wosx" path="res://Rune Stuff/Interactives/placed_rune_save.gd" id="1_6i78i"]
+[ext_resource type="Script" uid="uid://bikvf6t5m3ogo" path="res://Misc Scripts/game_save.gd" id="2_2hwj1"]
+
+[sub_resource type="Resource" id="Resource_uxq3l"]
+script = ExtResource("1_6i78i")
+rune_type = 26
+rotate_count = 1
+board_pos = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://u218fad3wosx"
+
+[resource]
+script = ExtResource("2_2hwj1")
+campaign_name = "Test"
+cur_stage = 1
+runes_in_storage = Array[int]([11, 31])
+actor_1 = "Bronze"
+actor_1_health = 1
+actor_1_tree_unlocks = Array[String](["Throw"])
+actor_1_hotbar = Dictionary[int, String]({
+0: "Unarmed Attack",
+3: "Suplex",
+4: "Throw",
+6: "Fireball"
+})
+actor_1_runes = Array[ExtResource("1_6i78i")]([SubResource("Resource_uxq3l")])
+actor_2 = "Narine"
+actor_3 = "Scarlet"
+actor_4 = "Sydney"
+metadata/_custom_type_script = "uid://bikvf6t5m3ogo"

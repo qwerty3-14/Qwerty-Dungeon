@@ -38,6 +38,13 @@ layout_mode = 2
 layout_mode = 2
 text = "New Game"
 
+[node name="CenterContainer7" type="CenterContainer" parent="VBoxContainer" unique_id=1374309890]
+layout_mode = 2
+
+[node name="LoadGame" type="Button" parent="VBoxContainer/CenterContainer7" unique_id=1588768170]
+layout_mode = 2
+text = "Load Game"
+
 [node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer" unique_id=1427307388]
 layout_mode = 2
 
@@ -75,6 +82,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [connection signal="pressed" from="VBoxContainer/CenterContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/CenterContainer7/LoadGame" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/CenterContainer2/Appendex" to="." method="_on_appendex_pressed"]
 [connection signal="pressed" from="VBoxContainer/CenterContainer4/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="VBoxContainer/CenterContainer5/Quit" to="." method="_on_quit_pressed"]

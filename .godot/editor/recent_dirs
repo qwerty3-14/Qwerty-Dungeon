@@ -1,24 +1,24 @@
+res://SkillResources/SkillInfo/Passives/
+res://Skills/Passives/Arcanist/
+res://Skills/Passives/
+res://Combat Objects/Innannimate/
+res://Resources/Shaders/
+res://
+res://Resources/ShaderMaterial/
+res://Resources/Curves/
+res://Resources/ParticleProcess/
+res://UI/SaveSelect/
+res://UI/MainMenu/
+res://Resources/Themes/
+res://Globals/
 res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/
 res://Skills/Actions/Weapon Attacks/
 res://SkillResources/SkillInfo/Actions/Basic Weapon Attacks/
-res://SkillResources/SkillInfo/Passives/
-res://Skills/Passives/
 res://Rooms/Tests/
 res://Combat Objects/Scavengers/
 res://UI/Combat Main/Middle UI/OverRoomRenders/
 res://SkillResources/SkillInfo/Actions/Meteorology/
 res://Skills/Actions/Meteorology/
 res://Status Effects/
-res://Resources/Curves/
-res://Combat Events/ActionEvents/SpellEvents/Fire/
-res://Combat Events/PassiveEvents/
-res://Combat Events/ActionEvents/SpellEvents/Elder/
-res://Rune Stuff/Interactives/
 /home/noah/Documents/Godot/Compiled Games/QwertyDungeon/
-res://SkillResources/SkillInfo/Tests/
-res://Skills/Tests/
-res://Globals/
-res://Resources/Tile Sets/
-res://Rooms/
-res://Combat Events/
 /home/noah/Documents/Godot/Editor Fonts/Fira_Code_v6.2/ttf/

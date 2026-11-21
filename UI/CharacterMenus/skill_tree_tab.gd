@@ -13,6 +13,7 @@ func load_skill_tree(_tree : SkillTree):
 	%CharacterTitle.load_actor_info(tree.actor.actor_info)
 	tree.points_changed.connect(_on_points_changed)
 	_on_points_changed(tree.points)
+	#tree.reparent(%SubViewport)
 	%SubViewport.add_child(tree)
 	for node : Node in tree.get_children():
 		if node is SkillTreeSlot:

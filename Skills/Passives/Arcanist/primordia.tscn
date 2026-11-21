@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://chmx0wxkx01oq"]
+
+[ext_resource type="Script" uid="uid://civk7wnih0dhy" path="res://Skills/Passives/Arcanist/primordia.gd" id="1_ijr6i"]
+[ext_resource type="Resource" uid="uid://21dwj6gimjke" path="res://SkillResources/SkillInfo/Passives/primordia_info.tres" id="2_4giaj"]
+
+[node name="Primordia" type="Node" unique_id=884731989]
+script = ExtResource("1_ijr6i")
+skill_info = ExtResource("2_4giaj")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[connection signal="attached_to_hotbar_slot" from="." to="." method="_on_attached_to_hotbar_slot"]
+[connection signal="removed_from_hotbar_slot" from="." to="." method="_on_removed_from_hotbar_slot"]

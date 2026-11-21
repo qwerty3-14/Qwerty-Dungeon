@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bnugpalvilcn6"]
 
 [ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_cbqet"]
-[ext_resource type="Texture2D" uid="uid://b4q8hr7pyw43i" path="res://Skills/Passives/GetToTheFrontlines.png" id="1_n8erd"]
+[ext_resource type="Texture2D" uid="uid://b4q8hr7pyw43i" path="res://Skills/Passives/Infantry/GetToTheFrontlines.png" id="1_n8erd"]
 
 [resource]
 script = ExtResource("1_cbqet")

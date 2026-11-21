@@ -19,15 +19,27 @@ func _ready() -> void:
 			%SkillHotbarRegion.add_child(new_slot)
 			new_slot.position = Vector2(i * 22, j * 22)
 
+func load_innannimate(combat_object : CombatObject):
+	if combat_object.health.health_changed.is_connected(set_hp):
+		combat_object.health.health_changed.disconnect(set_hp)
+	%APBar.visible = false
+	%MPBar.visible = false
+	%ActorTab.visible = false
+	setup_health(combat_object.health)
+	%Portrait.texture = null
+	if combat_object.in_info:
+		%"Name Label".text = combat_object.in_info.name
+	else:
+		%"Name Label".text = ""
+	%"Class Label".visible = false
+
 func load_actor(new_actor : Actor):
+	%APBar.visible = true
+	%MPBar.visible = true
+	%ActorTab.visible = true
+	%"Class Label".visible = true
 	%AttributesList.load_actor(new_actor)
 	%DefAndWard.load_defenses(new_actor.get_parent().defense, new_actor.get_parent().warding)
-	#clear old data
-	#for slot : SkillHotbarSlot in action_hotbar_slots:
-	#	if slot.action_started.is_connected(action_started_with.bind(slot)):
-	#		slot.action_started.disconnect(action_started_with.bind(slot))
-	#	if slot.action_ended.is_connected(action_ended_with.bind(slot)):
-	#		slot.action_ended.disconnect(action_ended_with.bind(slot))
 	for slot : SkillHotbarSlot in hotbar_slots:
 		if slot.button_focus_entered.is_connected(set_ap_cost):
 			slot.button_focus_entered.disconnect(set_ap_cost)
@@ -46,10 +58,7 @@ func load_actor(new_actor : Actor):
 		return
 	%Contents.visible = true
 	#Resource Bars
-	var max_hp_ratio =  (float)(actor.health.maximum) / Actor.MAX_MAX_HP
-	%HPBar.set_max_value(round(max_hp_ratio * MAX_HP_MAX_VALUE))
-	set_hp(actor.health.current)
-	actor.health.health_changed.connect(set_hp)
+	setup_health(actor.health)
 	%APBar.set_max_value(actor.max_ap)
 	set_ap(actor.cur_ap)
 	actor.ap_changed.connect(set_ap)
@@ -67,15 +76,19 @@ func load_actor(new_actor : Actor):
 	for index : int in actor.hotbar_skills:
 		if index < hotbar_slots.size() and index >= 0:
 			hotbar_slots[index].set_skill(actor.hotbar_skills[index])
-			#hotbar_slots[index].button_focus_entered.connect(set_ap_cost)
-			#hotbar_slots[index].button_focus_exit.connect(set_ap_cost.bind(0))
-			#if actor.hotbar_skills[index] is Action:
-			#	action_hotbar_slots.append(hotbar_slots[index])
-			#	hotbar_slots[index].action_started.connect(action_started_with.bind(hotbar_slots[index]))
-			#	hotbar_slots[index].action_ended.connect(action_ended_with.bind(hotbar_slots[index]))
 	greyout_unplayable_actions()
 	
 	reload_status()
+
+func setup_health(health : Health):
+	var max_hp_ratio =  (float)(health.maximum) / Actor.MAX_MAX_HP
+	%HPBar.set_max_value(round(max_hp_ratio * MAX_HP_MAX_VALUE))
+	set_hp(health.current)
+	health.health_changed.connect(set_hp)
+	if health.maximum <= 20:
+		%HPBar.position.x = 18
+	else:
+		%HPBar.position.x = 14
 
 func reload_status():
 	%Effects.get_children().map(func(child : Node) : child.queue_free())

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cpyo0mlsp58tk" path="res://Rune Stuff/Interactives/rune_loot.tscn" id="13_k17nr"]
 [ext_resource type="PackedScene" uid="uid://quye2o7abb5v" path="res://Combat Objects/Scavengers/scavenger_fencer.tscn" id="13_lyfkp"]
 [ext_resource type="PackedScene" uid="uid://blfocvi7ddpph" path="res://Combat Objects/Scavengers/armored_scavenger.tscn" id="14_k17nr"]
+[ext_resource type="PackedScene" uid="uid://sokb5ifvfxyo" path="res://Combat Objects/Innannimate/chest.tscn" id="14_lyfkp"]
 
 [node name="CastleHallways" type="Node2D" unique_id=1073154746 node_paths=PackedStringArray("tilemap", "combat_objects_node")]
 script = ExtResource("1_701mn")
@@ -146,3 +147,9 @@ position = Vector2(197, 58)
 
 [node name="RuneLoot" parent="CombatObjects/ReanimatedNobleF6" unique_id=864831183 instance=ExtResource("13_k17nr")]
 rune_key = 15
+
+[node name="Chest" parent="CombatObjects" unique_id=1027356927 instance=ExtResource("14_lyfkp")]
+position = Vector2(184, 39)
+
+[node name="RuneLoot" parent="CombatObjects/Chest" unique_id=651169814 instance=ExtResource("13_k17nr")]
+rune_key = 35

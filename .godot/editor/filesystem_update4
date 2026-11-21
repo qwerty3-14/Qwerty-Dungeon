@@ -1,53 +1,53 @@
+res://Rooms/castle_side.tscn
 res://Resources/Themes/default_theme.tres
+res://Resources/ParticleProcess/heal_particle_process.tres
 res://Resources/Shaders/damage_number_popup.gdshader
 res://Resources/Themes/TransparentButton.tres
-res://Resources/Themes/InfoPanel.tres
 res://Resources/Tile Sets/test_tiles.tres
 res://Resources/Themes/TinyBar.tres
-res://addons/TileMapDual/tile_map_dual.gd
 res://Resources/Tile Sets/CastleGrass.tres
-res://Resources/Tile Sets/castle_water.tres
 res://Resources/Tile Sets/functional_tile_set.tres
-res://Resources/Tile Sets/castle_floor.tres
-res://Resources/Themes/elder_particles.tres
-res://Resources/Themes/TransparentToggleButton.tres
-res://Skills/Actions/Weapon Attacks/peck_peck_peck.tscn
-res://Skills/Actions/Weapon Attacks/peck_peck_peck.gd
-res://SkillResources/SkillInfo/Actions/Basic Weapon Attacks/peck_peck_peck_info.tres
-res://Combat Objects/Scavengers/silverbeak.tscn
-res://UI/Combat Main/combat_main.tscn
-res://Skills/Components/target_range.gd
-res://Skills/Components/Weapon Attack/base_weapon_attack.gd
-res://Skills/Components/Weapon Attack/weapon_attack_damage.gd
-res://Skills/Components/Weapon Attack/modified_weapon_attack.tscn
-res://Skills/Components/Weapon Attack/modified_weapon_attack.gd
-res://Skills/Actions/Weapon Attacks/unarmed_attack.tscn
-res://Globals/write.gd
-res://UI/Common UI/InfoPanel/info_panel.tscn
-res://UI/Common UI/InfoPanel/info_panel.gd
-res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/cripple_info.tres
-res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/charge_info.tres
-res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/lucky_attack_info.tres
-res://SkillResources/SkillInfo/Reactions/opprotunist_info.tres
-res://Skills/Components/skill.gd
-res://Skills/Actions/Weapon Attacks/go_for_the_eyes.tscn
-res://Status Effects/cripple_status.tscn
-res://Status Effects/blind.gd
-res://Status Effects/Potions/defense_potion_status.tscn
-res://Combat Objects/Generic/actor.tscn
-res://Combat Objects/Generic/actor.gd
-res://Skills/Actions/Weapon Attacks/go_for_the_eyes.gd
-res://Skills/Actions/Weapon Attacks/cripple.tscn
-res://Skills/Actions/Weapon Attacks/cripple.gd
-res://combat_object.gd
-res://Combat Events/ActionEvents/weapon_attack_event.gd
-res://Status Effects/Components/imbue.gd
-res://Status Effects/Potions/poison_status.tscn
-res://Skills/Components/target_range.tscn
-res://Skills/Actions/Meteorology/personal_rain_cloud.tscn
-res://Skills/Passives/full_armor.tscn
-res://Skills/Passives/optimal_positioning.tscn
-res://Rooms/castle_side.tscn
-res://Skill Trees/Components/SkillTree.gd
-res://Rooms/Components/room.gd
+res://addons/TileMapDual/tile_map_dual.gd
+res://Resources/Tile Sets/castle_water.tres
 res://Resources/Tile Sets/bridge_tiles.tres
+res://Resources/Shaders/heal_popup_shaderl.gdshader
+res://Resources/Tile Sets/castle_floor.tres
+res://Resources/Shaders/canvas_group_shader.gdshader
+res://Resources/Shaders/fill_all_shader.gdshader
+res://Combat Events/ActionEvents/weapon_attack_event.gd
+res://Resources/Themes/elder_particles.tres
+res://DebugSaves/First: Castle Ruins - 3.tres
+res://Globals/save_manager.gd
+res://Resources/Themes/TransparentToggleButton.tres
+res://DebugSaves/Debug 2.tres
+res://Rooms/castle_hallways.tscn
+res://UI/Combat Main/combat_main.tscn
+res://Rune Stuff/Interactives/rune_library.gd
+res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/go_for_the_eyes_info.tres
+res://Skills/Passives/primordia.tscn
+res://Skills/Passives/primordia.gd
+res://SkillResources/SkillInfo/Passives/primordia_info.tres
+res://Skills/Actions/Weapon Attacks/lucky_attack.tscn
+res://Skills/Actions/Weapon Attacks/LuckyAttack.gd
+res://Rooms/Tests/silverbeak_test.gd
+res://Rooms/Tests/silverbeak_test.tscn
+res://Skill Trees/arcanist_skill_tree.tscn
+res://SkillResources/SkillInfo/Passives/expansive.tscn
+res://SkillResources/SkillInfo/Passives/expansive.gd
+res://Skills/Passives/expansion.tscn
+res://Skills/Passives/expansion.gd
+res://SkillResources/SkillInfo/Passives/expansion_info.tres
+res://Skills/Passives/Arcanist/expansion.tscn
+res://Skills/Passives/shadowstab.tscn
+res://Skills/Passives/get_to_the_frontlines.tscn
+res://Skills/Actions/Elder/miasma.tscn
+res://Skills/Passives/Arcanist/expansion.gd
+res://Skills/Actions/Elder/miasma.gd
+res://Skills/Passives/Arcanist/potent_miasma.tscn
+res://Skills/Passives/Arcanist/potent_miasma.gd
+res://Combat Events/ActionEvents/SpellEvents/Elder/miasma_event.gd
+res://SkillResources/SkillInfo/Passives/potent_miasma_info.tres
+res://Skills/Passives/Arcanist/weakening_miasma.tscn
+res://Skills/Passives/Arcanist/weakening_miasma.gd
+res://SkillResources/SkillInfo/Passives/weakening_miasma.tres
+res://Status Effects/weakening_miasma_status.gd

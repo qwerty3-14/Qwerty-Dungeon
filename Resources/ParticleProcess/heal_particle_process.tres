@@ -1,0 +1,23 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dxd5laryyn1to"]
+
+[sub_resource type="Curve" id="Curve_t5pla"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jjj0j"]
+curve = SubResource("Curve_t5pla")
+
+[sub_resource type="Curve" id="Curve_xk2a3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7672956, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kps3k"]
+curve = SubResource("Curve_xk2a3")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6, 7, 0)
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_kps3k")
+alpha_curve = SubResource("CurveTexture_jjj0j")

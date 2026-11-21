@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dbpjrx421dgib"]
 
-[ext_resource type="Script" uid="uid://dtpvhbwwvt6hr" path="res://Rooms/Components/room.gd" id="1_pyvn8"]
+[ext_resource type="Script" uid="uid://pk4joxdu8mgn" path="res://Rooms/castle_side.gd" id="1_y8kyd"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_kko7m"]
 [ext_resource type="TileSet" uid="uid://dna48yv0si8ho" path="res://Resources/Tile Sets/CastleGrass.tres" id="3_57hk5"]
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/tile_map_dual.gd" id="4_00jck"]
@@ -8,6 +8,7 @@
 [ext_resource type="TileSet" uid="uid://d2fpfr8drc3v7" path="res://Resources/Tile Sets/functional_tile_set.tres" id="5_ha5gw"]
 [ext_resource type="TileSet" uid="uid://c0s46wixtgvgv" path="res://Resources/Tile Sets/castle_floor.tres" id="6_57hk5"]
 [ext_resource type="PackedScene" uid="uid://8wombk25u6xe" path="res://Rooms/Components/player_start_point.tscn" id="8_ha5gw"]
+[ext_resource type="Texture2D" uid="uid://cfvmqhi1im7v6" path="res://Rooms/Components/TwigBridge.png" id="8_t86kr"]
 [ext_resource type="PackedScene" uid="uid://dhanntoxagmpu" path="res://Combat Objects/Scavengers/scavenger_meterologist.tscn" id="9_6r7ts"]
 [ext_resource type="PackedScene" uid="uid://cpyo0mlsp58tk" path="res://Rune Stuff/Interactives/rune_loot.tscn" id="10_8suob"]
 [ext_resource type="PackedScene" uid="uid://qgowxtpx3rmr" path="res://Combat Objects/Scavengers/scavenger_bruiser.tscn" id="11_vdkq0"]
@@ -18,9 +19,22 @@
 [ext_resource type="PackedScene" uid="uid://belhghfdfg4ou" path="res://Combat Objects/Scavengers/scavenger_arcanist.tscn" id="16_p8atc"]
 [ext_resource type="Script" uid="uid://bfpu6i8i7k66h" path="res://Rooms/Components/reinforcement_spawn.gd" id="17_5nist"]
 [ext_resource type="PackedScene" uid="uid://d3x4bj8bjeuh1" path="res://Combat Objects/Scavengers/silverbeak.tscn" id="18_y8kyd"]
+[ext_resource type="PackedScene" uid="uid://gg2tkk5gqm1b" path="res://Combat Objects/Innannimate/dead_tree.tscn" id="19_y8kyd"]
+[ext_resource type="PackedScene" uid="uid://sokb5ifvfxyo" path="res://Combat Objects/Innannimate/chest.tscn" id="21_mwjmo"]
+[ext_resource type="Script" uid="uid://4g5nvqjqtdk0" path="res://Health/health.gd" id="22_cublq"]
+
+[sub_resource type="Resource" id="Resource_h6bwy"]
+script = ExtResource("22_cublq")
+maximum = 10
+metadata/_custom_type_script = "uid://4g5nvqjqtdk0"
+
+[sub_resource type="Resource" id="Resource_cdr86"]
+script = ExtResource("22_cublq")
+maximum = 10
+metadata/_custom_type_script = "uid://4g5nvqjqtdk0"
 
 [node name="CastleSide" type="Node2D" unique_id=399999012 node_paths=PackedStringArray("tilemap", "combat_objects_node")]
-script = ExtResource("1_pyvn8")
+script = ExtResource("1_y8kyd")
 tilemap = NodePath("FunctionalLayer")
 combat_objects_node = NodePath("CombatObjects")
 start_tip = "Some stages will have reinforcements appear.
@@ -59,6 +73,12 @@ tile_map_data = PackedByteArray("AAAGAAQAAAAAAAAAAAAFAAUAAAAAAAEAAAAGAAUAAAAAAAA
 tile_set = ExtResource("5_ha5gw")
 navigation_enabled = false
 
+[node name="TwigBridge" type="Sprite2D" parent="." unique_id=366178145]
+unique_name_in_owner = true
+visible = false
+position = Vector2(192, 89)
+texture = ExtResource("8_t86kr")
+
 [node name="CombatObjects" type="Node2D" parent="." unique_id=1407469301]
 
 [node name="PlayerStartPoint" parent="CombatObjects" unique_id=121872414 instance=ExtResource("8_ha5gw")]
@@ -95,10 +115,10 @@ position = Vector2(58, 8)
 rune_key = 2
 
 [node name="ScavengerArcher" parent="CombatObjects" unique_id=1468662785 instance=ExtResource("12_22dl7")]
-position = Vector2(231, 121)
+position = Vector2(70, 229)
 
 [node name="RuneLoot" parent="CombatObjects/ScavengerArcher" unique_id=1624786945 instance=ExtResource("10_8suob")]
-rune_key = 31
+rune_key = 16
 
 [node name="ReanimatedNobleM" parent="CombatObjects" unique_id=1326996293 instance=ExtResource("13_q5nb5")]
 position = Vector2(56, 72)
@@ -123,12 +143,6 @@ position = Vector2(56, 174)
 
 [node name="RuneLoot" parent="CombatObjects/ArmoredScavenger" unique_id=1287936077 instance=ExtResource("10_8suob")]
 rune_key = 11
-
-[node name="ScavengerArcher2" parent="CombatObjects" unique_id=32156964 instance=ExtResource("12_22dl7")]
-position = Vector2(55, 215)
-
-[node name="RuneLoot" parent="CombatObjects/ScavengerArcher2" unique_id=1322560172 instance=ExtResource("10_8suob")]
-rune_key = 16
 
 [node name="ScavengerArcanist" parent="CombatObjects" unique_id=1512564168 instance=ExtResource("16_p8atc")]
 position = Vector2(56, 55)
@@ -164,3 +178,30 @@ script = ExtResource("17_5nist")
 packed_combat_object = ExtResource("11_vdkq0")
 phase_arriving = 10
 metadata/_custom_type_script = "uid://bfpu6i8i7k66h"
+
+[node name="DeadTree" parent="CombatObjects" unique_id=1277574623 instance=ExtResource("19_y8kyd")]
+unique_name_in_owner = true
+position = Vector2(168, 87)
+
+[node name="ReinforcementSpawn5" type="Marker2D" parent="CombatObjects" unique_id=769919036]
+position = Vector2(247, 204)
+script = ExtResource("17_5nist")
+packed_combat_object = ExtResource("12_22dl7")
+phase_arriving = 2
+metadata/_custom_type_script = "uid://bfpu6i8i7k66h"
+
+[node name="Chest" parent="CombatObjects" unique_id=1027356927 instance=ExtResource("21_mwjmo")]
+position = Vector2(55, 216)
+health = SubResource("Resource_h6bwy")
+
+[node name="RuneLoot" parent="CombatObjects/Chest" unique_id=920266922 instance=ExtResource("10_8suob")]
+rune_key = 36
+
+[node name="Chest2" parent="CombatObjects" unique_id=728125543 instance=ExtResource("21_mwjmo")]
+position = Vector2(168, 7)
+health = SubResource("Resource_cdr86")
+
+[node name="RuneLoot" parent="CombatObjects/Chest2" unique_id=343445400 instance=ExtResource("10_8suob")]
+rune_key = 37
+
+[connection signal="killed" from="CombatObjects/DeadTree" to="." method="_on_dead_tree_killed"]
