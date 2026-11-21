@@ -110,7 +110,8 @@ func save_game():
 		DirAccess.make_dir_absolute(SAVES_PATH)
 	if not DirAccess.dir_exists_absolute(SAVES_PATH + "/" + save.campaign_name):
 		DirAccess.make_dir_absolute(SAVES_PATH + "/" + save.campaign_name)
-	ResourceSaver.save(save, SAVES_PATH + "/" + save.campaign_name + "/" + save.campaign_name +": " + STAGE_NAME[save.cur_stage] + ".tres")
+	var error = ResourceSaver.save(save, SAVES_PATH + "/" + save.campaign_name + "/" + save.campaign_name +"; " + STAGE_NAME[save.cur_stage] + ".tres")
+	
 
 func load_game(save : GameSave):
 	PlayerStorage.clear_players()
