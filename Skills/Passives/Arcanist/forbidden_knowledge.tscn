@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://btiqec0m4j3ei"]
+
+[ext_resource type="Script" uid="uid://cp7q46m67ufv7" path="res://Skills/Components/skill.gd" id="1_dmj16"]
+[ext_resource type="Resource" uid="uid://du7acfbnsc713" path="res://SkillResources/SkillInfo/Passives/forbidden_knowledge_info.tres" id="2_s1sx6"]
+
+[node name="ForbiddenKnowledge" type="Node" unique_id=1956919327]
+script = ExtResource("1_dmj16")
+skill_info = ExtResource("2_s1sx6")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
