@@ -1,3 +1,8 @@
+res://Combat Objects/Summons/
+res://Resources/ParticleProcess/
+res://SkillResources/SkillInfo/Reactions/
+res://Skills/Reactions/
+res://UI/Combat Main/Middle UI/ReactionAsk/
 res://SkillResources/SkillInfo/Passives/
 res://Skills/Passives/Arcanist/
 res://Skills/Passives/
@@ -6,7 +11,6 @@ res://Resources/Shaders/
 res://
 res://Resources/ShaderMaterial/
 res://Resources/Curves/
-res://Resources/ParticleProcess/
 res://UI/SaveSelect/
 res://UI/MainMenu/
 res://Resources/Themes/
@@ -16,9 +20,5 @@ res://Skills/Actions/Weapon Attacks/
 res://SkillResources/SkillInfo/Actions/Basic Weapon Attacks/
 res://Rooms/Tests/
 res://Combat Objects/Scavengers/
-res://UI/Combat Main/Middle UI/OverRoomRenders/
-res://SkillResources/SkillInfo/Actions/Meteorology/
-res://Skills/Actions/Meteorology/
-res://Status Effects/
 /home/noah/Documents/Godot/Compiled Games/QwertyDungeon/
 /home/noah/Documents/Godot/Editor Fonts/Fira_Code_v6.2/ttf/

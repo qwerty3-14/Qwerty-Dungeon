@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://du7acfbnsc713"]
+
+[ext_resource type="Texture2D" uid="uid://dxhn36spai8js" path="res://Skills/Passives/Arcanist/ForbiddenKnowledge.png" id="1_3pexr"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_bxvwk"]
+
+[resource]
+script = ExtResource("2_bxvwk")
+icon = ExtResource("1_3pexr")
+display_name = "Forbidden Knowledge"
+description = "Adds an additional column to {Actor}'s rune board"
+skill_path = "uid://btiqec0m4j3ei"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

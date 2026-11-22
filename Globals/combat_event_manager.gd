@@ -15,6 +15,13 @@ func remove_dependent_events(combat_object : CombatObject):
 			event.queue_free()
 	combat_event_queue = combat_event_queue.filter(func(event : CombatEvent): return not event.dependent_combat_objects.has(combat_object))
 
+func pause_current_event():
+	if curr_combat_event:
+		curr_combat_event.paused = true
+		
+func resume_current_event():
+	if curr_combat_event:
+		curr_combat_event.paused = false
 
 func cancel_step_queue():
 	combat_event_queue.clear()

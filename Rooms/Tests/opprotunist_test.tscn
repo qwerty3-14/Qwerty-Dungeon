@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://cqskm446udqlm" path="res://Resources/Tile Sets/test_tiles.tres" id="2_f7rmj"]
 [ext_resource type="PackedScene" uid="uid://yuvv0y32kwy2" path="res://Combat Objects/Player Characters/narine.tscn" id="3_3f3su"]
 [ext_resource type="PackedScene" uid="uid://dhu6god1pg1yd" path="res://Combat Objects/Scavengers/reanimated_noble_m.tscn" id="4_xlk6s"]
+[ext_resource type="PackedScene" uid="uid://cmd7nlwoq1fev" path="res://Combat Objects/Player Characters/scarlet.tscn" id="5_f7rmj"]
 
 [node name="OpprotunistTest" type="Node2D" unique_id=975796119 node_paths=PackedStringArray("tilemap", "combat_objects_node")]
 script = ExtResource("1_licdv")
@@ -24,5 +25,13 @@ position = Vector2(105, 121)
 [node name="ReanimatedNobleM" parent="CombatObjects" unique_id=1326996293 instance=ExtResource("4_xlk6s")]
 unique_name_in_owner = true
 position = Vector2(152, 120)
+
+[node name="ReanimatedNobleM2" parent="CombatObjects" unique_id=1299241323 instance=ExtResource("4_xlk6s")]
+unique_name_in_owner = true
+position = Vector2(168, 120)
+
+[node name="Scarlet" parent="CombatObjects" unique_id=275822502 instance=ExtResource("5_f7rmj")]
+unique_name_in_owner = true
+position = Vector2(120, 168)
 
 [connection signal="ready" from="." to="." method="_on_ready"]

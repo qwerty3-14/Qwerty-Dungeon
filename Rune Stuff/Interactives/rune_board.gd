@@ -7,9 +7,7 @@ var occupied_tiles : Array[bool] = [false]
 var actor : Actor
 
 func _ready():
-	%BoardArea.shape.size = size + Vector2(-4, -4)
-	%BoardArea.position = %BoardArea.shape.size * 0.5
-	tile_bounds = Vector2i((size + Vector2(-5, -5)) * 0.125)
+	update_board_area_size()
 	occupied_tiles.resize(tile_bounds.x * tile_bounds.y)
 
 
@@ -23,6 +21,19 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_area_exited(_area: Area2D) -> void:
 	if hovering_rune:
 		remove_hovering_rune()
+
+func add_column():
+	custom_minimum_size.x += 8
+	size.x += 8
+	update_board_area_size()
+	for row : int in tile_bounds.y:
+		occupied_tiles.insert((row * tile_bounds.x) + (tile_bounds.x - 1), false)
+
+func update_board_area_size():
+	%BoardArea.shape.size = size + Vector2(-4, -4)
+	%BoardArea.position = %BoardArea.shape.size * 0.5
+	tile_bounds = Vector2i((size + Vector2(-5, -5)) * 0.125)
+	
 
 func get_placed_runes() -> Array[PlacedRuneSave]:
 	var out_array : Array[PlacedRuneSave] = []

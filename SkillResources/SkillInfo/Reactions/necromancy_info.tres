@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cwkj5302el6br"]
+
+[ext_resource type="Texture2D" uid="uid://dxo087arybw62" path="res://Skills/Reactions/Necromancy.png" id="1_i21qr"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_0rd30"]
+
+[resource]
+script = ExtResource("2_0rd30")
+icon = ExtResource("1_i21qr")
+display_name = "Necromancy"
+description = "Raise a skeleton.
+
+Can only be used when a character dies."
+skill_type = 2
+skill_path = "uid://d1pyhwi4svo5b"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

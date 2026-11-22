@@ -52,6 +52,7 @@ var sub_initative : int = 0
 var health : Health
 var actions : Array[Action] = []
 var default_weapon_attack : WeaponAttack
+var rune_board : RuneBoard
 
 var co_parent : CombatObject
 

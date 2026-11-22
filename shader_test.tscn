@@ -3,16 +3,11 @@
 [ext_resource type="Material" uid="uid://bee3ejpxmkqig" path="res://Resources/ShaderMaterial/heal_popup_shader_material.tres" id="1_h5org"]
 [ext_resource type="Shader" uid="uid://bhoracw8jv23g" path="res://Resources/Shaders/canvas_group_shader.gdshader" id="3_h5org"]
 [ext_resource type="Texture2D" uid="uid://cdnu6fj4yh1jm" path="res://green21.png" id="4_14ang"]
-[ext_resource type="Shader" uid="uid://cwqt6qqgpbko0" path="res://Resources/Shaders/fill_all_shader.gdshader" id="4_p4bue"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_14ang"]
 shader = ExtResource("3_h5org")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5org"]
-shader = ExtResource("4_p4bue")
-
 [node name="ShaderTest" type="ColorRect" unique_id=226344202]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -33,7 +28,7 @@ texture = ExtResource("4_14ang")
 material = SubResource("ShaderMaterial_14ang")
 
 [node name="Label" type="Label" parent="." unique_id=1443352015]
-material = SubResource("ShaderMaterial_h5org")
+material = ExtResource("1_h5org")
 layout_mode = 0
 offset_left = 233.0
 offset_top = 135.0

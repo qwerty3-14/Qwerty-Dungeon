@@ -51,3 +51,34 @@ res://Skills/Passives/Arcanist/weakening_miasma.tscn
 res://Skills/Passives/Arcanist/weakening_miasma.gd
 res://SkillResources/SkillInfo/Passives/weakening_miasma.tres
 res://Status Effects/weakening_miasma_status.gd
+res://shader_test.tscn
+res://Skills/Passives/Arcanist/forbidden_knowledge.tscn
+res://Skills/Passives/Infantry/toughness.tscn
+res://Skills/Passives/Infantry/toughness.gd
+res://DebugSaves/First: Castle Ruins - 3, Setup.tres
+res://Globals/player_storage.gd
+res://Skills/Passives/Arcanist/forbidden_knowledge.gd
+res://Combat Objects/Generic/actor.tscn
+res://Combat Objects/Generic/actor.gd
+res://UI/CharacterMenus/charcter_rune_board.tscn
+res://UI/CharacterMenus/character_menus.gd
+res://Rune Stuff/Interactives/rune_board.tscn
+res://Rune Stuff/Interactives/rune_board.gd
+res://UI/Combat Main/Middle UI/ReactionAsk/reaction_ask.tscn
+res://UI/Combat Main/Middle UI/ReactionAsk/reaction_ask.gd
+res://Skills/Components/reaction.tscn
+res://Skills/Components/reaction.gd
+res://Skills/Reactions/opprotunist.tscn
+res://Skills/Reactions/opprotunist.gd
+res://Globals/combat_event_manager.gd
+res://UI/Combat Main/Middle UI/OverRoomRenders/over_room_renders.tscn
+res://UI/Combat Main/Middle UI/OverRoomRenders/over_room_renders.gd
+res://UI/Combat Main/cursor_manager.gd
+res://Rooms/Tests/opprotunist_test.tscn
+res://Skills/Reactions/necromancy.tscn
+res://Skills/Reactions/necromancy.gd
+res://Rooms/Tests/opprotunist_test.gd
+res://SkillResources/SkillInfo/Reactions/necromancy_info.tres
+res://Combat Events/ActionEvents/NecromancyEvent.gd
+res://Combat Events/ActionEvents/SpellEvents/Fire/fireball_effect.tscn
+res://Combat Objects/Summons/skeleton.tscn

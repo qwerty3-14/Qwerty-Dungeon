@@ -30,6 +30,9 @@ func retreive_player(player : CombatObject):
 	player.reparent(self)
 	player.position = Vector2.ZERO
 	player.get_node("Actor").cur_ap = 0
+	for node : Node in player.get_children():
+		if node is StatusEffect:
+			node.queue_free()
 
 func clear_players():
 	for player : CombatObject in players:

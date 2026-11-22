@@ -1,0 +1,19 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://ilrpnci4gubb"]
+
+[sub_resource type="Curve" id="Curve_sc5ad"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49685538, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kps3k"]
+curve = SubResource("Curve_sc5ad")
+
+[resource]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 70, 0)
+alpha_curve = SubResource("CurveTexture_kps3k")
