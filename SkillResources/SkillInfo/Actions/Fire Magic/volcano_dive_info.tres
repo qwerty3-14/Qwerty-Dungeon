@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bgaa5obtoy646"]
+
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_au2yv"]
+[ext_resource type="Texture2D" uid="uid://glbiq1575frf" path="res://Skills/Actions/Fire/VolcanoDive.png" id="1_pw6w2"]
+
+[resource]
+script = ExtResource("1_au2yv")
+icon = ExtResource("1_pw6w2")
+display_name = "Volcano Dive"
+description = "Jump to a position to deal<FD3> and push enemies in an area around you.
+
+Pushed targets take damage if it can't move the full distance.
+
+{DP}x3 (fire)
+{DP} (push)"
+skill_type = 1
+target_range = 8.0
+min_target_range = 2.5
+aoe = 2.5
+ap_cost = 10
+action_cooldown = 5
+action_type = 5
+skill_path = "uid://dc4gg6aeiyuo1"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

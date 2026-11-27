@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://criepepk81486"]
 
 [ext_resource type="Script" uid="uid://45aq1saawh2a" path="res://Skill Trees/Components/SkillTree.gd" id="1_85aoo"]
+[ext_resource type="PackedScene" uid="uid://bw8vsrwxeo0h2" path="res://Skill Trees/Components/curved_link_arrow.tscn" id="2_1q4w3"]
 [ext_resource type="PackedScene" uid="uid://bvqr5lvj0clth" path="res://Skill Trees/Components/skill_tree_slot.tscn" id="2_5f7sj"]
+[ext_resource type="PackedScene" uid="uid://b47oifrpcp4ft" path="res://Skill Trees/Components/link_arrow.tscn" id="3_e6n2b"]
+[ext_resource type="PackedScene" uid="uid://d27mtjx2w00pu" path="res://Skill Trees/Components/chain.tscn" id="4_e6n2b"]
 
 [node name="BrewerSkillTree" type="Control" unique_id=493972082]
 custom_minimum_size = Vector2(256, 256)
@@ -13,6 +16,7 @@ script = ExtResource("1_85aoo")
 metadata/_custom_type_script = "uid://45aq1saawh2a"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1436965486]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +24,109 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14287072, 0.2506041, 0.1399523, 1)
+
+[node name="CurvedLinkArrow18" parent="." unique_id=1438768544 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 85.0
+offset_right = 239.0
+offset_bottom = 119.0
+
+[node name="CurvedLinkArrow19" parent="." unique_id=848415353 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 85.0
+offset_right = 217.0
+offset_bottom = 119.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow" parent="." unique_id=339637111 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 37.0
+offset_right = 219.0
+offset_bottom = 74.0
+
+[node name="CurvedLinkArrow2" parent="." unique_id=1366353434 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 85.0
+offset_right = 115.0
+offset_bottom = 106.0
+
+[node name="LinkArrow" parent="." unique_id=986622274 instance=ExtResource("3_e6n2b")]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 48.0
+offset_right = 135.0
+offset_bottom = 74.0
+
+[node name="LinkArrow3" parent="." unique_id=185173946 instance=ExtResource("3_e6n2b")]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 187.0
+offset_right = 199.0
+offset_bottom = 221.0
+
+[node name="LinkArrow2" parent="." unique_id=1260709319 instance=ExtResource("3_e6n2b")]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 48.0
+offset_right = 93.0
+offset_bottom = 74.0
+
+[node name="CurvedLinkArrow14" parent="." unique_id=254724114 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 102.0
+offset_right = 158.0
+offset_bottom = 120.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow15" parent="." unique_id=861166992 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 148.0
+offset_right = 157.0
+offset_bottom = 166.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow4" parent="." unique_id=2025987059 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 85.0
+offset_right = 133.0
+offset_bottom = 108.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow5" parent="." unique_id=268812687 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 102.0
+offset_right = 117.0
+offset_bottom = 120.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow6" parent="." unique_id=840692331 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 136.0
+offset_bottom = 120.0
+
+[node name="Chain" parent="." unique_id=1031715725 instance=ExtResource("4_e6n2b")]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 121.0
+offset_right = 223.0
+offset_bottom = 128.0
+
+[node name="Chain2" parent="." unique_id=887586571 instance=ExtResource("4_e6n2b")]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 229.0
+offset_right = 185.0
+offset_bottom = 236.0
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=711002070]
 layout_mode = 1
@@ -31,6 +138,66 @@ offset_top = 12.0
 offset_right = 74.0
 offset_bottom = 48.0
 grow_horizontal = 2
+
+[node name="PanelContainer4" type="PanelContainer" parent="." unique_id=2012589105]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 98.0
+offset_right = -11.0
+offset_bottom = 114.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer4" unique_id=1592603047]
+layout_mode = 2
+text = "OR"
+
+[node name="CurvedLinkArrow10" parent="." unique_id=1115057344 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 130.0
+offset_right = 221.0
+offset_bottom = 151.0
+
+[node name="CurvedLinkArrow11" parent="." unique_id=222296814 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 130.0
+offset_right = 239.0
+offset_bottom = 153.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow12" parent="." unique_id=476767683 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 147.0
+offset_right = 223.0
+offset_bottom = 165.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow13" parent="." unique_id=1797275791 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 147.0
+offset_right = 242.0
+offset_bottom = 165.0
+
+[node name="PanelContainer6" type="PanelContainer" parent="." unique_id=560309250]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 75.0
+offset_top = 143.0
+offset_right = 95.0
+offset_bottom = 159.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer6" unique_id=947247844]
+layout_mode = 2
+text = "OR"
 
 [node name="ShortswordSlot" parent="." unique_id=350782598 instance=ExtResource("2_5f7sj")]
 layout_mode = 0
@@ -107,25 +274,294 @@ layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 76.0
-offset_top = 68.0
-offset_right = 76.0
-offset_bottom = 68.0
+offset_left = 75.0
+offset_top = 74.0
+offset_right = 75.0
+offset_bottom = 74.0
 grow_horizontal = 1
 grow_vertical = 1
 library_key = "Weak Potion"
 availible = true
+
+[node name="ThrowSlot" parent="." unique_id=876847981 instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 201.0
+offset_top = 74.0
+offset_right = 201.0
+offset_bottom = 74.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Throw Potion"
+availible = true
+
+[node name="WardSlot" parent="." unique_id=871378866 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 181.0
+offset_top = 119.0
+offset_right = 181.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Warding Potion"
+prerequisites = [NodePath("../ThrowSlot")]
+
+[node name="DoubleDipSlot" parent="." unique_id=2074097084 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 181.0
+offset_top = 165.0
+offset_right = 181.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Double Dip"
+prerequisites = [NodePath("../WardSlot"), NodePath("../CleanseSlot")]
+prerequisites_required = 1
+
+[node name="PandemicSlot" parent="." unique_id=1390458377 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 181.0
+offset_top = 221.0
+offset_right = 181.0
+offset_bottom = 221.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Pandemic"
+prerequisites = [NodePath("../DoubleDipSlot")]
+mutually_exlusives = [NodePath("../NewFormulaSlot")]
+prerequisites_required = 1
+
+[node name="SyringeSlot" parent="." unique_id=1562638878 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 224.0
+offset_top = 165.0
+offset_right = 224.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Syringe"
+prerequisites = [NodePath("../WardSlot"), NodePath("../CleanseSlot")]
+prerequisites_required = 1
+
+[node name="CleanseSlot" parent="." unique_id=1870514555 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 221.0
+offset_top = 119.0
+offset_right = 221.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Cleanse Potion"
+prerequisites = [NodePath("../ThrowSlot")]
 
 [node name="SpellbaneSlot" parent="." unique_id=26097485 instance=ExtResource("2_5f7sj")]
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 155.0
-offset_top = 66.0
-offset_right = 155.0
-offset_bottom = 66.0
+offset_left = 117.0
+offset_top = 74.0
+offset_right = 117.0
+offset_bottom = 74.0
 grow_horizontal = 1
 grow_vertical = 1
 library_key = "Spellbane Potion"
 availible = true
+
+[node name="ThinSlot" parent="." unique_id=1375157154 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 75.0
+offset_top = 120.0
+offset_right = 75.0
+offset_bottom = 120.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Thinning Potion"
+prerequisites = [NodePath("../WeakSlot"), NodePath("../SpellbaneSlot")]
+prerequisites_required = 1
+
+[node name="ResIsFutileSlot" parent="." unique_id=254444728 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 34.0
+offset_top = 120.0
+offset_right = 34.0
+offset_bottom = 120.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Resistance Is Futile"
+prerequisites = [NodePath("../WeakSlot"), NodePath("../SpellbaneSlot")]
+prerequisites_required = 1
+
+[node name="SlothSlot" parent="." unique_id=1511869131 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 118.0
+offset_top = 120.0
+offset_right = 118.0
+offset_bottom = 120.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Sloth Potion"
+prerequisites = [NodePath("../WeakSlot"), NodePath("../SpellbaneSlot")]
+prerequisites_required = 1
+
+[node name="CurvedLinkArrow3" parent="." unique_id=660348408 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 131.0
+offset_right = 115.0
+offset_bottom = 152.0
+
+[node name="CurvedLinkArrow7" parent="." unique_id=1646804416 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 131.0
+offset_right = 135.0
+offset_bottom = 154.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow8" parent="." unique_id=1221882164 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 148.0
+offset_right = 117.0
+offset_bottom = 166.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow9" parent="." unique_id=2145491347 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 148.0
+offset_right = 136.0
+offset_bottom = 166.0
+
+[node name="PanelContainer5" type="PanelContainer" parent="." unique_id=1389960735]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 144.0
+offset_right = -11.0
+offset_bottom = 160.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer5" unique_id=372359730]
+layout_mode = 2
+text = "OR"
+
+[node name="CurvedLinkArrow16" parent="." unique_id=103611033 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 177.0
+offset_right = 115.0
+offset_bottom = 221.0
+
+[node name="CurvedLinkArrow17" parent="." unique_id=1847646768 instance=ExtResource("2_1q4w3")]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 177.0
+offset_right = 135.0
+offset_bottom = 221.0
+scale = Vector2(-1, 1)
+
+[node name="PanelContainer7" type="PanelContainer" parent="." unique_id=1119326603]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 190.0
+offset_right = -11.0
+offset_bottom = 206.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer7" unique_id=1873546001]
+layout_mode = 2
+text = "OR"
+
+[node name="StupidSlot" parent="." unique_id=710499685 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 75.0
+offset_top = 166.0
+offset_right = 75.0
+offset_bottom = 166.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Stupid Potion"
+prerequisites = [NodePath("../ThinSlot"), NodePath("../SlothSlot")]
+prerequisites_required = 1
+
+[node name="NewFormulaSlot" parent="." unique_id=523897847 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 97.0
+offset_top = 221.0
+offset_right = 97.0
+offset_bottom = 221.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "New Formula"
+prerequisites = [NodePath("../MisfortuneSlot"), NodePath("../StupidSlot")]
+mutually_exlusives = [NodePath("../PandemicSlot")]
+prerequisites_required = 1
+
+[node name="MobileLabSlot" parent="." unique_id=1082611853 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 33.0
+offset_top = 166.0
+offset_right = 33.0
+offset_bottom = 166.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Mobile Lab"
+prerequisites = [NodePath("../ThinSlot"), NodePath("../SlothSlot")]
+prerequisites_required = 1
+
+[node name="MisfortuneSlot" parent="." unique_id=86827764 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_5f7sj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 118.0
+offset_top = 166.0
+offset_right = 118.0
+offset_bottom = 166.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Misfortune Potion"
+prerequisites = [NodePath("../ThinSlot"), NodePath("../SlothSlot")]
+prerequisites_required = 1

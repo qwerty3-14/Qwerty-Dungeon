@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://byw8w6arw2l16"]
+
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_5sav6"]
+[ext_resource type="Texture2D" uid="uid://5hprfhaj1i8v" path="res://Skills/Passives/ThisIsFine.png" id="1_6imgu"]
+
+[resource]
+script = ExtResource("1_5sav6")
+icon = ExtResource("1_6imgu")
+display_name = "This is Fine"
+description = "{Actor} is immune to [color=c56742]fire damage[/color]."
+skill_path = "uid://cbsiwm7fctahg"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

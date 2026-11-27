@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ckn8125m5j37g"]
+
+[ext_resource type="Script" uid="uid://cm433b7w714gy" path="res://Skills/Passives/lucky_burn.gd" id="1_fxf5e"]
+[ext_resource type="Resource" uid="uid://c8fqpu4jg3kj6" path="res://SkillResources/SkillInfo/Passives/lucky_burn_info.tres" id="2_byl7x"]
+[ext_resource type="PackedScene" uid="uid://cny3fwogu8t2o" path="res://Skills/Components/damage_reciever.tscn" id="3_byl7x"]
+
+[node name="LuckyBurn" type="Node" unique_id=1623050342]
+script = ExtResource("1_fxf5e")
+skill_info = ExtResource("2_byl7x")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="DamageReciever" parent="." unique_id=786419577 instance=ExtResource("3_byl7x")]
+
+[connection signal="object_damaged" from="DamageReciever" to="." method="_on_damage_reciever_object_damaged"]

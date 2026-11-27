@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d0r2qmxj76coc"]
+
+[ext_resource type="Script" uid="uid://ffuow0w2frnk" path="res://Skills/Actions/Alchemy/mobile_lab.gd" id="1_vttg1"]
+[ext_resource type="Resource" uid="uid://bf26g8c4x73kr" path="res://SkillResources/SkillInfo/Actions/Alchemy/mobile_lab.tres" id="2_6pf7a"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_3bmtj"]
+
+[node name="MobileLab" type="Node" unique_id=1905952892]
+script = ExtResource("1_vttg1")
+skill_info = ExtResource("2_6pf7a")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_3bmtj")]
+unique_name_in_owner = true
+phase_cooldown = -1
+type = 4
+ap_cost = 4
+
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

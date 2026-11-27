@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://q2hovo2os0kx"]
+
+[ext_resource type="Texture2D" uid="uid://3wgqk5gwjpjb" path="res://Skills/Passives/BlankPassive.png" id="1_o5xkm"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_6e73c"]
+
+[resource]
+script = ExtResource("2_6e73c")
+icon = ExtResource("1_o5xkm")
+display_name = "Awful Luck"
+description = "-100 luck"
+skill_path = "uid://cjr4p5ilu1y15"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

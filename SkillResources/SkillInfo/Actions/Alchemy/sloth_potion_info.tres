@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://snj225xmxfnx"]
+
+[ext_resource type="Texture2D" uid="uid://chx1op1vwertn" path="res://Skills/Actions/Alchemy/SlothPotion.png" id="1_jv44k"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_d7mnq"]
+
+[resource]
+script = ExtResource("2_d7mnq")
+icon = ExtResource("1_jv44k")
+display_name = "Sloth Potion"
+description = "Reduces your spd by 6."
+skill_type = 1
+ap_cost = 2
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://bbkl558fidb3u"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

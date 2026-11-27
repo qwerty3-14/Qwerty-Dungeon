@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cry06yight1ua"]
+
+[ext_resource type="Script" uid="uid://c8e84qon0n4ef" path="res://Status Effects/Components/status_effect.gd" id="1_o4ep0"]
+[ext_resource type="Texture2D" uid="uid://mf00duf2rjjv" path="res://Status Effects/Potions/MisfortuneImbue.png" id="2_heev1"]
+[ext_resource type="PackedScene" uid="uid://bgvi1yneek4ht" path="res://Status Effects/Components/imbue.tscn" id="3_bdgyw"]
+[ext_resource type="PackedScene" uid="uid://dn73xmigf4sq6" path="res://Status Effects/Potions/misfortune_status.tscn" id="4_x8rmr"]
+
+[node name="MisfortuneImbue" type="Node" unique_id=1266965352]
+script = ExtResource("1_o4ep0")
+icon = ExtResource("2_heev1")
+display_name = "Misfortune Imbue"
+duration = 3
+time_based = false
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[node name="Imbue" parent="." unique_id=602581403 instance=ExtResource("3_bdgyw")]
+status_effect = ExtResource("4_x8rmr")
+resistable = true

@@ -126,8 +126,16 @@ func load_ap(ap_spender : APSpender):
 		load_action_type(ap_spender.type)
 		if ap_spender.phase_cooldown > 0:
 			%DurationContainer.visible = true
+			%Hourglass.visible = true
+			%Wrench.visible = false
 			%DurationLabel.text = ":" + str(ap_spender.phase_cooldown)
 			%DurationContainer.tooltip_text = str(ap_spender.phase_cooldown) + " Phase cooldown"
+		elif ap_spender.phase_cooldown < 0:
+			%DurationContainer.visible = true
+			%Hourglass.visible = false
+			%Wrench.visible = true
+			%DurationLabel.text = ":" + str(ap_spender.phase_cooldown * -1)
+			%DurationContainer.tooltip_text = str(ap_spender.phase_cooldown * -1) + " uses this combat"
 	if ap_spender.ap_cost > 0:
 		%APCost.set_max_value(ap_spender.ap_cost)
 		%APCost.set_value(ap_spender.ap_cost)

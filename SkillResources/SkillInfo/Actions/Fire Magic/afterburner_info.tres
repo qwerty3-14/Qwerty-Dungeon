@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://c4jyxkoesnoey"]
+
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_bn5fy"]
+[ext_resource type="Texture2D" uid="uid://dx3tp2omnh4vp" path="res://Skills/Actions/Fire/Afterburner.png" id="1_voygg"]
+
+[resource]
+script = ExtResource("1_bn5fy")
+icon = ExtResource("1_voygg")
+display_name = "Afterburner"
+description = "{Actor} runs to a location dealing <FD> to tiles adjacent to thier tragectory.
+
+{DP}"
+skill_type = 1
+target_range = 6.5
+aoe = 1.0
+ap_cost = 3
+action_cooldown = 2
+action_type = 5
+skill_path = "uid://btiof7ru4p787"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

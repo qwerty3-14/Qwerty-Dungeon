@@ -32,7 +32,16 @@ func set_desc_info_panel(title : String, contents : String):
 
 func hide_skill_info_panel():
 	%InfoPanel.visible = false
-	
+
+func set_reaction_panel(actor : Actor, reaction : Skill, cost : int, description : String, target : Actor = null):
+	%ReactionAsk.setup(actor, reaction, cost, description, target)
+	%ReactionAsk.visible = true
+
+func hide_reaction_paenl():
+	%ReactionAsk.visible = false
+
+func get_reaction_panel() -> ReactonAsk:
+	return %ReactionAsk
 
 func damage_popup(tile_pos : Vector2i, damage : Damage):
 	var popup = DAMAGE_POPUP.instantiate()
@@ -122,11 +131,19 @@ func create_or_move_action_forecast(tile_pos : Vector2i, lines : Array[ForecastL
 	else:
 		action_forecast(tile_pos, lines)
 
-func action_forecast(tile_pos : Vector2i, lines : Array[ForecastLine]):
-	var forecast := FORECAST_POPUP.instantiate()
-	forecast.lines = lines
-	%DamageForecasts.add_child(forecast)
-	forecast.position = Globals.tile_to_pix_pos(tile_pos)
+func action_forecast(tile_pos : Vector2i, lines : Array[ForecastLine], add_to_on_stack : bool = true):
+	var search : int = %DamageForecasts.get_children().find_custom(func(node : Node): return Globals.pix_to_tile_pos(node.position) == tile_pos)
+	if search != -1:
+		if add_to_on_stack:
+			var popup = %DamageForecasts.get_child(search)
+			for line : ForecastLine in popup.lines:
+				line.damage_instances.append_array(lines[0].damage_instances)
+			popup.set_lines()
+	else:
+		var forecast := FORECAST_POPUP.instantiate()
+		forecast.lines = lines
+		%DamageForecasts.add_child(forecast)
+		forecast.position = Globals.tile_to_pix_pos(tile_pos)
 
 func clear_forecast():
 	%DamageForecasts.get_children().map(func(child : Node): child.queue_free())

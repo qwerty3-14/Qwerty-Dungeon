@@ -6,10 +6,10 @@ signal toggled(on : bool)
 var bonus : AttrBonus = AttrBonus.new(4, "Primordia")
 
 func _on_aquired_by_actor():
-	Globals.combat_main.phase_starting.connect(_on_phase_starting)
+	CombatOrderManager.phase_starting.connect(_on_phase_starting)
 
 func _on_phase_starting():
-	if Globals.combat_main.current_phase <= 1:
+	if CombatOrderManager.current_phase <= 1:
 		if not actor_parent.potency.bonuses.has(bonus):
 			actor_parent.potency.add_bonus(bonus)
 			toggled.emit(true)

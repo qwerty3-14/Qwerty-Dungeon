@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://llalo5sw5aa1"]
+
+[ext_resource type="Script" uid="uid://bwvaswflry2x" path="res://Skills/Actions/Alchemy/misfortune_potion.gd" id="1_j23j5"]
+[ext_resource type="Resource" uid="uid://d4iayqnl24s0b" path="res://SkillResources/SkillInfo/Actions/Alchemy/misfortune_potion.tres" id="2_chym1"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_aqouv"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_udnne"]
+[ext_resource type="Texture2D" uid="uid://cnjnbhuxmpamd" path="res://Status Effects/Potions/MisfortuneStatus.png" id="5_j23j5"]
+[ext_resource type="Texture2D" uid="uid://cslbkjvomil08" path="res://Skills/Actions/Alchemy/MisfortunePotion.png" id="6_mvfpe"]
+[ext_resource type="Texture2D" uid="uid://csfxscdapmpnr" path="res://Skills/Actions/Alchemy/MisfortunePotionImbue.png" id="7_7v6m0"]
+[ext_resource type="Texture2D" uid="uid://b8rhfsccrn3j5" path="res://Skills/Actions/Alchemy/MisfortunePotionThrow.png" id="8_uollp"]
+
+[node name="MisfortunePotion" type="Node" unique_id=1428403589]
+script = ExtResource("1_j23j5")
+skill_info = ExtResource("2_chym1")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_aqouv")]
+phase_cooldown = -1
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_udnne")]
+unique_name_in_owner = true
+drink_path = "uid://dn73xmigf4sq6"
+imbue_path = "uid://cry06yight1ua"
+drink_icon = ExtResource("5_j23j5")
+default_icon = ExtResource("6_mvfpe")
+imbue_icon = ExtResource("7_7v6m0")
+throw_icon = ExtResource("8_uollp")
+action = NodePath("../Action")
+throw_index = 8

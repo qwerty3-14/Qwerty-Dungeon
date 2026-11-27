@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d1pyhwi4svo5b"]
+
+[ext_resource type="Script" uid="uid://dlhbbsn60cm3o" path="res://Skills/Reactions/necromancy.gd" id="1_vp7i8"]
+[ext_resource type="Resource" uid="uid://cwkj5302el6br" path="res://SkillResources/SkillInfo/Reactions/necromancy_info.tres" id="2_d3ykt"]
+[ext_resource type="PackedScene" uid="uid://6uccfqrg4eod" path="res://Skills/Components/target_range.tscn" id="3_8iiyg"]
+[ext_resource type="PackedScene" uid="uid://ciw8hlrsnu3ws" path="res://Skills/Components/reaction.tscn" id="4_jojti"]
+[ext_resource type="PackedScene" uid="uid://cny3fwogu8t2o" path="res://Skills/Components/damage_reciever.tscn" id="5_8iiyg"]
+
+[node name="Necromancy" type="Node" unique_id=1838724049]
+script = ExtResource("1_vp7i8")
+skill_info = ExtResource("2_d3ykt")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="TargetRange" parent="." unique_id=746520125 instance=ExtResource("3_8iiyg")]
+unique_name_in_owner = true
+attack_range = 6.5
+
+[node name="Reaction" parent="." unique_id=1969346675 instance=ExtResource("4_jojti")]
+unique_name_in_owner = true
+ap_cost = 4
+
+[node name="DamageReciever" parent="." unique_id=786419577 instance=ExtResource("5_8iiyg")]
+
+[connection signal="need_info_panel_extras" from="." to="." method="_on_need_info_panel_extras"]
+[connection signal="request_granted" from="Reaction" to="." method="_on_reaction_request_granted"]
+[connection signal="object_damaged" from="DamageReciever" to="." method="_on_damage_reciever_object_damaged"]

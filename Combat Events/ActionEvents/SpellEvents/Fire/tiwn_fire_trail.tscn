@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dkk604r4yusqn"]
+
+[ext_resource type="Script" uid="uid://c4dnxtvqgkc7o" path="res://Combat Events/ActionEvents/SpellEvents/Fire/tiwn_fire_trail.gd" id="1_53yb8"]
+
+[sub_resource type="Gradient" id="Gradient_h6wpb"]
+offsets = PackedFloat32Array(0, 0.45112783, 1)
+colors = PackedColorArray(0.9372549, 0.9254902, 0.69803923, 1, 0.7643226, 0.31853163, 0.28774878, 1, 0.74, 0.22200002, 0.22200002, 0.36078432)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_53yb8"]
+gradient = SubResource("Gradient_h6wpb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8s5k7"]
+particle_flag_disable_z = true
+spread = 12.0
+initial_velocity_min = 60.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+damping_min = 180.00002
+damping_max = 180.00002
+color_ramp = SubResource("GradientTexture1D_53yb8")
+
+[node name="TiwnFireTrail" type="Node2D" unique_id=1744666220]
+script = ExtResource("1_53yb8")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1768136330]
+unique_name_in_owner = true
+rotation = -1.5707964
+amount = 200
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_8s5k7")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1964662728]
+unique_name_in_owner = true
+rotation = 1.5707964
+amount = 200
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_8s5k7")

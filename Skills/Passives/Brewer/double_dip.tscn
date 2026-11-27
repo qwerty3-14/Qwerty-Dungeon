@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bt5jtw1yxahvo"]
+
+[ext_resource type="Script" uid="uid://dundsndq6cuip" path="res://Skills/Passives/Brewer/double_dip.gd" id="1_dj4os"]
+[ext_resource type="Resource" uid="uid://c70h2s8a2apqw" path="res://SkillResources/SkillInfo/Passives/double_dip.tres" id="2_513a4"]
+
+[node name="DoubleDip" type="Node" unique_id=816880175]
+script = ExtResource("1_dj4os")
+skill_info = ExtResource("2_513a4")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

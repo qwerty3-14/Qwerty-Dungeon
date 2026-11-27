@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bbkl558fidb3u"]
+
+[ext_resource type="Script" uid="uid://jr4u17sglak7" path="res://Skills/Actions/Alchemy/sloth_potion.gd" id="1_8i7ck"]
+[ext_resource type="Texture2D" uid="uid://chx1op1vwertn" path="res://Skills/Actions/Alchemy/SlothPotion.png" id="2_6nint"]
+[ext_resource type="Resource" uid="uid://snj225xmxfnx" path="res://SkillResources/SkillInfo/Actions/Alchemy/sloth_potion_info.tres" id="2_fcp44"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_det7s"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_r233f"]
+[ext_resource type="Texture2D" uid="uid://r1gjtmu0c2fa" path="res://Status Effects/Potions/SlothStatus.png" id="5_es64h"]
+[ext_resource type="Texture2D" uid="uid://du4grgcu4qssa" path="res://Skills/Actions/Alchemy/SlothPotionImbue.png" id="7_dvl2k"]
+[ext_resource type="Texture2D" uid="uid://b7q2l1yk834ky" path="res://Skills/Actions/Alchemy/SlothPotionThrow.png" id="8_oe8da"]
+
+[node name="SlothPotion" type="Node" unique_id=1879255531]
+script = ExtResource("1_8i7ck")
+skill_info = ExtResource("2_fcp44")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_det7s")]
+unique_name_in_owner = true
+phase_cooldown = -1
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_r233f")]
+unique_name_in_owner = true
+drink_path = "uid://b4og875ftb61f"
+imbue_path = "uid://b3y43fhmtu8km"
+drink_icon = ExtResource("5_es64h")
+default_icon = ExtResource("2_6nint")
+imbue_icon = ExtResource("7_dvl2k")
+throw_icon = ExtResource("8_oe8da")
+action = NodePath("../Action")
+throw_index = 6

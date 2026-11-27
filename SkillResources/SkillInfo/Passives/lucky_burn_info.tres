@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://c8fqpu4jg3kj6"]
+
+[ext_resource type="Texture2D" uid="uid://dflha4ss0pr6d" path="res://Skills/Passives/LuckyBurn.png" id="1_6ekwq"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_kmdoh"]
+
+[resource]
+script = ExtResource("1_kmdoh")
+icon = ExtResource("1_6ekwq")
+display_name = "Lucky Burn"
+description = "Fire damage dealt by {Actor} has a <L> of inflicting burn, dealing extra damage at the end of the next 3 phases."
+skill_path = "uid://ckn8125m5j37g"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

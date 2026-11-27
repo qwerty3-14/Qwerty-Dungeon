@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://ckfhhem216tp3"]
+
+[ext_resource type="Texture2D" uid="uid://cl1mqf86oliw2" path="res://Skills/Actions/Alchemy/ThrowPotion.png" id="1_j7ujr"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_o02nh"]
+
+[resource]
+script = ExtResource("2_o02nh")
+icon = ExtResource("1_j7ujr")
+display_name = "Throw Potion"
+description = "Throw a potion at a friend or foe to apply its effect."
+skill_type = 1
+target_range = 5.0
+ap_cost = 2
+action_type = 4
+skill_path = "uid://2m7w6fv2nyam"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

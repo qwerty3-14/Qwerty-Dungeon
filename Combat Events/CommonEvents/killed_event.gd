@@ -9,7 +9,7 @@ func _init(victim : CombatObject) -> void:
 	timeout.connect(_on_timeout)
 
 func _process(_delta: float) -> void:
-	if dependent_combat_objects[0] and not dependent_combat_objects[0].is_queued_for_deletion():
+	if not is_stopped() and dependent_combat_objects[0] and not dependent_combat_objects[0].is_queued_for_deletion():
 		dependent_combat_objects[0].position = Globals.tile_to_pix_pos(dependent_combat_objects[0].tile_position) + 2 * Vector2.RIGHT * sin(6 * PI *time_left / wait_time)
 
 

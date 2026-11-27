@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bxelo4e2gfu0"]
+
+[ext_resource type="Texture2D" uid="uid://blm0qcy50rkwm" path="res://Skills/Passives/Brewer/Syringe.png" id="1_cdkxs"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_ui2hq"]
+
+[resource]
+script = ExtResource("2_ui2hq")
+icon = ExtResource("1_cdkxs")
+display_name = "Syringe"
+description = "Weapon attack against allies will always deal [color=821d30]1 direct damage[/color]"
+skill_path = "uid://5y5okemdtt56"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

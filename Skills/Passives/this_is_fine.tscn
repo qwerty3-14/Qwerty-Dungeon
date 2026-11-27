@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cbsiwm7fctahg"]
+
+[ext_resource type="Script" uid="uid://cdnla4etv6w58" path="res://Skills/Passives/this_is_fine.gd" id="1_kdw3k"]
+[ext_resource type="Resource" uid="uid://byw8w6arw2l16" path="res://SkillResources/SkillInfo/Passives/this_is_fine_info.tres" id="2_oenuv"]
+
+[node name="ThisIsFine" type="Node" unique_id=1491354487]
+script = ExtResource("1_kdw3k")
+skill_info = ExtResource("2_oenuv")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

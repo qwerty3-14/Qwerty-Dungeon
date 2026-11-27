@@ -17,6 +17,9 @@ signal damage_recieved(damage : Damage)
 ##emitted when a status is applied
 signal gained_status(_status : StatusEffect)
 
+##emitted when a status is applied
+signal lost_status(_status : StatusEffect)
+
 signal queued_weapon_attack(event : WeaponAttackEvent)
 signal scorring_damage(damage : Damage)
 signal killed()
@@ -135,8 +138,7 @@ func apply_status_effect_resistable(effect : StatusEffect, afflicters_potency : 
 
 func apply_status_effect(effect : StatusEffect):
 	var new_status_name : String = effect.name
-	print(new_status_name)
-	if has_node(new_status_name):
+	if has_node(new_status_name) and not effect.allow_multiple:
 		var curr_status_effect : StatusEffect = get_node(new_status_name)
 		if effect.stack_duration:
 			curr_status_effect.duration += effect.duration
@@ -144,9 +146,11 @@ func apply_status_effect(effect : StatusEffect):
 			curr_status_effect.name += "deletequeued"
 			curr_status_effect.queue_free()
 			add_child(effect)
+			effect.tree_exiting.connect(_on_status_exiting.bind(effect))
 			gained_status.emit(effect)
 	else:
 		add_child(effect)
+		effect.tree_exiting.connect(_on_status_exiting.bind(effect))
 		gained_status.emit(effect)
 	Globals.actions_menu.reload_status()
 
@@ -171,3 +175,6 @@ func _on_healed(_amount : int):
 
 func _on_particle_timer_timeout():
 	heal_paritcles.emitting = false
+
+func _on_status_exiting(status : StatusEffect):
+	lost_status.emit(status)

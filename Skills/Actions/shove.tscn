@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bb3f6lt1ocok2"]
+
+[ext_resource type="Script" uid="uid://d1dbajkey7b1h" path="res://Skills/Actions/shove.gd" id="1_6n6wj"]
+[ext_resource type="Resource" uid="uid://cv7f2i4cff6x7" path="res://SkillResources/SkillInfo/Actions/Martial Arts/shove.tres" id="2_quvaq"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_gn661"]
+[ext_resource type="PackedScene" uid="uid://6uccfqrg4eod" path="res://Skills/Components/target_range.tscn" id="4_rwfdx"]
+
+[node name="Shove" type="Node" unique_id=1238854742]
+script = ExtResource("1_6n6wj")
+skill_info = ExtResource("2_quvaq")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_gn661")]
+unique_name_in_owner = true
+type = 3
+ap_cost = 2
+
+[node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("4_rwfdx")]
+unique_name_in_owner = true
+action = NodePath("../Action")
+
+[connection signal="cursor_moved" from="Action" to="." method="_on_action_cursor_moved"]
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

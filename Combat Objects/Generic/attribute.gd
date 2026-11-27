@@ -48,3 +48,4 @@ func colored_text() -> String:
 
 func _on_bonus_changed(_old_value : int, _new_value : int):
 	value += _new_value - _old_value
+	value_changed.emit(value)

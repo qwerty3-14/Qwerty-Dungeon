@@ -110,6 +110,13 @@ offset_top = 142.0
 offset_right = 192.0
 offset_bottom = 166.0
 
+[node name="LinkArrow7" parent="." unique_id=2115017799 instance=ExtResource("3_3p73d")]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 142.0
+offset_right = 192.0
+offset_bottom = 166.0
+
 [node name="LinkArrow5" parent="." unique_id=1027029963 instance=ExtResource("3_3p73d")]
 layout_mode = 0
 offset_left = 178.0

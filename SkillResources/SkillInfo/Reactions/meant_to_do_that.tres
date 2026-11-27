@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://coy4ugwbm76pk"]
+
+[ext_resource type="Texture2D" uid="uid://dfjaakurnws" path="res://Skills/Reactions/MeantToDoThat.png" id="1_24knt"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_p262b"]
+
+[resource]
+script = ExtResource("1_p262b")
+icon = ExtResource("1_24knt")
+display_name = "Meant to do That"
+description = "Deal <FD1.5> to the target.
+
+Can only be performed when {Actor} misses an attack.
+
+{DP}x1.5"
+skill_type = 2
+ap_cost = 1
+skill_path = "uid://bk4o8najsx7p3"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://du442qkrq3wuy"]
+
+[ext_resource type="Script" uid="uid://dsnq8lef8ktty" path="res://Skills/Actions/Fire/explode.gd" id="1_i7hsd"]
+[ext_resource type="Resource" uid="uid://bq7exdg7v8bjc" path="res://SkillResources/SkillInfo/Actions/Fire Magic/explode_info.tres" id="2_i7hsd"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_78ean"]
+
+[node name="Explode" type="Node" unique_id=1975357904]
+script = ExtResource("1_i7hsd")
+skill_info = ExtResource("2_i7hsd")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_78ean")]
+unique_name_in_owner = true
+phase_cooldown = 2
+type = 5
+ap_cost = 4
+
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

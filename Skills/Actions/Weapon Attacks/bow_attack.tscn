@@ -14,6 +14,7 @@ metadata/_custom_type_script = "uid://cp7q46m67ufv7"
 [node name="WeaponAttack" parent="." unique_id=1381722177 node_paths=PackedStringArray("action", "target_range") instance=ExtResource("3_0e4lf")]
 action = NodePath("../Action")
 target_range = NodePath("../TargetRange")
+ranged = true
 
 [node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("4_060ay")]
 attack_range = 8.0

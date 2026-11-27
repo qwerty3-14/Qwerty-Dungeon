@@ -63,7 +63,7 @@ func _on_aquired_by_actor(actor : Actor):
 	skill.checking_playable.connect(_on_show_playable.bind(actor))
 	used.connect(Globals.combat_main._on_action_started)
 	AI_used.connect(Globals.combat_main._on_action_started_by_AI)
-	Globals.combat_main.phase_ending.connect(tick_cooldown)
+	CombatOrderManager.phase_ending.connect(tick_cooldown)
 	
 
 func start_cooldown():
@@ -87,6 +87,7 @@ func cancel():
 	start_end()
 	
 func finish():
+	spend_ap()
 	ended.connect(_on_finishing_end)
 	start_end()
 
@@ -102,7 +103,6 @@ func emit_post_used_setup():
 func _on_finishing_end():
 	if phase_cooldown != 0:
 		start_cooldown()
-	spend_ap()
 	ended.disconnect(_on_finishing_end)
 	finished.emit()
 
@@ -133,7 +133,7 @@ func playable(actor : Actor) -> bool:
 func _on_show_playable(actor : Actor):
 	if not playable(actor):
 		skill.show_playable = false
-	if Globals.combat_main.current_actor != actor or Globals.combat_main.battle_finished:
+	if CombatOrderManager.current_actor != actor or Globals.combat_main.battle_finished:
 		skill.show_playable = false
 
 func _on_hover_hints_given():

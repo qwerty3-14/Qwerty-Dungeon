@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://ciwj5q21mgwxn"]
+
+[ext_resource type="Script" uid="uid://c3wibmm7lpdv6" path="res://UI/Combat Main/Middle UI/ReactionAsk/reaction_ask.gd" id="1_1shqx"]
+[ext_resource type="PackedScene" uid="uid://b57pa30563opa" path="res://UI/Common UI/wood_border.tscn" id="1_dxctl"]
+[ext_resource type="Texture2D" uid="uid://bdepwhf5cybva" path="res://Combat Objects/Player Characters/Narine.png" id="2_o7f6f"]
+[ext_resource type="PackedScene" uid="uid://depp3m24le8r5" path="res://UI/Common UI/IntegerProgressBar/integer_progress_bar.tscn" id="3_1shqx"]
+[ext_resource type="Texture2D" uid="uid://cps1f8hniijaj" path="res://Skills/Reactions/Opprotunist.png" id="4_6ehvw"]
+[ext_resource type="Theme" uid="uid://dutkltoyuei8g" path="res://Resources/Themes/InfoPanel.tres" id="4_uyo43"]
+[ext_resource type="Texture2D" uid="uid://bc7mfby15fxe2" path="res://UI/Common UI/IntegerProgressBar/HP_Notch.png" id="5_uyo43"]
+[ext_resource type="Texture2D" uid="uid://cghqbnj3y4wyu" path="res://Combat Objects/Player Characters/Sydney.png" id="7_6ehvw"]
+
+[node name="ReactionAsk" type="PanelContainer" unique_id=387335625]
+offset_right = 152.0
+offset_bottom = 102.0
+script = ExtResource("1_1shqx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1839211619]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1363065669]
+layout_mode = 2
+
+[node name="ReactorInfoContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=491135732]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer" unique_id=1172507377]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer" unique_id=1272200705]
+layout_mode = 2
+
+[node name="WoodBorder" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer/CenterContainer" unique_id=1053470623 instance=ExtResource("1_dxctl")]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+
+[node name="ActorIcon" type="TextureRect" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer/CenterContainer/WoodBorder" unique_id=1958242201]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("2_o7f6f")
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer" unique_id=1039197483]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WoodBorder" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer/CenterContainer2" unique_id=1633080728 instance=ExtResource("1_dxctl")]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+
+[node name="SkillIcon" type="TextureRect" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/HBoxContainer/CenterContainer2/WoodBorder" unique_id=1873532399]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("4_6ehvw")
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer" unique_id=923591277]
+layout_mode = 2
+
+[node name="HealthDisplay" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/CenterContainer3" unique_id=1139485962 instance=ExtResource("3_1shqx")]
+unique_name_in_owner = true
+layout_mode = 2
+patch_margin_right = 1
+notch = ExtResource("5_uyo43")
+
+[node name="HPAmount" type="Label" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/CenterContainer3/HealthDisplay" unique_id=1521429128]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer" unique_id=1805356097]
+layout_mode = 2
+
+[node name="ApDisplay" parent="VBoxContainer/HBoxContainer/ReactorInfoContainer/CenterContainer2" unique_id=693049536 instance=ExtResource("3_1shqx")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1414042373]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TargetInfo" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=804547549]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/TargetInfo" unique_id=1960437351]
+layout_mode = 2
+
+[node name="WoodBorder" parent="VBoxContainer/HBoxContainer/TargetInfo/CenterContainer" unique_id=1597030418 instance=ExtResource("1_dxctl")]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+
+[node name="TargetIcon" type="TextureRect" parent="VBoxContainer/HBoxContainer/TargetInfo/CenterContainer/WoodBorder" unique_id=1497266377]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("7_6ehvw")
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer/HBoxContainer/TargetInfo" unique_id=1069959208]
+layout_mode = 2
+
+[node name="TargetHealthDisplay" parent="VBoxContainer/HBoxContainer/TargetInfo/CenterContainer3" unique_id=460989323 instance=ExtResource("3_1shqx")]
+unique_name_in_owner = true
+layout_mode = 2
+patch_margin_right = 1
+notch = ExtResource("5_uyo43")
+
+[node name="TargetHPAmount" type="Label" parent="VBoxContainer/HBoxContainer/TargetInfo/CenterContainer3/TargetHealthDisplay" unique_id=1859327119]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/TargetInfo" unique_id=1070870519]
+layout_mode = 2
+
+[node name="TargetApDisplay" parent="VBoxContainer/HBoxContainer/TargetInfo/CenterContainer2" unique_id=1158642583 instance=ExtResource("3_1shqx")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="VBoxContainer" unique_id=1131738887]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("4_uyo43")
+
+[node name="Description" type="Label" parent="VBoxContainer/Panel" unique_id=690815181]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+custom_maximum_size = Vector2(140, -1)
+layout_mode = 2
+text = "..."
+autowrap_mode = 3
+
+[node name="buttonsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=708681698]
+layout_mode = 2
+
+[node name="Left spacer" type="Control" parent="VBoxContainer/buttonsContainer" unique_id=1913695611]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="YesButton" type="Button" parent="VBoxContainer/buttonsContainer" unique_id=1604581084]
+layout_mode = 2
+mouse_filter = 1
+text = "Yes"
+
+[node name="Center spacer" type="Control" parent="VBoxContainer/buttonsContainer" unique_id=1946098825]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="NoButton" type="Button" parent="VBoxContainer/buttonsContainer" unique_id=1182642444]
+layout_mode = 2
+mouse_filter = 1
+text = "No"
+
+[node name="Right Spacer" type="Control" parent="VBoxContainer/buttonsContainer" unique_id=1540474827]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[connection signal="pressed" from="VBoxContainer/buttonsContainer/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/buttonsContainer/NoButton" to="." method="_on_no_button_pressed"]

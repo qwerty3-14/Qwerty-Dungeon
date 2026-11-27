@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://45aq1saawh2a" path="res://Skill Trees/Components/SkillTree.gd" id="1_4ymav"]
 [ext_resource type="PackedScene" uid="uid://bvqr5lvj0clth" path="res://Skill Trees/Components/skill_tree_slot.tscn" id="2_7x84g"]
+[ext_resource type="PackedScene" uid="uid://d27mtjx2w00pu" path="res://Skill Trees/Components/chain.tscn" id="2_16slx"]
+[ext_resource type="PackedScene" uid="uid://bw8vsrwxeo0h2" path="res://Skill Trees/Components/curved_link_arrow.tscn" id="4_oerfy"]
+[ext_resource type="PackedScene" uid="uid://b47oifrpcp4ft" path="res://Skill Trees/Components/link_arrow.tscn" id="5_mt60p"]
 
 [node name="FireFighterSkillTree" type="Control" unique_id=2058877025]
 custom_minimum_size = Vector2(256, 256)
@@ -12,14 +15,19 @@ offset_bottom = 40.0
 script = ExtResource("1_4ymav")
 metadata/_custom_type_script = "uid://45aq1saawh2a"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=513216355]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.14287072, 0.2506041, 0.1399523, 1)
+[node name="Chain2" parent="." unique_id=1031715725 instance=ExtResource("2_16slx")]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 168.0
+offset_right = 85.0
+offset_bottom = 175.0
+
+[node name="Chain3" parent="." unique_id=2077278864 instance=ExtResource("2_16slx")]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 220.0
+offset_right = 177.0
+offset_bottom = 227.0
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=577895599]
 layout_mode = 1
@@ -74,20 +82,6 @@ grow_vertical = 1
 library_key = "Suplex"
 aquired = true
 
-[node name="ThrowSlot" parent="." unique_id=2133597863 instance=ExtResource("2_7x84g")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 174.0
-offset_top = 74.0
-offset_right = 174.0
-offset_bottom = 74.0
-grow_horizontal = 1
-grow_vertical = 1
-library_key = "Throw"
-availible = true
-
 [node name="ConeOfFireSlot" parent="." unique_id=47401141 instance=ExtResource("2_7x84g")]
 layout_mode = 0
 anchors_preset = 0
@@ -101,3 +95,296 @@ grow_horizontal = 1
 grow_vertical = 1
 library_key = "Cone of Fire"
 availible = true
+
+[node name="ShoveSlot" parent="." unique_id=482509096 instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 174.0
+offset_top = 74.0
+offset_right = 174.0
+offset_bottom = 74.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Shove"
+availible = true
+
+[node name="ThrowSlot" parent="." unique_id=2133597863 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 194.0
+offset_top = 119.0
+offset_right = 194.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Throw"
+prerequisites = [NodePath("../ShoveSlot")]
+
+[node name="PummelSlot" parent="." unique_id=1648939848 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 194.0
+offset_top = 165.0
+offset_right = 194.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Pummel"
+prerequisites = [NodePath("../ThrowSlot")]
+
+[node name="AfterburnerSlot" parent="." unique_id=1352754935 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 154.0
+offset_top = 119.0
+offset_right = 154.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Afterburner"
+prerequisites = [NodePath("../ShoveSlot")]
+
+[node name="VolcanoDiveSlot" parent="." unique_id=738389499 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 154.0
+offset_top = 165.0
+offset_right = 154.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Volcano Dive"
+prerequisites = [NodePath("../AfterburnerSlot")]
+
+[node name="CombustionEngineSlot" parent="." unique_id=772319506 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 174.0
+offset_top = 212.0
+offset_right = 174.0
+offset_bottom = 212.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Combustion Engine"
+prerequisites = [NodePath("../VolcanoDiveSlot"), NodePath("../PummelSlot")]
+mutually_exlusives = [NodePath("../ThisIsFineSlot")]
+prerequisites_required = 1
+
+[node name="CurvedLinkArrow3" parent="." unique_id=1438768544 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 85.0
+offset_right = 212.0
+offset_bottom = 119.0
+
+[node name="CurvedLinkArrow4" parent="." unique_id=1062899825 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 85.0
+offset_right = 190.0
+offset_bottom = 119.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow" parent="." unique_id=613908250 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 37.0
+offset_right = 192.0
+offset_bottom = 74.0
+
+[node name="CurvedLinkArrow2" parent="." unique_id=1939251725 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 37.0
+offset_right = 102.0
+offset_bottom = 74.0
+scale = Vector2(-1, 1)
+
+[node name="LinkArrow7" parent="." unique_id=986622274 instance=ExtResource("5_mt60p")]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 141.0
+offset_right = 172.0
+offset_bottom = 165.0
+
+[node name="LinkArrow8" parent="." unique_id=128100538 instance=ExtResource("5_mt60p")]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 141.0
+offset_right = 212.0
+offset_bottom = 165.0
+
+[node name="CurvedLinkArrow5" parent="." unique_id=800665711 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 178.0
+offset_right = 192.0
+offset_bottom = 212.0
+
+[node name="CurvedLinkArrow6" parent="." unique_id=147531806 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 178.0
+offset_right = 210.0
+offset_bottom = 212.0
+scale = Vector2(-1, 1)
+
+[node name="PanelContainer3" type="PanelContainer" parent="." unique_id=1970619561]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 47.0
+offset_top = 187.0
+offset_right = 67.0
+offset_bottom = 203.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer3" unique_id=619204455]
+layout_mode = 2
+text = "OR"
+
+[node name="ExplodeSlot" parent="." unique_id=1589938408 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 82.0
+offset_top = 119.0
+offset_right = 82.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Explode"
+prerequisites = [NodePath("../ConeOfFireSlot")]
+
+[node name="LuckyBurnSlot" parent="." unique_id=663532327 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 82.0
+offset_top = 165.0
+offset_right = 82.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Lucky Burn"
+prerequisites = [NodePath("../ExplodeSlot")]
+mutually_exlusives = [NodePath("../MeantToDoThatSlot")]
+
+[node name="DisintegrateArrowSlot" parent="." unique_id=1544334618 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 42.0
+offset_top = 119.0
+offset_right = 42.0
+offset_bottom = 119.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Disintigrate Arrow"
+prerequisites = [NodePath("../ConeOfFireSlot")]
+
+[node name="MeantToDoThatSlot" parent="." unique_id=1935561622 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 42.0
+offset_top = 165.0
+offset_right = 42.0
+offset_bottom = 165.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "Meant to do That"
+prerequisites = [NodePath("../DisintegrateArrowSlot")]
+mutually_exlusives = [NodePath("../LuckyBurnSlot")]
+
+[node name="ThisIsFineSlot" parent="." unique_id=568726157 node_paths=PackedStringArray("prerequisites", "mutually_exlusives") instance=ExtResource("2_7x84g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 62.0
+offset_top = 212.0
+offset_right = 62.0
+offset_bottom = 212.0
+grow_horizontal = 1
+grow_vertical = 1
+library_key = "This is Fine"
+prerequisites = [NodePath("../MeantToDoThatSlot"), NodePath("../LuckyBurnSlot")]
+mutually_exlusives = [NodePath("../CombustionEngineSlot")]
+prerequisites_required = 1
+
+[node name="CurvedLinkArrow7" parent="." unique_id=1800747374 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 85.0
+offset_right = 100.0
+offset_bottom = 119.0
+
+[node name="CurvedLinkArrow8" parent="." unique_id=1042090336 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 85.0
+offset_right = 78.0
+offset_bottom = 119.0
+scale = Vector2(-1, 1)
+
+[node name="LinkArrow9" parent="." unique_id=1876658357 instance=ExtResource("5_mt60p")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 141.0
+offset_right = 60.0
+offset_bottom = 165.0
+
+[node name="LinkArrow10" parent="." unique_id=301992067 instance=ExtResource("5_mt60p")]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 141.0
+offset_right = 100.0
+offset_bottom = 165.0
+
+[node name="CurvedLinkArrow9" parent="." unique_id=558574996 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 178.0
+offset_right = 80.0
+offset_bottom = 212.0
+
+[node name="CurvedLinkArrow10" parent="." unique_id=1417088793 instance=ExtResource("4_oerfy")]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 178.0
+offset_right = 98.0
+offset_bottom = 212.0
+scale = Vector2(-1, 1)
+
+[node name="PanelContainer4" type="PanelContainer" parent="." unique_id=1833253335]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.0
+offset_top = 187.0
+offset_right = -45.0
+offset_bottom = 203.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer4" unique_id=1398540019]
+layout_mode = 2
+text = "OR"

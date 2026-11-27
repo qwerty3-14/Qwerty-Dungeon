@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://luh2n2k2cwqx"]
+
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_f66et"]
+[ext_resource type="Texture2D" uid="uid://be6xyf1v6unnj" path="res://Skills/Actions/Weapon Attacks/Pummel.png" id="1_xf7i6"]
+
+[resource]
+script = ExtResource("1_f66et")
+icon = ExtResource("1_xf7i6")
+display_name = "Pummel"
+description = "Deals <VD> 4 times.
+
+{DM}"
+skill_type = 1
+ap_cost = 6
+action_cooldown = 4
+action_type = 2
+skill_path = "uid://c6f4ajdm47uyj"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

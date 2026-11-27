@@ -25,16 +25,18 @@ func _ready() -> void:
 
 
 func add_actor(actor : Actor, index : int):
+	actor.rune_board = %BoardList.get_child(index).get_rune_board()
 	actors.append(actor)
 	var new_tree : SkillTree = SkillLibrary.trees[actor.combat_class].instantiate()
 	new_tree.load_actor(actor)
 	var new_tab : SkillTreeTab = SKILL_TREE_TAB.instantiate()
 	new_tab.load_skill_tree(new_tree)
 	new_tab.name = actor.character_name
+	
+	%BoardList.get_child(index).load_actor(actor)
 	%"Skill Trees".add_child(new_tab)
 	PlayerStorage.trees.append(new_tree)
 	
-	%BoardList.get_child(index).load_actor(actor)
 	
 	SaveManager.load_tree_and_hotbar(actor, index)
 	

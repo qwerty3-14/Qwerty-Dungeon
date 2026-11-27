@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://b0f7ofkxfvrl4" path="res://Skills/Actions/Alchemy/SpellbanePotion.png" id="2_tkfi3"]
 [ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_ub7at"]
 [ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_xsusp"]
+[ext_resource type="Texture2D" uid="uid://4fip3icu17ec" path="res://Status Effects/Potions/SpellbaneStatus.png" id="5_xsusp"]
 [ext_resource type="Texture2D" uid="uid://jtprfkvxke3v" path="res://Skills/Actions/Alchemy/SpellbanePotionImbue.png" id="6_nhypn"]
+[ext_resource type="Texture2D" uid="uid://de13u32frkp4u" path="res://Skills/Actions/Alchemy/SpellbanePotionThrow.png" id="8_nhypn"]
 
 [node name="SpellbanePotion" type="Node" unique_id=1577239644]
 script = ExtResource("1_dilri")
@@ -20,9 +22,11 @@ ap_cost = 2
 
 [node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_xsusp")]
 unique_name_in_owner = true
+drink_path = "uid://seqfi3ik4ad4"
+imbue_path = "uid://dkl1tdak6djdq"
+drink_icon = ExtResource("5_xsusp")
 default_icon = ExtResource("2_tkfi3")
 imbue_icon = ExtResource("6_nhypn")
+throw_icon = ExtResource("8_nhypn")
 action = NodePath("../Action")
-
-[connection signal="used" from="Action" to="." method="_on_action_used"]
-[connection signal="imbue_confirmed" from="Potion" to="." method="_on_potion_imbue_confirmed"]
+throw_index = 4

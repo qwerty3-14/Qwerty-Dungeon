@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://mgf4j1ilirlj"]
 
-[ext_resource type="Texture2D" uid="uid://dl2ihqxkh44g0" path="res://Skills/Passives/Cloak.png" id="1_6duis"]
+[ext_resource type="Texture2D" uid="uid://dl2ihqxkh44g0" path="res://Skills/Passives/Brewer/Cloak.png" id="1_6duis"]
 [ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_uibin"]
 
 [resource]

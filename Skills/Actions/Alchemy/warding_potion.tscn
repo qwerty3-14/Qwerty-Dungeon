@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bncpcbcx18sc5"]
+
+[ext_resource type="Script" uid="uid://bjenbfma1fw71" path="res://Skills/Actions/Alchemy/warding_potion.gd" id="1_yaur0"]
+[ext_resource type="Resource" uid="uid://c01spfohmnvvg" path="res://SkillResources/SkillInfo/Actions/Alchemy/warding_potion_info.tres" id="2_xtg3g"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_7bswv"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_qtitv"]
+[ext_resource type="Texture2D" uid="uid://cwwfklg26c2ih" path="res://Status Effects/Potions/WardPotionStatus.png" id="5_5i6x0"]
+[ext_resource type="Texture2D" uid="uid://dx4hef0jchcek" path="res://Skills/Actions/Alchemy/WardPotion.png" id="6_gqsql"]
+[ext_resource type="Texture2D" uid="uid://dd31lq6dnq3p3" path="res://Skills/Actions/Alchemy/WardPotionImbue.png" id="7_pxhyo"]
+[ext_resource type="Texture2D" uid="uid://vyf6itcrofhl" path="res://Skills/Actions/Alchemy/WardPotionThrow.png" id="8_jni6s"]
+
+[node name="WardingPotion" type="Node" unique_id=1590997992]
+script = ExtResource("1_yaur0")
+skill_info = ExtResource("2_xtg3g")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_7bswv")]
+phase_cooldown = -1
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_qtitv")]
+unique_name_in_owner = true
+drink_path = "uid://devy7uuxxom8v"
+imbue_path = "uid://8pkgp1du0m8v"
+drink_icon = ExtResource("5_5i6x0")
+default_icon = ExtResource("6_gqsql")
+imbue_icon = ExtResource("7_pxhyo")
+throw_icon = ExtResource("8_jni6s")
+action = NodePath("../Action")
+throw_index = 2

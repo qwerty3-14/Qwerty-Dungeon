@@ -12,14 +12,15 @@ signal phase_started()
 @export var time_based : bool = true
 ##if true when reapplying this status the duration will be added together instead of the higher duration one overriding
 @export var stack_duration : bool = false
+@export var allow_multiple : bool = false
 
 var description : String
 var parent : CombatObject
 var actor : Actor
 
 func _ready() -> void:
-	Globals.combat_main.phase_ending.connect(phase_tick)
-	Globals.combat_main.phase_starting.connect(phase_start)
+	CombatOrderManager.phase_ending.connect(phase_tick)
+	CombatOrderManager.phase_starting.connect(phase_start)
 	if get_parent() is CombatObject:
 		parent = get_parent()
 		Globals.over_room_renders.icon_popup(parent.tile_position, icon)

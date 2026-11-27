@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cqdan6unyxuuj"]
+
+[ext_resource type="Script" uid="uid://b3pnjlbbti53v" path="res://Status Effects/Potions/stupid_status.gd" id="1_q2bhp"]
+[ext_resource type="Texture2D" uid="uid://cgda20fsxq3jv" path="res://Status Effects/Potions/StupidStatus.png" id="2_jjwod"]
+
+[node name="StupidStatus" type="Node" unique_id=1800487265]
+script = ExtResource("1_q2bhp")
+icon = ExtResource("2_jjwod")
+display_name = "Stupid Potion"
+duration = 5
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dc4gg6aeiyuo1"]
+
+[ext_resource type="Script" uid="uid://dpvd4585pmcw2" path="res://Skills/Actions/Fire/volcano_dive.gd" id="1_smrw5"]
+[ext_resource type="Resource" uid="uid://bgaa5obtoy646" path="res://SkillResources/SkillInfo/Actions/Fire Magic/volcano_dive_info.tres" id="2_04sir"]
+[ext_resource type="PackedScene" uid="uid://6uccfqrg4eod" path="res://Skills/Components/target_range.tscn" id="3_dsfwy"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="4_36l4a"]
+
+[node name="VolcanoDive" type="Node" unique_id=955202650]
+script = ExtResource("1_smrw5")
+skill_info = ExtResource("2_04sir")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("3_dsfwy")]
+unique_name_in_owner = true
+attack_range = 8.0
+min_range = 2.5
+action = NodePath("../Action")
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("4_36l4a")]
+unique_name_in_owner = true
+phase_cooldown = 5
+type = 5
+ap_cost = 10
+
+[connection signal="need_info_panel_extras" from="." to="." method="_on_need_info_panel_extras"]
+[connection signal="cursor_moved" from="Action" to="." method="_on_action_cursor_moved"]
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cnpfqiulbjgbc" path="res://Skills/Actions/Weapon Attacks/unarmed_attack.tscn" id="4_dhmev"]
 [ext_resource type="Texture2D" uid="uid://bf2gq8jg178vr" path="res://Combat Objects/Player Characters/BronzePortrait.png" id="4_mgv71"]
 [ext_resource type="Resource" uid="uid://be0jct1hlfn1r" path="res://Combat Objects/Player Characters/bronze_info.tres" id="4_sisiq"]
-[ext_resource type="PackedScene" uid="uid://onw6dwjchrmv" path="res://Skills/Actions/fireball.tscn" id="6_abkug"]
+[ext_resource type="PackedScene" uid="uid://onw6dwjchrmv" path="res://Skills/Actions/Fire/fireball.tscn" id="6_abkug"]
 [ext_resource type="PackedScene" uid="uid://lo8hy63er5gg" path="res://Skills/Actions/suplex.tscn" id="7_jt76e"]
 
 [node name="Bronze" type="Node2D" unique_id=1750468704]

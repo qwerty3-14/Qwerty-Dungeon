@@ -2,7 +2,7 @@
 extends Skill
 
 var target_range : TargetRange
-
+var saved_pos : Vector2i
 
 func _on_aquired_by_actor():
 	target_range = %ModifiedWeaponAttack.target_range
@@ -28,5 +28,10 @@ func _on_movement_reciever_object_moved(_tile_pos: Vector2i, _combat_object: Com
 			if actor.alignment != actor_parent.alignment:
 				target_range.find_targets()
 				if target_range.targets.has(_combat_object) and actor_parent.cur_ap >= %Reaction.ap_cost:
-					if %ModifiedWeaponAttack.try_to_attack_position(_tile_pos, true):
-						%Reaction.spend_ap()
+					saved_pos = _tile_pos
+					%Reaction.start_request(actor_parent.character_name + " wants to use Opportunist against " + actor.combat_class, actor)
+
+
+func _on_reaction_request_granted() -> void:
+	if saved_pos and %ModifiedWeaponAttack.try_to_attack_position(saved_pos, true):
+		%Reaction.spend_ap()

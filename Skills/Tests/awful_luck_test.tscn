@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cjr4p5ilu1y15"]
+
+[ext_resource type="Script" uid="uid://c20ih4bi0d4ge" path="res://Skills/Tests/awful_luck_test.gd" id="1_o31ql"]
+[ext_resource type="Resource" uid="uid://q2hovo2os0kx" path="res://SkillResources/SkillInfo/Tests/awful_luck_info.tres" id="2_uer8j"]
+
+[node name="AwfulLuckTest" type="Node" unique_id=112700769]
+script = ExtResource("1_o31ql")
+skill_info = ExtResource("2_uer8j")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

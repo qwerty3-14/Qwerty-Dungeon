@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://d4iayqnl24s0b"]
+
+[ext_resource type="Texture2D" uid="uid://cslbkjvomil08" path="res://Skills/Actions/Alchemy/MisfortunePotion.png" id="1_o3dx6"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_enmqe"]
+
+[resource]
+script = ExtResource("2_enmqe")
+icon = ExtResource("1_o3dx6")
+display_name = "Misfortune Potion"
+description = "Reduces your lck by 8."
+skill_type = 1
+ap_cost = 2
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://llalo5sw5aa1"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

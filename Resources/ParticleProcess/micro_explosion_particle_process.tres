@@ -1,0 +1,17 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://tqky6qypfjhy"]
+
+[sub_resource type="Gradient" id="Gradient_agkui"]
+colors = PackedColorArray(0.9372549, 0.9254902, 0.69803923, 1, 0.7372549, 0.22352941, 0.22352941, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x6yge"]
+gradient = SubResource("Gradient_agkui")
+
+[resource]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 45.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, 0, 0)
+damping_min = 200.00002
+damping_max = 200.00002
+color_ramp = SubResource("GradientTexture1D_x6yge")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4og875ftb61f"]
+
+[ext_resource type="Script" uid="uid://vbb38tdmtv6q" path="res://Status Effects/Potions/sloth_status.gd" id="1_epphr"]
+[ext_resource type="Texture2D" uid="uid://r1gjtmu0c2fa" path="res://Status Effects/Potions/SlothStatus.png" id="2_gcv04"]
+
+[node name="SlothStatus" type="Node" unique_id=284327664]
+script = ExtResource("1_epphr")
+icon = ExtResource("2_gcv04")
+display_name = "Sloth"
+duration = 5
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

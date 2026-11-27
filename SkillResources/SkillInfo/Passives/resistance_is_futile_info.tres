@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bskgh3s2lq46q"]
+
+[ext_resource type="Texture2D" uid="uid://bwokdjuvao5hf" path="res://Skills/Passives/Brewer/ResistanceIsFutile.png" id="1_7byiq"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_j4j0e"]
+
+[resource]
+script = ExtResource("2_j4j0e")
+icon = ExtResource("1_7byiq")
+display_name = "Resistance Is Futile"
+description = "Negats 3 enemy resilience when appying potion effects."
+action_type = 4
+skill_path = "uid://cnlor78l2otgj"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

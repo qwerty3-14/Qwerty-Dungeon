@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://2m7w6fv2nyam"]
+
+[ext_resource type="Script" uid="uid://bb8dyedi51tml" path="res://Skills/Actions/Alchemy/throw_potion.gd" id="1_f74j1"]
+[ext_resource type="Resource" uid="uid://ckfhhem216tp3" path="res://SkillResources/SkillInfo/Actions/Alchemy/throw_potion_info.tres" id="2_kq8sw"]
+[ext_resource type="PackedScene" uid="uid://6uccfqrg4eod" path="res://Skills/Components/target_range.tscn" id="4_w5ujg"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="5_fvtwj"]
+
+[node name="ThrowPotion" type="Node" unique_id=1673868732]
+script = ExtResource("1_f74j1")
+skill_info = ExtResource("2_kq8sw")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("4_w5ujg")]
+unique_name_in_owner = true
+attack_range = 5.0
+action = NodePath("../Action")
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("5_fvtwj")]
+unique_name_in_owner = true
+type = 4
+ap_cost = 2
+
+[connection signal="cursor_moved" from="Action" to="." method="_on_action_cursor_moved"]
+[connection signal="ended" from="Action" to="." method="_on_action_ended"]
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="post_used_setup" from="Action" to="." method="_on_action_post_used_setup"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bbojsnb1e7fe5"]
+
+[ext_resource type="Texture2D" uid="uid://dmwxijsc0g5jv" path="res://Skills/Actions/Fire/CombustionEngine.png" id="1_miia2"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_qm4u6"]
+
+[resource]
+script = ExtResource("2_qm4u6")
+icon = ExtResource("1_miia2")
+display_name = "Combustion Engine"
+description = "{Actor} takes [color=c56742]5 fire damage[/color].
+{Actor} gains 2 ap."
+skill_type = 1
+action_cooldown = 1
+action_type = 5
+skill_path = "uid://cyvqmy3d6xf2t"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

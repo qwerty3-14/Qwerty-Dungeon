@@ -13,6 +13,7 @@ const WEAPON_ATTACK_DAMAGE = preload("uid://c1lvhgeg2s3xs")
 @export var bonus_damage : int = 0
 @export var bonus_damage_multiplier : float = 1
 @export var repeats : int = 0
+@export var ranged : bool = false
 
 var skill_parent : Skill
 var weapon_attack_damage : WeaponAttackDamage
@@ -64,7 +65,7 @@ func try_to_attack_position(_tile_pos : Vector2i, immediatly : bool = false) -> 
 	if target_range.can_target_position(_tile_pos):
 		var co_attacker : CombatObject = skill_parent.actor_parent.get_parent()
 		var amt : int = roundi((skill_parent.actor_parent.might.value + bonus_damage) * bonus_damage_multiplier)
-		var wae := WeaponAttackEvent.new(co_attacker, Globals.combat_main.combat_object_at_tile(_tile_pos), Damage.new(amt, damage_type, action, skill_parent.actor_parent), repeats)
+		var wae := WeaponAttackEvent.new(co_attacker, Globals.combat_main.combat_object_at_tile(_tile_pos), Damage.new(amt, damage_type, action, skill_parent.actor_parent), repeats, ranged)
 		
 		CombatEventManager.add_and_start_combat_event(wae, immediatly)
 		return true

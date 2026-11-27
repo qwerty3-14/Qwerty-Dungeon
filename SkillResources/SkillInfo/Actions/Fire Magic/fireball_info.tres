@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://djr4yl6vljg0t"]
 
 [ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_iyjut"]
-[ext_resource type="Texture2D" uid="uid://db31ox8py3af0" path="res://Skills/Actions/Fireball.png" id="1_xxx2s"]
+[ext_resource type="Texture2D" uid="uid://db31ox8py3af0" path="res://Skills/Actions/Fire/Fireball.png" id="1_xxx2s"]
 
 [resource]
 script = ExtResource("1_iyjut")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c8bvaruak6chj"]
+
+[ext_resource type="Script" uid="uid://cuwi3vet4rj68" path="res://cleanse_potion.gd" id="1_f670q"]
+[ext_resource type="Resource" uid="uid://c1esu1v2iafrn" path="res://SkillResources/SkillInfo/Actions/Alchemy/cleanse_potion_info.tres" id="2_sk7ig"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_f8xva"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_sevgi"]
+[ext_resource type="Texture2D" uid="uid://x8ww6lefoagu" path="res://Status Effects/Potions/CleansePotion.png" id="5_dq866"]
+[ext_resource type="Texture2D" uid="uid://4ylmgrcfegq7" path="res://Skills/Actions/Alchemy/CleansePotion.png" id="6_duj3w"]
+[ext_resource type="Texture2D" uid="uid://cjt11iwblo04m" path="res://Skills/Actions/Alchemy/CleansePotionImbue.png" id="7_etf2i"]
+[ext_resource type="Texture2D" uid="uid://beap17q7xx0yf" path="res://Skills/Actions/Alchemy/CleansePotionThrow.png" id="8_kdm2y"]
+
+[node name="CleansePotion" type="Node" unique_id=296381383]
+script = ExtResource("1_f670q")
+skill_info = ExtResource("2_sk7ig")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_f8xva")]
+unique_name_in_owner = true
+phase_cooldown = 2
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_sevgi")]
+unique_name_in_owner = true
+imbue_path = "uid://bkvyo6fo5y1hy"
+drink_icon = ExtResource("5_dq866")
+default_icon = ExtResource("6_duj3w")
+imbue_icon = ExtResource("7_etf2i")
+throw_icon = ExtResource("8_kdm2y")
+action = NodePath("../Action")
+throw_index = 9
+
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]

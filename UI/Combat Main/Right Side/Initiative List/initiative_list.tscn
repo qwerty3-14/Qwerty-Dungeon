@@ -1,16 +1,50 @@
 [gd_scene format=3 uid="uid://dmujjicuaf1vf"]
 
 [ext_resource type="Script" uid="uid://rmeeieurnvfj" path="res://UI/Combat Main/Right Side/Initiative List/initiative_list.gd" id="1_lmtni"]
+[ext_resource type="PackedScene" uid="uid://b8xwvfw8jdhl5" path="res://UI/Common UI/wood_sign.tscn" id="2_nwt0g"]
 [ext_resource type="PackedScene" uid="uid://bfhqraq0e65bo" path="res://UI/Combat Main/Right Side/Initiative List/delay_pin.tscn" id="2_pd45g"]
 
-[node name="InitiativeList" type="ColorRect" unique_id=1355760148]
-custom_minimum_size = Vector2(51, 270)
-offset_right = 51.0
-offset_bottom = 270.0
-color = Color(0, 0, 0, 1)
+[node name="InitiativeList" type="VBoxContainer" unique_id=22949994]
+custom_minimum_size = Vector2(0, 270)
+offset_right = 40.0
+offset_bottom = 40.0
 script = ExtResource("1_lmtni")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2141051540]
+[node name="Control" type="Control" parent="." unique_id=1502194146]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="WoodSign" parent="Control" unique_id=1067532115 instance=ExtResource("2_nwt0g")]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhaseLabel" type="Label" parent="Control/WoodSign" unique_id=1069283419]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Phase 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PortraitsSection" type="ColorRect" parent="." unique_id=1355760148]
+custom_minimum_size = Vector2(51, 210)
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PortraitsSection" unique_id=2141051540]
 clip_contents = false
 layout_mode = 1
 anchors_preset = 15
@@ -20,13 +54,13 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical_scroll_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=144244708]
+[node name="VBoxContainer" type="VBoxContainer" parent="PortraitsSection/ScrollContainer" unique_id=144244708]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DelayPin" parent="ScrollContainer/VBoxContainer" unique_id=431251801 instance=ExtResource("2_pd45g")]
+[node name="DelayPin" parent="PortraitsSection/ScrollContainer/VBoxContainer" unique_id=431251801 instance=ExtResource("2_pd45g")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_exited" from="PortraitsSection" to="PortraitsSection" method="_on_mouse_exited"]

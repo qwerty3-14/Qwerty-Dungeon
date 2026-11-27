@@ -37,10 +37,19 @@ func setup_unoccupied_tile_range(tile_pos : Vector2i):
 	find_tiles(tile_pos)
 	remove_occupied()
 	highlight_tiles()
+	
+func setup_unoccupied_and_unblocked_tile_range(tile_pos : Vector2i):
+	find_tiles(tile_pos)
+	remove_occupied()
+	remove_blocked_by_co(tile_pos)
+	highlight_tiles()
 
 func remove_occupied():
 	find_targets()
 	tiles = tiles.filter(func(tile : Vector2i) : return not targets.any(func(target : CombatObject) : return target.tile_position == tile))
+
+func remove_blocked_by_co(tile_pos : Vector2i):
+	tiles = tiles.filter(func(tile : Vector2i) : return not targets.any(func(target : CombatObject) : return Globals.tiles_between(tile_pos, tile).has(target.tile_position)))
 
 func find_tiles(tile_pos : Vector2i):
 	if blindable_actor and blindable_actor.blinded:

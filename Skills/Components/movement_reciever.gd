@@ -6,8 +6,8 @@ func _ready():
 	if not MetaCombat.combat_objet_entered_combat.is_connected(_on_combat_objet_entered_combat):
 		MetaCombat.combat_objet_entered_combat.connect(_on_combat_objet_entered_combat)
 	MetaCombat.combat_started.connect(_on_combat_started)
-	if Globals.combat_main and Globals.combat_main.actor_combat_object_list and Globals.combat_main.actor_combat_object_list.size() > 0:
-		for combat_object : CombatObject in Globals.combat_main.actor_combat_object_list:
+	if Globals.combat_main and CombatOrderManager.actor_combat_object_list and CombatOrderManager.actor_combat_object_list.size() > 0:
+		for combat_object : CombatObject in CombatOrderManager.actor_combat_object_list:
 			if !combat_object.moved.is_connected(_on_combat_object_moved.bind(combat_object)):
 				combat_object.moved.connect(_on_combat_object_moved.bind(combat_object))
 

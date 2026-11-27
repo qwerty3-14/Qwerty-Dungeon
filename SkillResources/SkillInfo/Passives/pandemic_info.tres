@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://fckyrdf4x5ik"]
+
+[ext_resource type="Texture2D" uid="uid://bm32n7or1a7v1" path="res://Skills/Passives/Brewer/Pandemic.png" id="1_0rclp"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_24ta0"]
+
+[resource]
+script = ExtResource("2_24ta0")
+icon = ExtResource("1_0rclp")
+display_name = "Pandemic"
+description = "Poison damage dealt by {Actor} has a <L> to spread, to nearby enemies."
+aoe = 2.9
+skill_path = "uid://ce84y72ucjr6p"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

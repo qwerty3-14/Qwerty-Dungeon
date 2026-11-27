@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://7kfyy5bppllj"]
+
+[ext_resource type="Script" uid="uid://cqd746guwdu66" path="res://Skills/Reactions/disintigrate_arrow.gd" id="1_85ra7"]
+[ext_resource type="Resource" uid="uid://cdsti16u8nm0e" path="res://SkillResources/SkillInfo/Reactions/disinitgrate_arrow_info.tres" id="2_0hwdg"]
+[ext_resource type="PackedScene" uid="uid://ciw8hlrsnu3ws" path="res://Skills/Components/reaction.tscn" id="3_0hwdg"]
+
+[node name="DisintigrateArrow" type="Node" unique_id=1561802187]
+script = ExtResource("1_85ra7")
+skill_info = ExtResource("2_0hwdg")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Reaction" parent="." unique_id=1969346675 instance=ExtResource("3_0hwdg")]
+unique_name_in_owner = true
+ap_cost = 1
+
+[connection signal="request_granted" from="Reaction" to="." method="_on_reaction_request_granted"]

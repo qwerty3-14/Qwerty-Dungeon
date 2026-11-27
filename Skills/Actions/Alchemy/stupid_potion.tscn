@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cnj74da262jr"]
+
+[ext_resource type="Script" uid="uid://c6c06ao18en8x" path="res://Skills/Actions/Alchemy/stupid_potion.gd" id="1_1582c"]
+[ext_resource type="Resource" uid="uid://d4ch8bus2qljh" path="res://SkillResources/SkillInfo/Actions/Alchemy/stupid_potion_info.tres" id="2_oc7qu"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_pgxt0"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_lrjoq"]
+[ext_resource type="Texture2D" uid="uid://cgda20fsxq3jv" path="res://Status Effects/Potions/StupidStatus.png" id="5_oj12q"]
+[ext_resource type="Texture2D" uid="uid://hcymu0i3kcyy" path="res://Skills/Actions/Alchemy/StupidPotion.png" id="6_orhug"]
+[ext_resource type="Texture2D" uid="uid://vfimobrk5hb8" path="res://Skills/Actions/Alchemy/StupidPotionImbue.png" id="7_q4cpj"]
+[ext_resource type="Texture2D" uid="uid://cxybcfd0j82po" path="res://Skills/Actions/Alchemy/StupidPotionThrow.png" id="8_1psdp"]
+
+[node name="StupidPotion" type="Node" unique_id=525026261]
+script = ExtResource("1_1582c")
+skill_info = ExtResource("2_oc7qu")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_pgxt0")]
+phase_cooldown = -1
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_lrjoq")]
+unique_name_in_owner = true
+drink_path = "uid://cqdan6unyxuuj"
+imbue_path = "uid://pd5r8j5iygi6"
+drink_icon = ExtResource("5_oj12q")
+default_icon = ExtResource("6_orhug")
+imbue_icon = ExtResource("7_q4cpj")
+throw_icon = ExtResource("8_1psdp")
+action = NodePath("../Action")
+throw_index = 7

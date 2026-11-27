@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://d4ch8bus2qljh"]
+
+[ext_resource type="Texture2D" uid="uid://hcymu0i3kcyy" path="res://Skills/Actions/Alchemy/StupidPotion.png" id="1_sdgvp"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_lnxbp"]
+
+[resource]
+script = ExtResource("2_lnxbp")
+icon = ExtResource("1_sdgvp")
+display_name = "Stupid Potion"
+description = "Reduces your int by 8."
+skill_type = 1
+ap_cost = 2
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://cnj74da262jr"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

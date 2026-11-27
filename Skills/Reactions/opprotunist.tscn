@@ -20,4 +20,6 @@ ap_cost = 1
 
 [node name="MovementReciever" parent="." unique_id=9850205 instance=ExtResource("5_ce2tj")]
 
+[connection signal="need_info_panel_extras" from="." to="." method="_on_need_info_panel_extras"]
+[connection signal="request_granted" from="Reaction" to="." method="_on_reaction_request_granted"]
 [connection signal="object_moved" from="MovementReciever" to="." method="_on_movement_reciever_object_moved"]

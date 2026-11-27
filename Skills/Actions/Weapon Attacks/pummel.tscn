@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c6f4ajdm47uyj"]
+
+[ext_resource type="Script" uid="uid://cp7q46m67ufv7" path="res://Skills/Components/skill.gd" id="1_iow3p"]
+[ext_resource type="Resource" uid="uid://luh2n2k2cwqx" path="res://SkillResources/SkillInfo/Actions/Modified Weapon Attacks/pummel_info.tres" id="2_ct53s"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_vwdgi"]
+[ext_resource type="PackedScene" uid="uid://38n4pwhivik4" path="res://Skills/Components/Weapon Attack/modified_weapon_attack.tscn" id="4_2mqke"]
+
+[node name="Pummel" type="Node" unique_id=43151627]
+script = ExtResource("1_iow3p")
+skill_info = ExtResource("2_ct53s")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_vwdgi")]
+phase_cooldown = 4
+type = 2
+ap_cost = 6
+
+[node name="ModifiedWeaponAttack" parent="." unique_id=847325741 node_paths=PackedStringArray("action") instance=ExtResource("4_2mqke")]
+attack_name = "Pummel"
+action = NodePath("../Action")
+damage_type = 1
+repeats = 3

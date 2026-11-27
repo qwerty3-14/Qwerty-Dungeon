@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bf26g8c4x73kr"]
+
+[ext_resource type="Texture2D" uid="uid://bm8s10hgivf8f" path="res://Skills/Actions/Alchemy/MobileLab.png" id="1_0brso"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_75r18"]
+
+[resource]
+script = ExtResource("2_75r18")
+icon = ExtResource("1_0brso")
+display_name = "Mobile Lab"
+description = "Restock all your potions."
+skill_type = 1
+ap_cost = 4
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://d0r2qmxj76coc"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

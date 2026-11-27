@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cyvqmy3d6xf2t"]
+
+[ext_resource type="Script" uid="uid://bgcxcud57bfm7" path="res://Skills/Actions/Fire/combustion_engine.gd" id="1_cqltc"]
+[ext_resource type="Resource" uid="uid://bbojsnb1e7fe5" path="res://SkillResources/SkillInfo/Actions/Fire Magic/combustion_engine_info.tres" id="2_dvp5p"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_bhkca"]
+
+[node name="CombustionEngine" type="Node" unique_id=1297712985]
+script = ExtResource("1_cqltc")
+skill_info = ExtResource("2_dvp5p")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_bhkca")]
+unique_name_in_owner = true
+phase_cooldown = 1
+type = 5
+
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

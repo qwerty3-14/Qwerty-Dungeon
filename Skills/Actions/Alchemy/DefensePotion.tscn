@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_ru0s1"]
 [ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_w1il3"]
 [ext_resource type="Texture2D" uid="uid://baqq32d6t6n4g" path="res://Skills/Actions/Alchemy/DefensePotionImbue.png" id="5_b77xj"]
+[ext_resource type="Texture2D" uid="uid://sj428kk1a5tw" path="res://Status Effects/Potions/DefensePotion.png" id="5_ck8cl"]
+[ext_resource type="Texture2D" uid="uid://bnffegb7yajb1" path="res://Skills/Actions/Alchemy/DefensePotionThrow.png" id="8_7rwh7"]
 
 [node name="DefensePotion" type="Node" unique_id=721052048]
 script = ExtResource("1_x3qjt")
@@ -18,9 +20,11 @@ ap_cost = 2
 
 [node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_w1il3")]
 unique_name_in_owner = true
+drink_path = "uid://b0ptsgat8x7r1"
+imbue_path = "uid://cm75pqwmo15g8"
+drink_icon = ExtResource("5_ck8cl")
 default_icon = ExtResource("2_70i7w")
 imbue_icon = ExtResource("5_b77xj")
+throw_icon = ExtResource("8_7rwh7")
 action = NodePath("../Action")
-
-[connection signal="used" from="Action" to="." method="_on_action_used"]
-[connection signal="imbue_confirmed" from="Potion" to="." method="_on_potion_imbue_confirmed"]
+throw_index = 1

@@ -15,7 +15,7 @@ damping_min = 200.00002
 damping_max = 200.00002
 color_ramp = SubResource("GradientTexture1D_e42ia")
 
-[node name="ExplosionEffect" type="GPUParticles2D" unique_id=1651683845]
+[node name="ExplosionEffect2" type="GPUParticles2D" unique_id=1651683845]
 emitting = false
 amount = 1000
 lifetime = 0.5

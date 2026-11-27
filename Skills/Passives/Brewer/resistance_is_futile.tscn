@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cnlor78l2otgj"]
+
+[ext_resource type="Script" uid="uid://c0m4gnd1s13cj" path="res://Skills/Passives/Brewer/resistance_is_futile.gd" id="1_aayn2"]
+[ext_resource type="Resource" uid="uid://bskgh3s2lq46q" path="res://SkillResources/SkillInfo/Passives/resistance_is_futile_info.tres" id="2_u31c6"]
+
+[node name="ResistanceIsFutile" type="Node" unique_id=1766450088]
+script = ExtResource("1_aayn2")
+skill_info = ExtResource("2_u31c6")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

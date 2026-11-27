@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://c01spfohmnvvg"]
+
+[ext_resource type="Texture2D" uid="uid://dx4hef0jchcek" path="res://Skills/Actions/Alchemy/WardPotion.png" id="1_33p5m"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_k2csy"]
+
+[resource]
+script = ExtResource("2_k2csy")
+icon = ExtResource("1_33p5m")
+display_name = "Warding Potion"
+description = "Grants 4 warding for 5 turns"
+skill_type = 1
+ap_cost = 2
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://bncpcbcx18sc5"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

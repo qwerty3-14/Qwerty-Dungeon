@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://pd5r8j5iygi6"]
+
+[ext_resource type="Script" uid="uid://c8e84qon0n4ef" path="res://Status Effects/Components/status_effect.gd" id="1_ku841"]
+[ext_resource type="Texture2D" uid="uid://d0kh6h4r6fxxd" path="res://Status Effects/Potions/StupidImbue.png" id="2_d824q"]
+[ext_resource type="PackedScene" uid="uid://bgvi1yneek4ht" path="res://Status Effects/Components/imbue.tscn" id="3_uyluh"]
+[ext_resource type="PackedScene" uid="uid://cqdan6unyxuuj" path="res://Status Effects/Potions/stupid_status.tscn" id="4_t3asj"]
+
+[node name="StupidImbue" type="Node" unique_id=1883492158]
+script = ExtResource("1_ku841")
+icon = ExtResource("2_d824q")
+display_name = "Stupid Imbue"
+duration = 3
+time_based = false
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[node name="Imbue" parent="." unique_id=602581403 instance=ExtResource("3_uyluh")]
+status_effect = ExtResource("4_t3asj")
+resistable = true

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ce84y72ucjr6p"]
+
+[ext_resource type="Script" uid="uid://cyk1ljgw4vjpp" path="res://Skills/Passives/Brewer/pandemic.gd" id="1_dggr3"]
+[ext_resource type="Resource" uid="uid://fckyrdf4x5ik" path="res://SkillResources/SkillInfo/Passives/pandemic_info.tres" id="2_nx13j"]
+[ext_resource type="PackedScene" uid="uid://cny3fwogu8t2o" path="res://Skills/Components/damage_reciever.tscn" id="3_ur126"]
+
+[node name="Pandemic" type="Node" unique_id=1497664808]
+script = ExtResource("1_dggr3")
+skill_info = ExtResource("2_nx13j")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="DamageReciever" parent="." unique_id=786419577 instance=ExtResource("3_ur126")]
+
+[connection signal="object_damaged" from="DamageReciever" to="." method="_on_damage_reciever_object_damaged"]

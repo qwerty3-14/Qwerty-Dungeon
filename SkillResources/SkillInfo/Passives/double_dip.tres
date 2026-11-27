@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://c70h2s8a2apqw"]
+
+[ext_resource type="Texture2D" uid="uid://cn2c5mj3rwjs6" path="res://Skills/Passives/Brewer/DoubleDip.png" id="1_t4kph"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_8wcbu"]
+
+[resource]
+script = ExtResource("2_8wcbu")
+icon = ExtResource("1_t4kph")
+display_name = "Double Dip"
+description = "Grants +1 might for each status effect {Actor} has."
+skill_path = "uid://bt5jtw1yxahvo"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

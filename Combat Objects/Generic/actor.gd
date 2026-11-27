@@ -47,7 +47,9 @@ var cur_ap : int = 0
 var phase_ap : int = 6
 var max_mp : int = 0
 var cur_mp : int = 0
-var initiative : int = 0
+var initiative : Attribute = Attribute.new(0)
+var init_int_bonus : AttrBonus = AttrBonus.new(0, "Intelligence")
+var init_spd_bonus : AttrBonus = AttrBonus.new(0, "Speed")
 var sub_initative : int = 0
 var health : Health
 var actions : Array[Action] = []
@@ -62,6 +64,8 @@ var blinded : bool = false
 func _ready() -> void:
 	dodge_chance.add_bonus(luck_dodge_bonus)
 	hit_chance.add_bonus(luck_hit_bonus)
+	initiative.add_bonus(init_int_bonus)
+	initiative.add_bonus(init_spd_bonus)
 	might.value_changed.connect(_attri_value_changed.bind(might))
 	potency.value_changed.connect(_attri_value_changed.bind(potency))
 	constitution.value_changed.connect(_attri_value_changed.bind(constitution))
@@ -89,8 +93,10 @@ func update_stats():
 	max_ap = 5 + ((constitution.value + 1) / 2)
 	@warning_ignore("integer_division")
 	max_mp = ((speed.value + 1) / 2)
+	
+	init_int_bonus.set_value(intelligence.value)
 	@warning_ignore("integer_division")
-	initiative = intelligence.value + (speed.value / 2)
+	init_spd_bonus.set_value(speed.value / 2)
 	
 	health.maximum = BASE_HP + HP_FROM_CON * constitution.value
 	#health.current = health.maximum
@@ -186,13 +192,14 @@ func AI_move_toward_rivals(rivals : Array[CombatObject]):
 
 func AI_end_or_delay_my_turn():
 	if Globals.combat_main.actor_acted:
-		Globals.combat_main.end_turn()
+		CombatOrderManager.end_turn()
 	else:
-		Globals.combat_main.delay_turn()
+		CombatOrderManager.delay_turn()
 
 func spend_ap(amount : int):
 	cur_ap -= amount
 	cur_ap = max(0, cur_ap)
+	cur_ap = min(cur_ap, max_ap)
 	ap_changed.emit(cur_ap)
 	#if Globals.combat_main.current_actor == self and alignment == Globals.alignment.PLAYABLE:
 	#	Globals.over_room_renders.highlight_movement_range(self)
@@ -214,6 +221,8 @@ func refresh_ap_and_mov():
 #	return luck.value * 3
 
 func calculate_hit_chance_against(target : Actor) -> int:
+	if target.alignment == alignment:
+		return 100
 	return min(100, hit_chance.value - target.dodge_chance.value)
 
 func try_to_hit(target : Actor) -> bool:

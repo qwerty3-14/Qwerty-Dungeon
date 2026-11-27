@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://btiof7ru4p787"]
+
+[ext_resource type="Script" uid="uid://cg3x54ikli2fn" path="res://Skills/Actions/Fire/afterburner.gd" id="1_7jfkc"]
+[ext_resource type="Resource" uid="uid://c4jyxkoesnoey" path="res://SkillResources/SkillInfo/Actions/Fire Magic/afterburner_info.tres" id="2_dqw2u"]
+[ext_resource type="PackedScene" uid="uid://6uccfqrg4eod" path="res://Skills/Components/target_range.tscn" id="3_liisd"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="4_5kbpc"]
+
+[node name="Afterburner" type="Node" unique_id=1497499147]
+script = ExtResource("1_7jfkc")
+skill_info = ExtResource("2_dqw2u")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("3_liisd")]
+unique_name_in_owner = true
+attack_range = 6.5
+action = NodePath("../Action")
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("4_5kbpc")]
+unique_name_in_owner = true
+phase_cooldown = 2
+type = 5
+ap_cost = 3
+
+[connection signal="cursor_moved" from="Action" to="." method="_on_action_cursor_moved"]
+[connection signal="inputs_done" from="Action" to="." method="_on_action_inputs_done"]
+[connection signal="tile_position_clicked" from="Action" to="." method="_on_action_tile_position_clicked"]
+[connection signal="used" from="Action" to="." method="_on_action_used"]

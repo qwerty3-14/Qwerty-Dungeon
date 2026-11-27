@@ -27,7 +27,7 @@ func _started():
 			actor.spend_mp(1)
 		else:
 			actor.spend_ap(1)
-		if Globals.combat_main.current_actor == actor and actor.alignment == Globals.alignment.PLAYABLE:
+		if CombatOrderManager.current_actor == actor and actor.alignment == Globals.alignment.PLAYABLE:
 			Globals.over_room_renders.highlight_movement_range(actor)
 	#dependent_combat_objects[0].position_on_tile()
 	

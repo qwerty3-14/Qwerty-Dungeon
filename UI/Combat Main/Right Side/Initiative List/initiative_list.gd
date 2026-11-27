@@ -1,4 +1,5 @@
-extends ColorRect
+extends VBoxContainer
+class_name InitiativeList
 
 const INITIATIVE_PORTRAIT := preload("uid://dbic8y5202ji8")
 const SHRINKING_SPACER := preload("uid://bd7ov5o2v1j3m")
@@ -10,6 +11,9 @@ const PIN_SIZE_Y = 5
 
 var list : Array[SmallInitiativePortrait] = []
 var pin_pos : int = 0
+
+func set_phase(value : int):
+	%PhaseLabel.text = "Phase " + str(value)
 
 func set_actor_list(actor_combat_object_list : Array[CombatObject]):
 	for obj : CombatObject in actor_combat_object_list:
@@ -31,7 +35,28 @@ func delay_turn():
 	pin_pos -= 1
 	move_portrait(0, pin_pos)
 
+func move_multiple_portraits(delta_indecies : Array[int]):
+	var rearange_event : IntiativeRearangmentEvent = REARANGMENT_EVENT.instantiate()
+	var expanders : Array[ColorRect]
+	for i : int in range(delta_indecies.size()):
+		if i != delta_indecies[i]:
+			add_shrinker(i)
+			expanders.append(add_expander(delta_indecies[i]))
+	for i : int in range(delta_indecies.size()):
+		if i != delta_indecies[i]:
+			ready_portrait_for_movement(i, delta_indecies[i], rearange_event)
+	rearange_event.timeout.connect(_on_rearange_event_finished_for_multiple.bind(delta_indecies, expanders))
+	CombatEventManager.add_and_start_combat_event(rearange_event)
+
 func move_portrait(from_index : int, to_index : int):
+	var rearange_event : IntiativeRearangmentEvent = REARANGMENT_EVENT.instantiate()
+	add_shrinker(from_index)
+	var expander : ColorRect = add_expander(to_index)
+	ready_portrait_for_movement(from_index, to_index, rearange_event)
+	rearange_event.timeout.connect(_on_rearange_event_finished.bind(from_index, to_index, expander))
+	CombatEventManager.add_and_start_combat_event(rearange_event)
+
+func ready_portrait_for_movement(from_index : int, to_index : int, rearange_event : IntiativeRearangmentEvent):
 	var path : Path2D = Path2D.new()
 	%VBoxContainer.add_child(path)
 	var curve : Curve2D = Curve2D.new()
@@ -43,17 +68,8 @@ func move_portrait(from_index : int, to_index : int):
 	var path_follow : PathFollow2D = PathFollow2D.new()
 	path_follow.rotates = false
 	path.add_child(path_follow)
-	add_shrinker(from_index)
-	var expander : ColorRect = add_expander(to_index)
 	list[from_index].reparent(path_follow)
-	var rearange_event : IntiativeRearangmentEvent = REARANGMENT_EVENT.instantiate()
 	rearange_event.path_follows.append(path_follow)
-	rearange_event.timeout.connect(_on_rearange_event_finished.bind(from_index, to_index, expander))
-	#rearange_event.timeout.connect(reconnect_portrait.bind(from_index, to_index))
-	#rearange_event.timeout.connect(expander.queue_free)
-	#rearange_event.timeout.connect(Globals.combat_main.update_current_combatant)
-	#rearange_event.timeout.connect(check_pin)
-	CombatEventManager.add_and_start_combat_event(rearange_event)
 
 func reconnect_portrait(from_index : int, to_index : int):
 	var portrait : SmallInitiativePortrait = list[from_index]
@@ -112,7 +128,30 @@ func clear_list():
 func _on_mouse_exited() -> void:
 	Globals.cursor_manager.disable_cursor()
 
+func _on_rearange_event_finished_for_multiple(delta_indecies : Array[int], expanders : Array[ColorRect]):
+	for expander : ColorRect in expanders:
+		expander.queue_free()
+	var new_list : Array[SmallInitiativePortrait] = []
+	new_list.resize(delta_indecies.size())
+	for i : int in range(delta_indecies.size()):
+		new_list[delta_indecies[i]] = list[i]
+	list = new_list
+	for portrait : SmallInitiativePortrait in list:
+		if not %VBoxContainer.get_children().has(portrait):
+			portrait.reparent(%VBoxContainer)
+	for i : int in range(list.size()):
+		if i == pin_pos:
+			%VBoxContainer.move_child(list[i], %DelayPin.get_index() + 1)
+		else:
+			if i == 0:
+				%VBoxContainer.move_child(list[i], 0)
+			else:
+				%VBoxContainer.move_child(list[i], list[i - 1].get_index() + 1)
+	check_pin()
+	CombatOrderManager.update_current_combatant()
+	
+
 func _on_rearange_event_finished(from_index : int, to_index : int, expander : ColorRect):
 	reconnect_portrait(from_index, to_index)
 	expander.queue_free()
-	Globals.combat_main.update_current_combatant()
+	CombatOrderManager.update_current_combatant()

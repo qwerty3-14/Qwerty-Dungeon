@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bpo5tj3v13el1"]
+
+[ext_resource type="Script" uid="uid://dte12aqja4sxg" path="res://Skills/Actions/Alchemy/thin_potion.gd" id="1_tinmc"]
+[ext_resource type="Texture2D" uid="uid://doabi4lgafr4a" path="res://Skills/Actions/Alchemy/ThinPotion.png" id="2_72h1r"]
+[ext_resource type="Resource" uid="uid://cirdlcf0krrqo" path="res://SkillResources/SkillInfo/Actions/Alchemy/thin_potion_info.tres" id="2_nvti1"]
+[ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_mae18"]
+[ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_5j3h2"]
+[ext_resource type="Texture2D" uid="uid://ph8sqbx3nryh" path="res://Status Effects/Potions/ThinPotion.png" id="5_ckpfa"]
+[ext_resource type="Texture2D" uid="uid://b03023ouolnpw" path="res://Skills/Actions/Alchemy/ThinPotionImbue.png" id="7_skqrx"]
+[ext_resource type="Texture2D" uid="uid://citabm6vlt1a0" path="res://Skills/Actions/Alchemy/ThinPotionThrow.png" id="8_x140b"]
+
+[node name="ThinPotion" type="Node" unique_id=1456365692]
+script = ExtResource("1_tinmc")
+skill_info = ExtResource("2_nvti1")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Action" parent="." unique_id=773981582 instance=ExtResource("3_mae18")]
+phase_cooldown = -1
+type = 4
+ap_cost = 2
+
+[node name="Potion" parent="." unique_id=1264552933 node_paths=PackedStringArray("action") instance=ExtResource("4_5j3h2")]
+unique_name_in_owner = true
+drink_path = "uid://ctvpmxvak4tlx"
+imbue_path = "uid://dw7uscchllpvm"
+drink_icon = ExtResource("5_ckpfa")
+default_icon = ExtResource("2_72h1r")
+imbue_icon = ExtResource("7_skqrx")
+throw_icon = ExtResource("8_x140b")
+action = NodePath("../Action")
+throw_index = 5

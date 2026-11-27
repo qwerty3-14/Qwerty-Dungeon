@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cdsti16u8nm0e"]
+
+[ext_resource type="Texture2D" uid="uid://dj3cuumu46jjb" path="res://Skills/Reactions/DisinitgrateArrow.png" id="1_jhth2"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_nay3l"]
+
+[resource]
+script = ExtResource("1_nay3l")
+icon = ExtResource("1_jhth2")
+display_name = "Disintigrate Arrow"
+description = "Disinitgrate an incoming arrow mid air, neutralising it!
+
+Can only be performed when a ranged weapon attack is about to target {Actor} or an ally nearby."
+skill_type = 2
+aoe = 2.5
+ap_cost = 1
+skill_path = "uid://7kfyy5bppllj"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

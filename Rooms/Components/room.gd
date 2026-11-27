@@ -26,7 +26,7 @@ func toggle_grid():
 	grid.visible = not grid.visible
 
 func get_combat_objects() -> Array[CombatObject]:
-	Globals.combat_main.pre_phase_starting.connect(_on_phase_starting)
+	CombatOrderManager.pre_phase_starting.connect(_on_phase_starting)
 	var output : Array[CombatObject] = []
 	for node : Node in combat_objects_node.get_children():
 		if node is PlayerStartPoint:
@@ -50,8 +50,8 @@ func get_combat_objects() -> Array[CombatObject]:
 
 func _on_phase_starting():
 	Globals.over_room_renders.clear_below_combat_opbjects_renders()
-	if reinforcements.has(Globals.combat_main.current_phase):
-		for reinforcemnt : ReinforcementSpawn in reinforcements[Globals.combat_main.current_phase]:
+	if reinforcements.has(CombatOrderManager.current_phase):
+		for reinforcemnt : ReinforcementSpawn in reinforcements[CombatOrderManager.current_phase]:
 			var co : CombatObject = reinforcemnt.packed_combat_object.instantiate()
 			combat_objects_node.add_child(co)
 			var tile_pos : Vector2i = Globals.pix_to_tile_pos(reinforcemnt.position)
@@ -75,6 +75,6 @@ func _on_phase_starting():
 				CombatEventManager.add_and_start_combat_event(StepEvent.new(co, tile_pos))
 				if co.flyer:
 					CombatEventManager.add_and_start_combat_event(FlyerResetRotation.new(co))
-	if reinforcements.has(Globals.combat_main.current_phase + 1):
-		for reinforcemnt : ReinforcementSpawn in reinforcements[Globals.combat_main.current_phase + 1]:
+	if reinforcements.has(CombatOrderManager.current_phase + 1):
+		for reinforcemnt : ReinforcementSpawn in reinforcements[CombatOrderManager.current_phase + 1]:
 			Globals.over_room_renders.warn_tile(Globals.pix_to_tile_pos(reinforcemnt.position))

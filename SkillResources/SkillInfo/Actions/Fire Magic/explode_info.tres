@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://bq7exdg7v8bjc"]
+
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="1_ceuxj"]
+[ext_resource type="Texture2D" uid="uid://vxmlxr3nov08" path="res://Skills/Actions/Fire/Explode.png" id="1_p8yoa"]
+
+[resource]
+script = ExtResource("1_ceuxj")
+icon = ExtResource("1_p8yoa")
+display_name = "Explode"
+description = "{Actor} takes <FD1.5>.
+Deals <FD3> to nearby targets.
+
+{DP}x1.5 ({Actor})
+{DP}x3 (others)"
+skill_type = 1
+aoe = 1.5
+ap_cost = 4
+action_cooldown = 2
+action_type = 5
+skill_path = "uid://du442qkrq3wuy"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b35vd3fu6d2q"]
+[gd_scene format=3 uid="uid://2ya0ucac2unc"]
 
 [ext_resource type="Script" uid="uid://v7u47nhud75c" path="res://Combat Events/CommonEvents/end_turn_event.gd" id="1_15hmf"]
 

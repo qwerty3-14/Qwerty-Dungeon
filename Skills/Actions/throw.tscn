@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://b4inwl502rygp"
 
 [node name="Action" parent="." unique_id=773981582 instance=ExtResource("5_n4s6y")]
 unique_name_in_owner = true
-phase_cooldown = 1
+phase_cooldown = 2
 type = 3
 ap_cost = 1
 

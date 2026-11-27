@@ -26,7 +26,15 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14287072, 0.2506041, 0.1399523, 1)
 
-[node name="CurvedLinkArrow" parent="." unique_id=1438768544 instance=ExtResource("2_sgqhw")]
+[node name="CurvedLinkArrow11" parent="." unique_id=1438768544 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 132.0
+offset_right = 226.0
+offset_bottom = 149.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow" parent="." unique_id=1829875296 instance=ExtResource("2_sgqhw")]
 layout_mode = 0
 offset_left = 174.0
 offset_top = 37.0
@@ -39,6 +47,13 @@ offset_left = 196.0
 offset_top = 132.0
 offset_right = 212.0
 offset_bottom = 166.0
+
+[node name="CurvedLinkArrow12" parent="." unique_id=581074778 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 132.0
+offset_right = 136.0
+offset_bottom = 149.0
 
 [node name="CurvedLinkArrow8" parent="." unique_id=1020541147 instance=ExtResource("2_sgqhw")]
 layout_mode = 0
@@ -217,6 +232,39 @@ offset_right = -194.0
 offset_bottom = -174.0
 library_key = "Miasma"
 availible = true
+
+[node name="ForbiddenKnowledgeSlot" parent="." unique_id=1438251293 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 118.0
+offset_top = 149.0
+offset_right = -138.0
+offset_bottom = -99.0
+library_key = "Forbidden Knowledge"
+prerequisites = [NodePath("../PrimordiaSlot"), NodePath("../ImpalementSlot")]
+
+[node name="CurvedLinkArrow13" parent="." unique_id=174234213 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 85.0
+offset_right = 226.0
+offset_bottom = 102.0
+scale = Vector2(-1, 1)
+
+[node name="CurvedLinkArrow14" parent="." unique_id=1438099814 instance=ExtResource("2_sgqhw")]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 85.0
+offset_right = 136.0
+offset_bottom = 102.0
+
+[node name="NecromancySlot" parent="." unique_id=240799886 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_q1p3d")]
+layout_mode = 1
+offset_left = 118.0
+offset_top = 102.0
+offset_right = -138.0
+offset_bottom = -146.0
+library_key = "Necromancy"
+prerequisites = [NodePath("../MiasmaSlot"), NodePath("../ShadowStabSlot")]
 
 [node name="PrimordiaSlot" parent="." unique_id=113166666 node_paths=PackedStringArray("prerequisites") instance=ExtResource("2_q1p3d")]
 layout_mode = 1

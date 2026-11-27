@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cxyffo81s1yd6" path="res://Skills/Actions/Alchemy/DefensePotion.tscn" id="6_ynf0y"]
 [ext_resource type="PackedScene" uid="uid://kmw67t2q3jv7" path="res://Skills/Actions/Alchemy/imbue.tscn" id="7_gv8u7"]
 [ext_resource type="PackedScene" uid="uid://c4qm02a3igdc6" path="res://Skills/Actions/Alchemy/poison_potion.tscn" id="8_vhrq7"]
-[ext_resource type="PackedScene" uid="uid://lyo86g2eqqw0" path="res://Skills/Passives/cloak.tscn" id="9_dx7fy"]
+[ext_resource type="PackedScene" uid="uid://lyo86g2eqqw0" path="res://Skills/Passives/Brewer/cloak.tscn" id="9_dx7fy"]
 
 [node name="Sydney" type="Node2D" unique_id=1632378837]
 script = ExtResource("1_3wb6f")

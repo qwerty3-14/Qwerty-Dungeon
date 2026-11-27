@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c8o1xoo4t6vtd"]
+
+[ext_resource type="Script" uid="uid://c0uhim03vr28b" path="res://Skills/Passives/Brewer/new_formula.gd" id="1_r0x6o"]
+[ext_resource type="Resource" uid="uid://cptotkgwxp1od" path="res://SkillResources/SkillInfo/Passives/new_formula_info.tres" id="2_noec3"]
+
+[node name="NewFormula" type="Node" unique_id=349792038]
+script = ExtResource("1_r0x6o")
+skill_info = ExtResource("2_noec3")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"

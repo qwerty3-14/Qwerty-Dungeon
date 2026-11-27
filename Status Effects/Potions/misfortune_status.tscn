@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dn73xmigf4sq6"]
+
+[ext_resource type="Script" uid="uid://b755mwqasb1ox" path="res://Status Effects/Potions/misfortune_status.gd" id="1_ywjds"]
+[ext_resource type="Texture2D" uid="uid://cnjnbhuxmpamd" path="res://Status Effects/Potions/MisfortuneStatus.png" id="2_yjmmp"]
+
+[node name="MisfortuneStatus" type="Node" unique_id=683385546]
+script = ExtResource("1_ywjds")
+icon = ExtResource("2_yjmmp")
+display_name = "Misfortune"
+duration = 5
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

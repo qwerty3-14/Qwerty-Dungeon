@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bk4o8najsx7p3"]
+
+[ext_resource type="Script" uid="uid://buij1g14o6svf" path="res://Skills/Reactions/meant_to_do_that.gd" id="1_el38s"]
+[ext_resource type="Resource" uid="uid://coy4ugwbm76pk" path="res://SkillResources/SkillInfo/Reactions/meant_to_do_that.tres" id="2_el38s"]
+[ext_resource type="PackedScene" uid="uid://ciw8hlrsnu3ws" path="res://Skills/Components/reaction.tscn" id="3_uynde"]
+
+[node name="MeantToDoThat" type="Node" unique_id=155207536]
+script = ExtResource("1_el38s")
+skill_info = ExtResource("2_el38s")
+metadata/_custom_type_script = "uid://cp7q46m67ufv7"
+
+[node name="Reaction" parent="." unique_id=1969346675 instance=ExtResource("3_uynde")]
+unique_name_in_owner = true
+ap_cost = 1
+
+[connection signal="request_granted" from="Reaction" to="." method="_on_reaction_request_granted"]

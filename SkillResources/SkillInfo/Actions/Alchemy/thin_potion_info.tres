@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cirdlcf0krrqo"]
+
+[ext_resource type="Texture2D" uid="uid://doabi4lgafr4a" path="res://Skills/Actions/Alchemy/ThinPotion.png" id="1_k2cci"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_0tplp"]
+
+[resource]
+script = ExtResource("2_0tplp")
+icon = ExtResource("1_k2cci")
+display_name = "Thinning Potion"
+description = "Reduces your con by 6.
+Hp will be reduced by the amount of max hp lost."
+skill_type = 1
+ap_cost = 2
+action_cooldown = -1
+action_type = 4
+skill_path = "uid://bpo5tj3v13el1"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

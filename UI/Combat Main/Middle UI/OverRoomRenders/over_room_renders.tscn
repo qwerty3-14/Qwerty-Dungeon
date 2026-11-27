@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxo2hneigokkm" path="res://UI/Combat Main/Middle UI/OverRoomRenders/over_room_renders.gd" id="1_ivfd2"]
 [ext_resource type="PackedScene" uid="uid://b60f6mxdl6o3h" path="res://UI/Common UI/InfoPanel/info_panel.tscn" id="3_2ut72"]
+[ext_resource type="PackedScene" uid="uid://ciwj5q21mgwxn" path="res://UI/Combat Main/Middle UI/ReactionAsk/reaction_ask.tscn" id="3_8ybwq"]
 
 [node name="OverRoomRenders" type="Node2D" unique_id=1307470091]
 script = ExtResource("1_ivfd2")
@@ -32,4 +33,9 @@ offset_bottom = 256.0
 unique_name_in_owner = true
 visible = false
 z_index = 1
+layout_mode = 2
+
+[node name="ReactionAsk" parent="CenterContainer" unique_id=387335625 instance=ExtResource("3_8ybwq")]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2

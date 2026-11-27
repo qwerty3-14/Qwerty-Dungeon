@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillInfo" format=3 uid="uid://cv7f2i4cff6x7"]
+
+[ext_resource type="Texture2D" uid="uid://d1dsixn7wmu3r" path="res://Skills/Actions/Shove.png" id="1_k47ku"]
+[ext_resource type="Script" uid="uid://cuptxa07etnl8" path="res://SkillResources/skill_info.gd" id="2_q67ni"]
+
+[resource]
+script = ExtResource("2_q67ni")
+icon = ExtResource("1_k47ku")
+display_name = "Shove"
+description = "Push an adjcaent target 2 tiles.
+
+Pushed target takes damage if it can't move the full distance.
+
+{DM}"
+skill_type = 1
+target_range = 1.0
+ap_cost = 2
+action_cooldown = 1
+action_type = 3
+skill_path = "uid://bb3f6lt1ocok2"
+metadata/_custom_type_script = "uid://cuptxa07etnl8"

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ctvpmxvak4tlx"]
+
+[ext_resource type="Script" uid="uid://db3fwbts8424v" path="res://Status Effects/Potions/thinning_status.gd" id="1_p15yv"]
+[ext_resource type="Texture2D" uid="uid://ph8sqbx3nryh" path="res://Status Effects/Potions/ThinPotion.png" id="2_5kcpu"]
+
+[node name="ThinningStatus" type="Node" unique_id=562481348]
+script = ExtResource("1_p15yv")
+icon = ExtResource("2_5kcpu")
+display_name = "Thinning"
+duration = 5
+metadata/_custom_type_script = "uid://c8e84qon0n4ef"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
