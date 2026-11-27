@@ -18,7 +18,7 @@ ranged = true
 
 [node name="TargetRange" parent="." unique_id=746520125 node_paths=PackedStringArray("action") instance=ExtResource("4_060ay")]
 attack_range = 8.0
-min_range = 2.0
+min_range = 2.5
 action = NodePath("../Action")
 
 [node name="Action" parent="." unique_id=773981582 instance=ExtResource("5_t8bju")]

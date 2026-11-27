@@ -38,7 +38,8 @@ func add_actor(actor : Actor, index : int):
 	PlayerStorage.trees.append(new_tree)
 	
 	
-	SaveManager.load_tree_and_hotbar(actor, index)
+	#SaveManager.load_rune_board(index, %BoardList.get_child(index).get_rune_board())
+	SaveManager.load_tree_and_hotbar(actor, index, %BoardList.get_child(index).get_rune_board())
 	
 	var new_setup_tab : HotbarSetupTab = HOTBAR_SETUP_TAB.instantiate()
 	new_setup_tab.name = actor.character_name
@@ -46,7 +47,6 @@ func add_actor(actor : Actor, index : int):
 	new_setup_tab.load_actor(actor)
 	#load tree save data once the tree is ready
 	#new_tree.ready.connect(SaveManager.load_tree_and_hotbar.bind(actor, index))
-	SaveManager.load_rune_board(index, %BoardList.get_child(index).get_rune_board())
 	#new_tree.load_actor(actor)
 
 func set_between_battle_mode(_next_stage : String):

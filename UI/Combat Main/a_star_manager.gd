@@ -82,6 +82,10 @@ func astar_update_tiles():
 					friendly_walk_astar.set_point_solid(pos)
 					enemy_walk_astar.set_point_solid(pos)
 					swimmer_astar.set_point_solid(pos)
+				if data.get_custom_data("Type") == Globals.tile_types.DEBRIS:
+					friendly_walk_astar.set_point_solid(pos)
+					enemy_walk_astar.set_point_solid(pos)
+					swimmer_astar.set_point_solid(pos)
 
 func grid_to_use(combatObject : CombatObject) -> AStarGrid2D:
 	if combatObject.flyer:

@@ -40,7 +40,7 @@ combat_objects_node = NodePath("CombatObjects")
 start_tip = "Some stages will have reinforcements appear.
 You won't have to deal with them if you can beat the stage before they arrive.
 Reinforcments will never have runes."
-next_room_path = "uid://5olwy38tmsgw"
+next_room_path = "uid://vls77m761w2d"
 metadata/_custom_type_script = "uid://dtpvhbwwvt6hr"
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1797436773]

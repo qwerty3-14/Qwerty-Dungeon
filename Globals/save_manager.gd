@@ -18,7 +18,8 @@ const STAGE_TO_LOAD : Dictionary[GameSave.Stage, String] = {
 	GameSave.Stage.CASTLE_2_START : "uid://ch7jdnbajupct",
 	GameSave.Stage.CASTLE_3_SETUP : "uid://dbpjrx421dgib",
 	GameSave.Stage.CASTLE_3_START : "uid://dbpjrx421dgib",
-	GameSave.Stage.CASTLE_4_SETUP : "uid://5olwy38tmsgw",
+	GameSave.Stage.CASTLE_4_SETUP : "uid://vls77m761w2d",
+	GameSave.Stage.CASTLE_4_START : "uid://vls77m761w2d",
 }
 
 const TREE_POINTS_EARNED : Dictionary[GameSave.Stage, int] = {
@@ -28,6 +29,8 @@ const TREE_POINTS_EARNED : Dictionary[GameSave.Stage, int] = {
 	GameSave.Stage.CASTLE_3_SETUP : 1,
 	GameSave.Stage.CASTLE_3_START : 2,
 	GameSave.Stage.CASTLE_4_SETUP : 2,
+	GameSave.Stage.CASTLE_4_START : 3,
+	GameSave.Stage.CASTLE_BOSS_SETUP : 3,
 }
 const STAGE_TYPE : Dictionary[GameSave.Stage, StageType] = {
 	GameSave.Stage.CASTLE_1_START : StageType.BATTLE_START,
@@ -36,6 +39,8 @@ const STAGE_TYPE : Dictionary[GameSave.Stage, StageType] = {
 	GameSave.Stage.CASTLE_3_SETUP : StageType.SETUP,
 	GameSave.Stage.CASTLE_3_START : StageType.BATTLE_START,
 	GameSave.Stage.CASTLE_4_SETUP : StageType.SETUP,
+	GameSave.Stage.CASTLE_4_START : StageType.BATTLE_START,
+	GameSave.Stage.CASTLE_BOSS_SETUP : StageType.SETUP,
 }
 const STAGE_NAME : Dictionary[GameSave.Stage, String] = {
 	GameSave.Stage.CASTLE_1_START : "Castle Ruins - 1",
@@ -44,12 +49,13 @@ const STAGE_NAME : Dictionary[GameSave.Stage, String] = {
 	GameSave.Stage.CASTLE_3_SETUP : "Castle Ruins - 3, Setup",
 	GameSave.Stage.CASTLE_3_START : "Castle Ruins - 3",
 	GameSave.Stage.CASTLE_4_SETUP : "Castle Ruins - 4, Setup",
-	
+	GameSave.Stage.CASTLE_4_START : "Castle Ruins - 4",
+	GameSave.Stage.CASTLE_BOSS_SETUP : "Castle Ruins - Boss, Setup"
 }
 
 func go_to_next_save_stage():
 	cur_stage = (cur_stage + 1) as GameSave.Stage
-	if cur_stage > GameSave.Stage.CASTLE_4_SETUP:
+	if cur_stage > GameSave.Stage.CASTLE_BOSS_SETUP:
 		cur_stage  = GameSave.Stage.CASTLE_1_START
 	save_game()
 
@@ -135,27 +141,31 @@ func load_game(save : GameSave):
 	else:
 		push_error("Save is missing 1 or playable characters")
 
-func load_tree_and_hotbar(actor : Actor, index : int):
+func load_tree_and_hotbar(actor : Actor, index : int, rune_board : RuneBoard):
 	if loaded_save:
 		match index:
 			0:
-				setup_health_tree_and_hotbar(actor, loaded_save.actor_1_health, index, loaded_save.actor_1_tree_unlocks, loaded_save.actor_1_hotbar)
+				setup_health_tree_and_hotbar(actor, loaded_save.actor_1_health, index, loaded_save.actor_1_tree_unlocks, loaded_save.actor_1_hotbar, rune_board)
 			1:
-				setup_health_tree_and_hotbar(actor, loaded_save.actor_2_health, index, loaded_save.actor_2_tree_unlocks, loaded_save.actor_2_hotbar)
+				setup_health_tree_and_hotbar(actor, loaded_save.actor_2_health, index, loaded_save.actor_2_tree_unlocks, loaded_save.actor_2_hotbar, rune_board)
 			2:
-				setup_health_tree_and_hotbar(actor, loaded_save.actor_3_health, index, loaded_save.actor_3_tree_unlocks, loaded_save.actor_3_hotbar)
+				setup_health_tree_and_hotbar(actor, loaded_save.actor_3_health, index, loaded_save.actor_3_tree_unlocks, loaded_save.actor_3_hotbar, rune_board)
 			3:
-				setup_health_tree_and_hotbar(actor, loaded_save.actor_4_health, index, loaded_save.actor_4_tree_unlocks, loaded_save.actor_4_hotbar)
+				setup_health_tree_and_hotbar(actor, loaded_save.actor_4_health, index, loaded_save.actor_4_tree_unlocks, loaded_save.actor_4_hotbar, rune_board)
 
-func setup_health_tree_and_hotbar(actor : Actor, health : int, index : int, tree_unlocks : Array[String], hotbar : Dictionary[int, String]):
+func setup_health_tree_and_hotbar(actor : Actor, health : int, index : int, tree_unlocks : Array[String], hotbar : Dictionary[int, String], rune_board : RuneBoard):
 	#var actor : Actor = player.get_node("Actor")
 	if health != -1:
 		actor.health.set_health(health)
 	var tree : SkillTree = PlayerStorage.trees[index]
 	#tree.aquired_skills_save = tree_unlocks.duplicate()
+	#load skill tree first, since forbidden knowledge must be loaded before rune boards
 	tree.give_points(TREE_POINTS_EARNED[loaded_save.cur_stage])
 	for skill_name : String in tree_unlocks:
 		tree.slots[skill_name].aquire()
+	#then load rune boards, since some of these runes give skills
+	load_rune_board(index, rune_board)
+	#finall load hotbar, now that all skills ahve been loaded
 	if hotbar.size() > 0:
 		actor.hotbar_skills.clear()
 		var skill_dict : Dictionary[String, Skill]

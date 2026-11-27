@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="GameSave" format=3 uid="uid://b5odqbqfppma4"]
+
+[ext_resource type="Script" uid="uid://u218fad3wosx" path="res://Rune Stuff/Interactives/placed_rune_save.gd" id="1_cdq4m"]
+[ext_resource type="Script" uid="uid://bikvf6t5m3ogo" path="res://Misc Scripts/game_save.gd" id="2_5jwj1"]
+
+[sub_resource type="Resource" id="Resource_o28cm"]
+script = ExtResource("1_cdq4m")
+rune_type = 26
+board_pos = Vector2i(3, 4)
+
+[sub_resource type="Resource" id="Resource_n2ofi"]
+script = ExtResource("1_cdq4m")
+rune_type = 35
+rotate_count = 1
+board_pos = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_cdt21"]
+script = ExtResource("1_cdq4m")
+rune_type = 1
+rotate_count = 2
+board_pos = Vector2i(1, 1)
+
+[sub_resource type="Resource" id="Resource_1nb2y"]
+script = ExtResource("1_cdq4m")
+rune_type = 20
+rotate_count = 1
+board_pos = Vector2i(4, 1)
+
+[sub_resource type="Resource" id="Resource_t11fm"]
+script = ExtResource("1_cdq4m")
+rotate_count = 2
+board_pos = Vector2i(1, 3)
+
+[sub_resource type="Resource" id="Resource_txvvg"]
+script = ExtResource("1_cdq4m")
+rune_type = 7
+board_pos = Vector2i(2, 1)
+
+[sub_resource type="Resource" id="Resource_y76hr"]
+script = ExtResource("1_cdq4m")
+rune_type = 6
+board_pos = Vector2i(1, 3)
+
+[sub_resource type="Resource" id="Resource_688ak"]
+script = ExtResource("1_cdq4m")
+rune_type = 5
+rotate_count = 3
+board_pos = Vector2i(3, 4)
+
+[sub_resource type="Resource" id="Resource_l1hxj"]
+script = ExtResource("1_cdq4m")
+rune_type = 20
+rotate_count = 1
+board_pos = Vector2i(4, 3)
+
+[sub_resource type="Resource" id="Resource_pg6gq"]
+script = ExtResource("1_cdq4m")
+rune_type = 11
+rotate_count = 1
+board_pos = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_gsqw3"]
+script = ExtResource("1_cdq4m")
+rune_type = 36
+rotate_count = 1
+board_pos = Vector2i(4, 2)
+
+[sub_resource type="Resource" id="Resource_k87re"]
+script = ExtResource("1_cdq4m")
+rune_type = 26
+rotate_count = 2
+board_pos = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_r5tjc"]
+script = ExtResource("1_cdq4m")
+rune_type = 10
+rotate_count = 1
+board_pos = Vector2i(1, 1)
+
+[sub_resource type="Resource" id="Resource_k4o6t"]
+script = ExtResource("1_cdq4m")
+rune_type = 16
+rotate_count = 1
+board_pos = Vector2i(2, 3)
+
+[sub_resource type="Resource" id="Resource_1jk3a"]
+script = ExtResource("1_cdq4m")
+rune_type = 21
+rotate_count = 2
+board_pos = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="Resource_pfbsv"]
+script = ExtResource("1_cdq4m")
+rune_type = 25
+rotate_count = 1
+board_pos = Vector2i(4, 2)
+
+[sub_resource type="Resource" id="Resource_tv4xt"]
+script = ExtResource("1_cdq4m")
+rune_type = 2
+rotate_count = 2
+board_pos = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_ngiek"]
+script = ExtResource("1_cdq4m")
+rune_type = 37
+board_pos = Vector2i(3, 3)
+
+[sub_resource type="Resource" id="Resource_4jllj"]
+script = ExtResource("1_cdq4m")
+rune_type = 25
+rotate_count = 1
+board_pos = Vector2i(2, 4)
+
+[sub_resource type="Resource" id="Resource_x1tmo"]
+script = ExtResource("1_cdq4m")
+rune_type = 30
+rotate_count = 1
+board_pos = Vector2i(0, 3)
+
+[resource]
+script = ExtResource("2_5jwj1")
+campaign_name = "First"
+cur_stage = 6
+runes_in_storage = Array[int]([20, 10, 31, 16, 20, 15, 15, 16])
+actor_1 = "Bronze"
+actor_1_health = 36
+actor_1_tree_unlocks = Array[String](["Throw", "Cone of Fire", "Shove"])
+actor_1_hotbar = Dictionary[int, String]({
+0: "Unarmed Attack",
+1: "Cone of Fire",
+2: "Fireball",
+3: "Throw",
+4: "Suplex",
+5: "Shove"
+})
+actor_1_runes = Array[ExtResource("1_cdq4m")]([SubResource("Resource_o28cm"), SubResource("Resource_n2ofi"), SubResource("Resource_cdt21"), SubResource("Resource_1nb2y"), SubResource("Resource_t11fm")])
+actor_2 = "Scarlet"
+actor_2_health = 39
+actor_2_tree_unlocks = Array[String](["Miasma", "Shadow Stab", "Necromancy"])
+actor_2_hotbar = Dictionary[int, String]({
+0: "Fatigue Bolt",
+1: "Shadow Strike",
+2: "Miasma",
+3: "Unarmed Attack",
+4: "Shadow Stab",
+5: "Necromancy"
+})
+actor_2_runes = Array[ExtResource("1_cdq4m")]([SubResource("Resource_txvvg"), SubResource("Resource_y76hr"), SubResource("Resource_688ak"), SubResource("Resource_l1hxj")])
+actor_3 = "Sydney"
+actor_3_health = 27
+actor_3_tree_unlocks = Array[String](["Spellbane Potion", "Weak Potion", "Thinning Potion"])
+actor_3_hotbar = Dictionary[int, String]({
+0: "Shortsword Attack",
+1: "Imbue",
+2: "Cloak",
+3: "Defense Potion",
+4: "Poison Potion",
+5: "Spellbane Potion",
+6: "Weak Potion",
+7: "Thinning Potion"
+})
+actor_3_runes = Array[ExtResource("1_cdq4m")]([SubResource("Resource_pg6gq"), SubResource("Resource_gsqw3"), SubResource("Resource_k87re"), SubResource("Resource_r5tjc"), SubResource("Resource_k4o6t")])
+actor_4 = "Narine"
+actor_4_health = 3
+actor_4_tree_unlocks = Array[String](["Opportunist", "Cripple", "Optimal Positioning"])
+actor_4_hotbar = Dictionary[int, String]({
+0: "Polearm Attack",
+1: "Cripple",
+2: "Go for the eyes",
+3: "Opportunist",
+6: "Plate Armor",
+7: "Block",
+8: "Optimal Positioning"
+})
+actor_4_runes = Array[ExtResource("1_cdq4m")]([SubResource("Resource_1jk3a"), SubResource("Resource_pfbsv"), SubResource("Resource_tv4xt"), SubResource("Resource_ngiek"), SubResource("Resource_4jllj"), SubResource("Resource_x1tmo")])

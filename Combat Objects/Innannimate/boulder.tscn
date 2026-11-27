@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://qnw2hlkmmiqn"]
+
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_8qh6t"]
+[ext_resource type="Script" uid="uid://4g5nvqjqtdk0" path="res://Health/health.gd" id="2_yvb34"]
+[ext_resource type="Script" uid="uid://dr7njlcov8uop" path="res://Combat Objects/Generic/innannimate_info.gd" id="3_3th1k"]
+[ext_resource type="Texture2D" uid="uid://cjj5ob14rcaj6" path="res://Combat Objects/Innannimate/Boulder.png" id="4_yvb34"]
+
+[sub_resource type="Resource" id="Resource_0yd1l"]
+script = ExtResource("2_yvb34")
+maximum = 10
+metadata/_custom_type_script = "uid://4g5nvqjqtdk0"
+
+[sub_resource type="Resource" id="Resource_kps3k"]
+script = ExtResource("3_3th1k")
+name = "Boulder"
+desc = "It's in the way!"
+metadata/_custom_type_script = "uid://dr7njlcov8uop"
+
+[node name="Boulder" type="Node2D" unique_id=542997227]
+script = ExtResource("1_8qh6t")
+blocks_friendlies = true
+blocks_enemies = true
+health = SubResource("Resource_0yd1l")
+in_info = SubResource("Resource_kps3k")
+metadata/_custom_type_script = "uid://brfrj8sg0u8kn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1667411341]
+texture = ExtResource("4_yvb34")

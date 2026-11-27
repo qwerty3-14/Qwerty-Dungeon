@@ -11,6 +11,8 @@ texture = ExtResource("1_f0a0p")
 0:1/0/custom_data_0 = 1
 1:1/0 = 0
 1:1/0/custom_data_0 = 2
+0:2/0 = 0
+0:2/0/custom_data_0 = 4
 
 [resource]
 custom_data_layer_0/name = "Type"

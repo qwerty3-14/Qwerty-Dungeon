@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ov7h3o7eed8g"]
+
+[ext_resource type="Script" uid="uid://brfrj8sg0u8kn" path="res://Combat Objects/Generic/combat_object.gd" id="1_g1rfx"]
+[ext_resource type="Texture2D" uid="uid://dskjln82q3vco" path="res://Combat Objects/Scavengers/ScavengerMarksmen.png" id="2_kcvqh"]
+[ext_resource type="PackedScene" uid="uid://c2ba4l83aa8j6" path="res://Combat Objects/Generic/actor.tscn" id="3_22v4s"]
+[ext_resource type="Texture2D" uid="uid://dju3f0mhksng4" path="res://Combat Objects/Generic/PlaceholderPortrait.png" id="4_2gjud"]
+[ext_resource type="Script" uid="uid://bc2vt1po41ujl" path="res://Combat Objects/Generic/actor_info.gd" id="5_wcw3g"]
+[ext_resource type="PackedScene" uid="uid://bjvg1bvistqhk" path="res://Skills/Actions/Weapon Attacks/bow_attack.tscn" id="6_317pj"]
+[ext_resource type="PackedScene" uid="uid://cxlt41d4gmikc" path="res://Skills/Actions/Weapon Attacks/go_for_the_eyes.tscn" id="7_lqtco"]
+
+[sub_resource type="Resource" id="Resource_0yd1l"]
+script = ExtResource("5_wcw3g")
+base_might = 7
+base_potency = 2
+base_constitution = 3
+base_resilience = 4
+base_intelligence = 6
+base_speed = 2
+base_luck = 4
+icon = ExtResource("2_kcvqh")
+character_name = "Scavenger"
+combat_class = "Marksman"
+metadata/_custom_type_script = "uid://bc2vt1po41ujl"
+
+[node name="ScavengerMarksman" type="Node2D" unique_id=545041993]
+script = ExtResource("1_g1rfx")
+blocks_friendlies = true
+metadata/_custom_type_script = "uid://brfrj8sg0u8kn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1001333555]
+texture = ExtResource("2_kcvqh")
+
+[node name="Actor" parent="." unique_id=60533830 node_paths=PackedStringArray("hotbar_skills") instance=ExtResource("3_22v4s")]
+actor_info = SubResource("Resource_0yd1l")
+prefered_range_max = 9.0
+prefered_range_min = 7.0
+hotbar_skills = {
+0: NodePath("BowAttack"),
+1: NodePath("GoForTheEyes")
+}
+
+[node name="BowAttack" parent="Actor" unique_id=1714006223 instance=ExtResource("6_317pj")]
+
+[node name="GoForTheEyes" parent="Actor" unique_id=1863392186 instance=ExtResource("7_lqtco")]
