@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8bvaruak6chj"]
 
-[ext_resource type="Script" uid="uid://cuwi3vet4rj68" path="res://cleanse_potion.gd" id="1_f670q"]
+[ext_resource type="Script" uid="uid://cuwi3vet4rj68" path="res://Status Effects/Potions/cleanse_potion.gd" id="1_f670q"]
 [ext_resource type="Resource" uid="uid://c1esu1v2iafrn" path="res://SkillResources/SkillInfo/Actions/Alchemy/cleanse_potion_info.tres" id="2_sk7ig"]
 [ext_resource type="PackedScene" uid="uid://crb3l78y2sa8f" path="res://Skills/Components/action.tscn" id="3_f8xva"]
 [ext_resource type="PackedScene" uid="uid://b4pj5t3pnx10x" path="res://Skills/Components/potion.tscn" id="4_sevgi"]

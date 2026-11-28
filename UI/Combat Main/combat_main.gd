@@ -264,6 +264,8 @@ func remove_help_text():
 	%HelpBox.visible = false
 
 func remove_combat_object(combat_object : CombatObject):
+	if combat_object == CombatOrderManager.current_actor_combat_object:
+		end_action()
 	CombatOrderManager.remove_my_turns(combat_object)
 		
 	if combat_object.has_node("Actor"):

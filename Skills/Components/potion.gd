@@ -46,7 +46,7 @@ func _ready() -> void:
 		action.inputs_done.connect(_on_action_inputs_done)
 	if get_parent() is Skill:
 		skill_parent = get_parent()
-		skill_parent.aquired_by_actor.connect(_on_aquired_by_actor)
+		skill_parent.early_aquired_by_actor.connect(_on_aquired_by_actor)
 		skill_parent.attached_to_hotbar_slot.connect(_on_skill_parent_attached_to_hotbar_slot)
 		skill_parent.removed_from_hotbar_slot.connect(_on_skill_parent_removed_from_hotbar_slot)
 		for sibling_skill : Skill in skill_parent.get_parent().get_children().filter(func(node : Node): return node.has_signal("potion_to_imbue_requested")):

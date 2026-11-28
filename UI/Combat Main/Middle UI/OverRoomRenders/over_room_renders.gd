@@ -97,6 +97,7 @@ func line_arrow(start : Vector2i, end : Vector2i, group_name : String):
 	
 
 func highlight_movement_range(actor : Actor):
+	print(actor.character_name)
 	clear_movement()
 	var ap_tiles : Array[Vector2i] = Globals.a_star_manager.tiles_in_reach(actor.co_parent, actor.cur_mp + actor.cur_ap)
 	var mp_tiles : Array[Vector2i] = Globals.a_star_manager.tiles_in_reach(actor.co_parent, actor.cur_mp)

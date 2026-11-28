@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dyfav450f8d4q" path="res://UI/Combat Main/cursor_manager.tscn" id="2_dq43s"]
 [ext_resource type="PackedScene" uid="uid://66f07qdj8ok" path="res://UI/Combat Main/a_star_manager.tscn" id="2_idx2w"]
 [ext_resource type="PackedScene" uid="uid://q883qb0pjeop" path="res://UI/Combat Main/Left Side/Actions Menu/actions_menu.tscn" id="2_s3uqg"]
-[ext_resource type="PackedScene" uid="uid://wvnb0c857w46" path="res://Rooms/Tests/fighter_skills_test.tscn" id="2_tuyys"]
+[ext_resource type="PackedScene" uid="uid://dsogjffoq65ay" path="res://Rooms/Tests/opprotunist_test.tscn" id="2_tuyys"]
 [ext_resource type="Texture2D" uid="uid://cva6iemit5iic" path="res://UI/Combat Main/Left Side/GridButtonIcon.png" id="4_nibml"]
 [ext_resource type="Texture2D" uid="uid://up30g2kbqo2e" path="res://UI/Combat Main/Left Side/MenuButtonIcon.png" id="4_rxc08"]
 [ext_resource type="PackedScene" uid="uid://d1ikbewe3ea1q" path="res://UI/Combat Main/Middle UI/OverRoomRenders/over_room_renders.tscn" id="5_g35ro"]

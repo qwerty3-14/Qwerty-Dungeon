@@ -36,7 +36,6 @@ func cancel_step_queue():
 	combat_event_queue.clear()
 
 func start_next_combat_event(end_linked : bool = false):
-	print("current event:" + str(curr_combat_event))
 	if paused and end_linked:
 		return
 	if curr_combat_event:
@@ -45,7 +44,6 @@ func start_next_combat_event(end_linked : bool = false):
 		curr_combat_event.queue_free()
 	if combat_event_queue.size() > 0:
 		Globals.combat_main.try_set_disable_turn_button(true)
-		debug_print_queue()
 		curr_combat_event = combat_event_queue[0]
 		combat_event_queue.remove_at(0)
 		curr_combat_event.start()
