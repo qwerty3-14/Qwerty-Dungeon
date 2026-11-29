@@ -118,7 +118,7 @@ rune_key = 2
 position = Vector2(70, 229)
 
 [node name="RuneLoot" parent="CombatObjects/ScavengerArcher" unique_id=1624786945 instance=ExtResource("10_8suob")]
-rune_key = 16
+rune_key = 31
 
 [node name="ReanimatedNobleM" parent="CombatObjects" unique_id=1326996293 instance=ExtResource("13_q5nb5")]
 position = Vector2(56, 72)
@@ -130,7 +130,7 @@ rune_key = 10
 position = Vector2(56, 41)
 
 [node name="RuneLoot" parent="CombatObjects/ReanimatedNobleM2" unique_id=1314030699 instance=ExtResource("10_8suob")]
-rune_key = 20
+rune_key = 30
 
 [node name="ReanimatedNobleF" parent="CombatObjects" unique_id=732776552 instance=ExtResource("14_crnmp")]
 position = Vector2(38, 56)
@@ -149,7 +149,7 @@ position = Vector2(56, 55)
 
 [node name="RuneLoot" parent="CombatObjects/ScavengerArcanist" unique_id=312977743 instance=ExtResource("10_8suob")]
 position = Vector2(-56, -55)
-rune_key = 20
+rune_key = 21
 
 [node name="ReinforcementSpawn" type="Marker2D" parent="CombatObjects" unique_id=1576775759]
 position = Vector2(248, 72)
